@@ -63,7 +63,7 @@ async function loadHomeData() {
 
   if (kalash) kalash.textContent = homeData.kalash || 'कलश स्थापना';
   if (footerLocation) {
-    footerLocation.textContent = homeData.location || 'आदिनाथ जिनालय, खराड़ी, पुणे';
+    footerLocation.textContent = 'ड्रीम्स वीरोदय सोसाइटी, खराड़ी, पुणे';
   }
 
   const fallbackAnnouncement =
@@ -105,52 +105,6 @@ async function loadHomeData() {
   if (announcement) {
     announcement.textContent = dailyAnnouncement || 'आज के लिए कोई विशेष सूचना नहीं है।';
   }
-}
-
-async function loadTodayShravak() {
-
-    const element =
-        document.getElementById("todays-shrav");
-
-    if (!element) {
-        return;
-    }
-
-    try {
-
-        if (typeof loadShravakData === "function") {
-            await loadShravakData();
-        } else {
-            const response = await fetch('./data/shravak-shresthi.json?v=' + Date.now());
-
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-
-            const data = await response.json();
-            shravakDataCache = data.map(item => ({
-                ...item,
-                normalizedDate: normalizeDate(item.date)
-            }));
-        }
-
-        const today = getTodayDate();
-        const entry = getShravakNameByDateSync(today);
-        const displayName = getShravakDisplayName(entry);
-
-        element.textContent = displayName;
-
-    } catch (error) {
-
-        console.error(
-            "Shravak Shresthi error:",
-            error
-        );
-
-        element.textContent =
-            "जानकारी उपलब्ध नहीं है";
-
-    }
 }
 
 // Dynamic content is now refreshed after footer markup is inserted by the component loader.

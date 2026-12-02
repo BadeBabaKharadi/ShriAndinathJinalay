@@ -3,60 +3,64 @@ import {
   bothMaharajUpdated,
   getChowkaDateBounds,
   isValidChowkaDate,
+  sortChowkaRows,
 } from "../../js/chowka-logic.js";
 
-describe("Chowka Maharaj update rule", () => {
-  it("returns false when no Maharaj is populated", () => {
+describe("current Muni Shri ordering rules", () => {
+  it("requires all three current names", () => {
     expect(bothMaharajUpdated([])).toBe(false);
-  });
-
-  it("returns false when only one distinct Maharaj is populated", () => {
     expect(
       bothMaharajUpdated([
         { maharaj: "AjitSagarJi" },
-        { maharaj: "" },
-        { maharaj: "" },
+        { maharaj: "ViditSagarJi" },
       ]),
     ).toBe(false);
-  });
-
-  it("returns true when two distinct Maharaj names are populated", () => {
     expect(
       bothMaharajUpdated([
         { maharaj: "AjitSagarJi" },
-        { maharaj: "VivekanandSagarJi" },
-        { maharaj: "" },
+        { maharaj: "ViditSagarJi" },
+        { maharaj: "VijitSagarJi" },
       ]),
     ).toBe(true);
   });
 
-  it("does not count the same Maharaj twice", () => {
+  it("does not treat duplicate entries as a missing Muni Shri", () => {
     expect(
       bothMaharajUpdated([
-        { maharaj: "VivekanandSagarJi" },
-        { maharaj: "VivekanandSagarJi" },
-        { maharaj: "" },
+        { maharaj: "AjitSagarJi" },
+        { maharaj: "ViditSagarJi" },
+        { maharaj: "ViditSagarJi" },
       ]),
     ).toBe(false);
   });
+
+  it("sorts current names in Ajit, Vidit, Vijit order", () => {
+    const rows = [
+      { id: "vijit", maharaj: "VijitSagarJi" },
+      { id: "other", maharaj: "Other Maharaj" },
+      { id: "vidit", maharaj: "ViditSagarJi" },
+      { id: "ajit", maharaj: "AjitSagarJi" },
+    ];
+
+    expect(sortChowkaRows(rows).map((row) => row.id)).toEqual([
+      "ajit",
+      "vidit",
+      "vijit",
+      "other",
+    ]);
+  });
 });
 
-describe("Chowka date rule", () => {
+describe("legacy date boundaries", () => {
   const today = new Date(2026, 7, 25);
 
-  it("allows today", () => {
+  it("allows today and exactly 30 days ago", () => {
     expect(isValidChowkaDate("2026-08-25", today)).toBe(true);
-  });
-
-  it("allows exactly 30 days ago", () => {
     expect(isValidChowkaDate("2026-07-26", today)).toBe(true);
   });
 
-  it("rejects tomorrow", () => {
+  it("rejects future dates and dates older than 30 days", () => {
     expect(isValidChowkaDate("2026-08-26", today)).toBe(false);
-  });
-
-  it("rejects dates older than 30 days", () => {
     expect(isValidChowkaDate("2026-07-25", today)).toBe(false);
   });
 
