@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ajit-sagar",
+    "name": "१०८ मुनि श्री अजित सागर जी महाराज",
+    "image": "images/AjitSagarJi.png",
+    "alt": "पूज्य १०८ मुनि श्री अजित सागर जी महाराज"
+  },
+  {
+    "id": "vidit-sagar",
+    "name": "१०८ मुनि श्री विदित सागर जी महाराज",
+    "image": "images/ViditSagarJi.png",
+    "alt": "पूज्य १०८ मुनि श्री विदित सागर जी महाराज"
+  },
+  {
+    "id": "vijit-sagar",
+    "name": "१०५ ऐलक श्री विजित सागर जी महाराज",
+    "image": "images/VijitSagarJi.png",
+    "alt": "पूज्य १०५ ऐलक श्री विजित सागर जी महाराज"
+  }
+]

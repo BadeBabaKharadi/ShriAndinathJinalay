@@ -18,6 +18,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const grid =
         document.getElementById("gallery-grid");
 
+    const emptyState = document.getElementById("gallery-empty");
+
     const loader =
         document.getElementById("gallery-loader");
 
@@ -43,10 +45,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ======================================================
 
     const DATA_URL =
-        "./data/gallery.json";
+        document.body.dataset.galleryDataUrl || "./data/gallery.json";
 
     const IMAGE_PATH =
-        "./images/gallery/";
+        document.body.dataset.galleryImagePath || "./images/gallery/";
 
     const BATCH_SIZE = 8;
 
@@ -160,6 +162,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
 
+        if (galleryData.length === 0) {
+            if (loader) loader.style.display = "none";
+            if (emptyState) emptyState.hidden = false;
+            if (endMessage) endMessage.style.display = "none";
+            return;
+        }
+
         console.log(
             "Gallery sorted newest → oldest"
         );
@@ -213,6 +222,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         card.className =
             "gallery-tile";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "चित्र खोलें: " + (item.title || item.fileName));
 
 
         // ==================================================
@@ -402,17 +414,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         // OPEN FULL IMAGE
         // ==================================================
 
-        card.addEventListener(
-            "click",
-            () => {
+        const openImage = () => window.open(imageUrl, "_blank", "noopener");
 
-                window.open(
-                    imageUrl,
-                    "_blank"
-                );
-
+        card.addEventListener("click", openImage);
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openImage();
             }
-        );
+        });
 
 
         return card;
