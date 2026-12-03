@@ -120,6 +120,7 @@ const backup = {
   projectId: "jain-community-platform",
   databaseId: FIRESTORE_DATABASE_ID,
   documents: [],
+  createdDocuments: [],
 };
 const unchanged = [];
 const pending = [];
@@ -140,6 +141,8 @@ for (let offset = 0; offset < records.length; offset += 400) {
         id: record.id,
         data: snapshot.data(),
       });
+    } else {
+      backup.createdDocuments.push({ collection: record.collection, id: record.id, sourceHash: record.data.sourceHash });
     }
     pending.push({
       ref: refs[index],
