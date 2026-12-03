@@ -3,7 +3,7 @@
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
-const { FIRESTORE_DATABASE_ID, TEMPLE_ID } = require("./config");
+const { FIRESTORE_DATABASE_ID, FUNCTIONS_REGION, TEMPLE_ID } = require("./config");
 const domain = require("./temple-content-domain.cjs");
 
 const ADMIN_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS));
@@ -159,7 +159,7 @@ async function deleteTempleContentHandler(request) {
   return { id, deleted: true };
 }
 
-exports.getTempleHomeContent = onCall(async (request) => {
+exports.getTempleHomeContent = onCall({ region: FUNCTIONS_REGION }, async (request) => {
   try {
     return await getTempleHomeContentHandler(request);
   } catch (error) {
@@ -169,7 +169,7 @@ exports.getTempleHomeContent = onCall(async (request) => {
   }
 });
 
-exports.getTempleAdminContent = onCall(async (request) => getTempleAdminContentHandler(request));
-exports.saveTempleContent = onCall(async (request) => saveTempleContentHandler(request));
-exports.deleteTempleContent = onCall(async (request) => deleteTempleContentHandler(request));
+exports.getTempleAdminContent = onCall({ region: FUNCTIONS_REGION }, async (request) => getTempleAdminContentHandler(request));
+exports.saveTempleContent = onCall({ region: FUNCTIONS_REGION }, async (request) => saveTempleContentHandler(request));
+exports.deleteTempleContent = onCall({ region: FUNCTIONS_REGION }, async (request) => deleteTempleContentHandler(request));
 
