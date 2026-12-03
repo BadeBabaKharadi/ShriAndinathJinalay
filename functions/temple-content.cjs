@@ -66,6 +66,28 @@ function validateRecord(collection, input) {
   if (data.imagePath !== undefined && (typeof data.imagePath !== "string" || !/^temple-content\/[a-zA-Z0-9_./-]+$/.test(data.imagePath))) {
     throw new HttpsError("invalid-argument", "Invalid imagePath.");
   }
+  if (collection === "schedules") {
+    if (!["default", "date", "dateRange"].includes(data.scheduleType)) {
+      throw new HttpsError("invalid-argument", "Invalid scheduleType.");
+    }
+    if (!Array.isArray(data.items) || data.items.length === 0) {
+      throw new HttpsError("invalid-argument", "A schedule must contain at least one item.");
+    }
+    data.items = data.items.map((item, index) => {
+      if (!item || typeof item !== "object") throw new HttpsError("invalid-argument", "Invalid schedule item.");
+      const time = cleanText(item.time, "schedule time", 5);
+      if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(time)) throw new HttpsError("invalid-argument", "Schedule time must use HH:mm.");
+      return { time, title: cleanText(item.title, "schedule item title", 160), order: Number.isInteger(item.order) ? item.order : index };
+    });
+    if (data.scheduleType === "date" && !data.date) throw new HttpsError("invalid-argument", "Date-specific schedules require date.");
+    if (data.scheduleType === "dateRange" && (!data.startDate || !data.endDate)) throw new HttpsError("invalid-argument", "Date-range schedules require startDate and endDate.");
+  }
+  if (collection === "memories" && (!data.date || !Array.isArray(data.items) || data.items.length === 0)) {
+    throw new HttpsError("invalid-argument", "Memories require a date and at least one structured event item.");
+  }
+  if (collection === "announcements" && (!data.startDate || !data.endDate)) {
+    throw new HttpsError("invalid-argument", "Announcements require startDate and endDate.");
+  }
   if (data.published !== undefined && typeof data.published !== "boolean") {
     throw new HttpsError("invalid-argument", "Invalid published flag.");
   }
