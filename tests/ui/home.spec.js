@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }, testInfo) => {
-  const fixedTime =
-    testInfo.title ===
-      "festival takes priority over the daily quote in the announcement banner" ||
-    testInfo.title === "upcoming festivals show the next three future observances"
-      ? "2026-12-03T12:00:00+05:30"
-      : "2026-12-01T12:00:00+05:30";
+  const usesFestivalDate =
+    testInfo.title.startsWith("festival takes priority") ||
+    testInfo.title.startsWith("upcoming festivals");
+  const fixedTime = usesFestivalDate
+    ? "2026-12-03T12:00:00+05:30"
+    : "2026-12-01T12:00:00+05:30";
 
   await page.addInitScript((time) => {
     const NativeDate = Date;
