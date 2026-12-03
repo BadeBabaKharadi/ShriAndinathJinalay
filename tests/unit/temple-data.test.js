@@ -16,8 +16,11 @@ describe("temple homepage data", () => {
     expect(highlights[0]).toEqual(
       expect.objectContaining({
         date: "2026-10-25",
-        title: expect.stringContaining("दो दीक्षा समारोह"),
-        subtitle: expect.stringContaining("शरद पूर्णिमा"),
+        tithi: "अश्विन शुक्ल पूर्णिमा (शरद पूर्णिमा)",
+        entries: expect.arrayContaining([
+          expect.objectContaining({ title: "मुनि दीक्षा", description: "१०८ मुनि श्री विदित सागर जी" }),
+          expect.objectContaining({ title: "ऐलक दीक्षा", description: "१०५ ऐलक श्री विजित सागर जी" }),
+        ]),
       }),
     );
   });
