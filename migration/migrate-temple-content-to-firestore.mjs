@@ -225,9 +225,7 @@ for (let offset = 0; offset < records.length; offset += 400) {
 await mkdir(backupDirectory, { recursive: true });
 const backupPath = path.join(
   backupDirectory,
-  "temple-content-" +
-    new Date().toISOString().replaceAll(":", "-") +
-    ".json",
+  "temple-content-" + new Date().toISOString().replaceAll(":", "-") + ".json",
 );
 await writeFile(backupPath, JSON.stringify(backup, null, 2) + "\n", {
   flag: "wx",
