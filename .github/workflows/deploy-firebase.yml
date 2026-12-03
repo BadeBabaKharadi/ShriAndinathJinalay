@@ -1,0 +1,46 @@
+name: Deploy temple Firebase services
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "functions/**"
+      - "storage.rules"
+      - "firebase.json"
+      - ".github/workflows/deploy-firebase.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: temple-firebase-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy production Functions and Storage rules
+    runs-on: ubuntu-latest
+    environment: firebase-production
+    steps:
+      - name: Check out production source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - name: Install Functions dependencies
+        working-directory: functions
+        run: npm ci
+      - name: Authenticate to Google Cloud with Workload Identity Federation
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+      - name: Deploy production Firebase services
+        run: npx --yes firebase-tools deploy --only functions,storage --project jain-community-platform --non-interactive
