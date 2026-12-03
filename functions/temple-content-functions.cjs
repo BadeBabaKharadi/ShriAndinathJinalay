@@ -3,11 +3,10 @@
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getStorage } = require("firebase-admin/storage");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
-const { FIRESTORE_DATABASE_ID } = require("./config");
+const { FIRESTORE_DATABASE_ID, TEMPLE_ID } = require("./config");
 const domain = require("./temple-content-domain.cjs");
 
 const ADMIN_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS));
-const TEMPLE_ID = "badebaba-kharadi";
 const ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/;
 
 function database() {
