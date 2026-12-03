@@ -13,7 +13,7 @@ describe("temple content platform security boundaries", () => {
 
   it("limits Storage writes to the temple administrator claim and safe image types", async () => {
     const rules = await read("storage.rules");
-    expect(rules).toContain('request.auth.token.templeAdmin == true');
+    expect(rules).toContain("request.auth.token.templeAdmin == true");
     expect(rules).toContain('request.auth.token.templeId == "badebaba-kharadi"');
     expect(rules).toContain("request.resource.size < 10 * 1024 * 1024");
     expect(rules).toContain("image/(jpeg|png|webp)");
@@ -23,7 +23,7 @@ describe("temple content platform security boundaries", () => {
     const functions = await read("functions/temple-content-functions.cjs");
     expect(functions).toContain("request.auth?.token");
     expect(functions).toContain("token.templeAdmin !== true");
-    expect(functions).toContain('token.templeId !== TEMPLE_ID');
+    expect(functions).toContain("token.templeId !== TEMPLE_ID");
     expect(functions).toContain("createdBy");
     expect(functions).toContain("updatedBy");
   });
@@ -50,7 +50,7 @@ describe("temple content platform security boundaries", () => {
     const script = await read("functions/scripts/grant-temple-admin.cjs");
     expect(script).toContain("--confirm");
     expect(script).toContain("setCustomUserClaims");
-    expect(script).toContain('templeAdmin: true');
+    expect(script).toContain("templeAdmin: true");
     expect(script).toContain("getUserByEmail");
     expect(script).toContain("user.uid");
     expect(script).toContain("TEMPLE_ID");
