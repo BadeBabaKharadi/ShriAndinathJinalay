@@ -109,9 +109,19 @@ function createTempleContentHandlers({ db, bucket, clock = () => new Date() }) {
     let rows = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
     if (date && (collection === "announcements" || collection === "schedules")) {
       rows = rows.filter((row) => {
-        if (collection === "schedules" && row.scheduleType === "default") return true;
-        return (!row.startDate || row.startDate <= date) && (!row.endDate || row.endDate >= date);
+        if (collection === "schedules") {
+          if (row.scheduleType === "default") return true;
+          if (row.scheduleType === "date") return row.date === date;
+          return row.scheduleType === "dateRange" && row.startDate <= date && row.endDate >= date;
+        }
+        return row.startDate <= date && row.endDate >= date;
       });
+      if (collection === "schedules") {
+        const exact = rows.filter((row) => row.scheduleType === "date");
+        const ranges = rows.filter((row) => row.scheduleType === "dateRange").sort((a, b) => String(b.startDate).localeCompare(String(a.startDate)));
+        const defaults = rows.filter((row) => row.scheduleType === "default");
+        rows = exact.length ? exact : ranges.length ? [ranges[0]] : defaults.slice(0, 1);
+      }
     }
     if (collection === "memories" || collection === "jainCalendar" || collection === "gallery") {
       rows.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (a.order || 0) - (b.order || 0));
@@ -183,9 +193,17 @@ function createTempleContentHandlers({ db, bucket, clock = () => new Date() }) {
     if (!IMAGE_TYPES.has(contentType) || typeof base64 !== "string") {
       throw new HttpsError("invalid-argument", "Only JPEG, PNG and WebP images are accepted.");
     }
+    if (base64.length > Math.ceil(MAX_IMAGE_BYTES * 4 / 3) + 4) {
+      throw new HttpsError("invalid-argument", "Image must be no larger than 5 MB.");
+    }
     const bytes = Buffer.from(base64, "base64");
-    if (!bytes.length || bytes.length > MAX_IMAGE_BYTES || bytes.toString("base64").replace(/=+$/, "") !== base64.replace(/=+$/, "")) {
-      throw new HttpsError("invalid-argument", "Image must be valid base64 and no larger than 5 MB.");
+    const signatures = {
+      "image/jpeg": bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff,
+      "image/png": bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])),
+      "image/webp": bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP",
+    };
+    if (!bytes.length || bytes.length > MAX_IMAGE_BYTES || bytes.toString("base64").replace(/=+$/, "") !== base64.replace(/=+$/, "") || !signatures[contentType]) {
+      throw new HttpsError("invalid-argument", "Image content does not match its supported image type or exceeds 5 MB.");
     }
     const ext = contentType === "image/jpeg" ? "jpg" : contentType.split("/")[1];
     const path = `temple-content/${randomUUID()}.${ext}`;
