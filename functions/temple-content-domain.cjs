@@ -167,7 +167,7 @@ function validateSiteSettings(record) {
   }
   record.defaultSchedule.forEach((item, index) => {
     requireText(item.title, "defaultSchedule[" + index + "].title", 180);
-    if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(item.startTime || "")) {
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.startTime || "")) {
       throw new TypeError("defaultSchedule[" + index + "].startTime must use HH:mm");
     }
   });
