@@ -55,6 +55,29 @@ test("temple homepage identity and announcement", async ({ page }) => {
   await expect(page.locator("#daily-thought")).not.toBeEmpty();
 });
 
+
+test("festival takes priority over the daily quote in the announcement banner", async ({
+  page,
+}) => {
+  await page.clock.install({
+    time: new Date("2026-12-03T12:00:00+05:30"),
+  });
+  await page.goto("/index.html");
+  await expect(page.locator("#announce-text")).toHaveText(
+    "आज का विशेष पर्व: महावीर स्वामी दीक्षा कल्याणक",
+  );
+});
+
+test("daily quote is shown in the announcement banner when there is no festival", async ({
+  page,
+}) => {
+  await page.goto("/index.html");
+  await expect(page.locator("#announce-text")).toHaveText(
+    "आज का सुविचार: चातुर्मास में प्रतिदिन कुछ समय आत्मचिंतन के लिए निकालें।",
+  );
+  await expect(page.locator("#daily-thought")).toHaveCount(0);
+});
+
 test("today's Hindi date and calendar", async ({ page }) => {
   await page.goto("/index.html");
   await expect(page.locator("#hindi-date")).toHaveText(
