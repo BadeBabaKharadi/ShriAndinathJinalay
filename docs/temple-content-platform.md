@@ -1,0 +1,69 @@
+# Temple content platform
+
+## Production boundary
+
+- Repository: `BadeBabaKharadi/ShriAndinathJinalay`
+- Branch strategy: feature branch and pull request into `master`; never use UAT.
+- Firebase project: `jain-community-platform`
+- Firestore database: `jcp-firestore-db-001` in `asia-south1`.
+- The website remains statically hosted on GitHub Pages. Public content is delivered through the `getTempleHomeContent` callable Cloud Function; the browser does not access Firestore directly.
+- Firestore client rules remain deny-all. Cloud Functions use the Admin SDK and enforce tenant-scoped administrator custom claims for writes.
+
+## Collections
+
+| Collection | Document identity | Important fields |
+|---|---|---|
+| `templeMemories` | Stable memory id | date, tithi, entries[], status, order |
+| `templeSchedules` | Stable schedule id | startDate, endDate, items[], priority, status |
+| `templeAnnouncements` | Stable announcement id | startDate, endDate, title, description, imageUrl, priority, status |
+| `jainQuotes` | Stable quote id | text, order, status |
+| `jainCalendar` | YYYY-MM-DD | date, englishDate, hindiDate, special, specialType, status |
+| `templeGallery` | Stable image id | imageUrl/fileName, title, subtitle, order, status |
+| `templeSiteSettings` | `public` | defaultSchedule[], site.heroImageUrl, site.heroImageAlt |
+
+All date ranges are inclusive and interpreted in `Asia/Kolkata`. Draft and archived records are never returned by the public endpoint. Memories are sorted newest date first. Gallery and list records use explicit order fields for stable ordering.
+
+## Schedule precedence
+
+1. A published exact-date override.
+2. A published date-range override.
+3. The default daily schedule stored in `templeSiteSettings/public.defaultSchedule`.
+
+Within a schedule, sort by `order`, then `startTime`. Default schedule starts with:
+- 07:20 — अभिषेक प्रारंभ
+- 07:40 — शांतिधारा प्रारंभ
+
+## Admin security
+
+The non-publicly-linked admin route is only an additional discovery barrier. Authorization is enforced by Firebase Authentication ID tokens carrying both custom claims:
+- `templeAdmin: true`
+- `templeId: "badebaba-kharadi"`
+
+The custom claim must be granted to a named administrator UID by a trusted operator using Firebase Admin credentials; the website must never allow a user to grant their own claim. Admin APIs write audit fields (`createdBy`, `updatedBy`, `createdAt`, `updatedAt`) and soft-delete records by changing status.
+
+Storage uploads are limited to the `temple-content/{category}/` namespace, authenticated tenant admins, image/jpeg|png|webp and files under 10 MiB. Other Storage paths remain denied.
+
+## Migration
+
+Run from the repository root:
+
+```bash
+npm --prefix migration run migrate-temple-content
+```
+
+This is a read-only dry run by default. It maps the legacy quote, Jain calendar, memory and temple gallery JSON files into stable document IDs, and writes the default schedule and site configuration. It never deletes Firestore documents. Only after backup, review, Functions deployment and administrator approval should the operator run:
+
+```bash
+npm --prefix migration run migrate-temple-content -- --apply --confirm-production
+```
+
+Use Application Default Credentials for the production project. Do not commit service-account keys or secrets. The script targets the named production database, not `(default)`.
+
+## Rollout
+
+1. Deploy Functions and Storage rules only after the production project configuration and Firebase Authentication setup are verified.
+2. Run the migration in dry-run mode and review the document counts.
+3. Back up existing content and run the approved idempotent migration.
+4. Verify public reads and authenticated admin CRUD with a least-privilege admin account.
+5. Deploy the Pages build after the required GitHub Actions checks pass.
+6. Keep the legacy JSON files during the rollback window; they remain the frontend fallback until the Firebase rollout is verified.
