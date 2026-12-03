@@ -24,6 +24,7 @@ const publishPaths = [
   "booth-registration.html",
   "booth-admin-2026.html",
   "food-admin-a7f3c9d2e4b6815f.html",
+  "admin-8f3c2a91d6b74e05.html",
   "stay-admin-b8e1f6a4c9d2730a.html",
   "team.html",
   "components",

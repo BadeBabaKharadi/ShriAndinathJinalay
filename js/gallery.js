@@ -76,23 +76,49 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        const response =
-            await fetch(
-                DATA_URL + "?v=" + Date.now()
-            );
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                `Unable to load gallery.json. HTTP ${response.status}`
-            );
-
+        let loadedFromFirestore = false;
+        if (document.body.dataset.galleryDataUrl === "./data/temple-gallery.json") {
+            try {
+                const parts = new Intl.DateTimeFormat("en-CA", {
+                    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+                }).formatToParts(new Date());
+                const dateParts = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+                const date = dateParts.year + "-" + dateParts.month + "-" + dateParts.day;
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 3500);
+                try {
+                    const response = await fetch(
+                        "https://asia-south1-jain-community-platform.cloudfunctions.net/getTempleHomeContent",
+                        {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ data: { date } }),
+                            signal: controller.signal,
+                            credentials: "omit"
+                        }
+                    );
+                    if (response.ok) {
+                        const payload = await response.json();
+                        if (Array.isArray(payload.result?.gallery)) {
+                            galleryData = payload.result.gallery;
+                            loadedFromFirestore = true;
+                        }
+                    }
+                } finally {
+                    clearTimeout(timeout);
+                }
+            } catch (error) {
+                console.warn("Firestore gallery is unavailable; using the static compatibility data.", error);
+            }
         }
 
-
-        galleryData =
-            await response.json();
+        if (!loadedFromFirestore) {
+            const response = await fetch(DATA_URL + "?v=" + Date.now());
+            if (!response.ok) {
+                throw new Error(`Unable to load gallery.json. HTTP ${response.status}`);
+            }
+            galleryData = await response.json();
+        }
 
 
         // --------------------------------------------------
@@ -129,8 +155,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             galleryData.filter(
                 item =>
                     item &&
-                    typeof item.fileName === "string" &&
-                    item.fileName.trim() !== ""
+                    ((typeof item.fileName === "string" && item.fileName.trim() !== "") ||
+                    (typeof item.imageUrl === "string" && /^https:\/\//i.test(item.imageUrl)))
             );
 
 
@@ -244,8 +270,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
         const imageUrl =
-            IMAGE_PATH +
-            item.fileName;
+            typeof item.imageUrl === "string" && /^https:\/\//i.test(item.imageUrl)
+                ? item.imageUrl
+                : IMAGE_PATH + item.fileName;
 
 
         image.className =

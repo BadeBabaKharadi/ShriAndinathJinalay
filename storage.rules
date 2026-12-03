@@ -1,6 +1,19 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    // Public content can be fetched by URL, but the object namespace cannot be listed.
+    match /temple-content/{category}/{fileName} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if request.auth != null
+        && request.auth.token.templeAdmin == true
+        && request.auth.token.templeId == "badebaba-kharadi"
+        && request.resource != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // All other existing Storage paths remain denied by default.
     match /{allPaths=**} {
       allow read, write: if false;
     }
