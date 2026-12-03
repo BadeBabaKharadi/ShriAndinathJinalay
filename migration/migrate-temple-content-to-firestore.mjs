@@ -149,8 +149,8 @@ console.log(
 
 if (!apply) {
   console.log(
-    "Dry run only. No Firebase connection or writes were performed. Use --apply --confirm-production " +
-      "after reviewing the backup and deployment plan.",
+    "Dry run only. No Firebase connection or writes were performed. " +
+      "Use --apply --confirm-production after reviewing the backup and deployment plan.",
   );
   process.exit(0);
 }
@@ -249,8 +249,8 @@ console.log(
       backedUp: backup.documents.length,
       backupPath,
       rollback:
-        "Restore backup.documents to their original collection/document IDs with an " +
-        "audited operator script.",
+        "Restore backup.documents to their original collection/document IDs " +
+        "with an audited operator script.",
     },
     null,
     2,
