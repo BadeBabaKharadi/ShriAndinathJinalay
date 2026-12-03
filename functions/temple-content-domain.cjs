@@ -66,11 +66,15 @@ function resolveDailySchedule({ date, defaultSchedule = [], overrides = [] }) {
   const matches = overrides
     .filter((entry) => entry.status === "published" && isActiveOnDate(entry, key))
     .sort((a, b) => {
-      const aExact = a.startDate === a.endDate ? 1 : 0;
-      const bExact = b.startDate === b.endDate ? 1 : 0;
+      const aRange = validateDateRange(a);
+      const bRange = validateDateRange(b);
+      const aExact = aRange.startDate === aRange.endDate ? 1 : 0;
+      const bExact = bRange.startDate === bRange.endDate ? 1 : 0;
+      const aSpan = Date.parse(aRange.endDate) - Date.parse(aRange.startDate);
+      const bSpan = Date.parse(bRange.endDate) - Date.parse(bRange.startDate);
       return bExact - aExact ||
         (Number(b.priority || 0) - Number(a.priority || 0)) ||
-        (String(a.startDate).length - String(b.startDate).length) ||
+        (aSpan - bSpan) ||
         String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
     });
   const selected = matches[0];
