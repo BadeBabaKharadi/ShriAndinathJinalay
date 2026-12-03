@@ -10,7 +10,8 @@ const confirmed = process.argv.includes("--confirm-production");
 
 if (!backupPath) {
   throw new Error(
-    "Usage: node restore-temple-content-backup.mjs <backup.json> [--apply --confirm-production]",
+    "Usage: node restore-temple-content-backup.mjs <backup.json> " +
+      "[--apply --confirm-production]",
   );
 }
 
@@ -37,7 +38,9 @@ console.log(
 );
 
 if (!apply) {
-  console.log("No writes performed. Review the backup before applying rollback.");
+  console.log(
+    "No writes performed. Review the backup before applying rollback.",
+  );
   process.exit(0);
 }
 
@@ -47,7 +50,8 @@ if (
   backup.databaseId !== FIRESTORE_DATABASE_ID
 ) {
   throw new Error(
-    "Production rollback requires explicit confirmation and an exact project/database match.",
+    "Production rollback requires explicit confirmation and an exact " +
+      "project/database match.",
   );
 }
 
@@ -90,5 +94,6 @@ for (let offset = 0; offset < pendingDeletes.length; offset += 400) {
 }
 
 console.log(
-  "Rollback completed. Existing documents were restored and unchanged migration-created documents were removed.",
+  "Rollback completed. Existing documents were restored and unchanged " +
+    "migration-created documents were removed.",
 );
