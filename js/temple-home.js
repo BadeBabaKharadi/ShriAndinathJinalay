@@ -105,9 +105,9 @@ function renderHighlights(items) {
     card.className = "temple-highlight-card";
     const date = document.createElement("p");
     date.className = "temple-highlight-date";
-    date.textContent = item.tithi || item.subtitle || item.dateLabel || item.date || "";
-    const title = document.createElement("h3");
-    title.textContent = item.title || "";
+    date.textContent = [item.tithi || item.subtitle || "", item.dateLabel || item.date || ""].filter(Boolean).join(" / ");
+    const title = item.title ? document.createElement("h3") : null;
+    if (title) title.textContent = item.title;
     const entries = document.createElement("ul");
     entries.className = "temple-memory-entries";
     for (const entry of item.entries || []) {
@@ -119,7 +119,9 @@ function renderHighlights(items) {
       row.append(label, detail);
       entries.append(row);
     }
-    card.append(date, title, entries);
+    card.append(date);
+    if (title) card.append(title);
+    card.append(entries);
     grid.append(card);
   }
 }
