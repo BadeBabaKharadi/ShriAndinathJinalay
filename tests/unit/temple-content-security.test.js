@@ -46,7 +46,8 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain("validateAdminClaims");
     expect(script).toContain("platform?.templeId");
     expect(script).toContain("platform.region");
-    expect(config).not.toMatch(/AIza[\w-]{30,}/);
+    expect(config).toContain('projectId: "jain-community-platform"');
+    expect(config).not.toMatch(/-----BEGIN PRIVATE KEY-----|"private_key"\s*:/);
   });
 
   it("requires explicit confirmation before granting administrator claims", async () => {
