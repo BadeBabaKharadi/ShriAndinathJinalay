@@ -168,3 +168,18 @@ body[data-site-section="temple"] {
 .chaturmas-page-title { margin: .4rem auto; color: #552b1c; font-size: clamp(1.15rem, 3vw, 1.8rem); text-align: center; }
 .temple-brand-copy small { display: none; }
 @media (max-width: 760px) { .chaturmas-page-title { padding: 0 .75rem .75rem; } }
+
+
+/* Compact Panchang: current tithi and the next three Jain observances. */
+.temple-date-panel { display: block; margin-top: 1rem; }
+.temple-today { padding: clamp(1rem, 2.5vw, 1.35rem); }
+.temple-today-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.temple-today-heading h2 { font-size: clamp(1.1rem, 3vw, 1.45rem); }
+.temple-english-date { margin-top: 0; font-size: .9rem; }
+.temple-hindi-date { margin: .45rem 0 1rem; font-size: clamp(1.35rem, 3.6vw, 1.8rem); }
+.temple-upcoming { border-top: 1px solid #eadfce; padding-top: .8rem; }
+.temple-upcoming h3 { margin: 0 0 .55rem; color: #70401e; font-size: 1rem; }
+.temple-upcoming-list { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.temple-upcoming-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .7rem; align-items: baseline; padding: .45rem .6rem; border-radius: .55rem; background: #fffaf1; line-height: 1.55; }
+.temple-upcoming-date { color: #94600c; font-size: .88rem; font-weight: 800; white-space: nowrap; }
+.temple-upcoming-name { color: #552b1c; font-weight: 600; }
