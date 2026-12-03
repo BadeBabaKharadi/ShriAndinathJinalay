@@ -11,7 +11,7 @@ test("validates date-bounded announcements and rejects inverted ranges", () => {
 test("rejects unknown collections, impossible dates and forged audit fields", () => {
   assert.throws(() => validateRecord("users", {}), /Unsupported/);
   assert.throws(() => validateRecord("memories", { date: "2026-02-30" }), /date/);
-  const row = validateRecord("memories", { title: " स्मृति ", createdBy: "attacker" });
+  const row = validateRecord("memories", { title: " स्मृति ", date: "2026-10-25", items: [{ category: "दीक्षा", name: "विदित सागर जी" }], createdBy: "attacker" });
   assert.equal(row.title, "स्मृति");
   assert.equal("createdBy" in row, false);
 });
