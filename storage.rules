@@ -1,11 +1,11 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    // Temple media is publicly readable after publication. Only users with the
-    // tenant-scoped administrator custom claim may upload or replace files.
+    // Public content can be fetched by URL, but the object namespace cannot be listed.
     match /temple-content/{category}/{fileName} {
-      allow read: if true;
-      allow write: if request.auth != null
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if request.auth != null
         && request.auth.token.templeAdmin == true
         && request.auth.token.templeId == "badebaba-kharadi"
         && request.resource != null
