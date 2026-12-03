@@ -153,9 +153,9 @@ function renderDailySchedule(schedule) {
 function formatFullDate(dateKey) {
   if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return "";
   const date = new Date(dateKey + "T12:00:00+05:30");
-  return new Intl.DateTimeFormat("hi-IN", {
+  return toHindiDigits(new Intl.DateTimeFormat("hi-IN", {
     day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata",
-  }).format(date);
+  }).format(date));
 }
 
 function renderAnnouncements(items) {
