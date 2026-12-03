@@ -82,21 +82,29 @@ function assertAdmin(request) {
 function createTempleContentHandlers({ db, bucket, clock = () => new Date() }) {
   async function publicList({ collection, date }) {
     if (!COLLECTIONS.includes(collection)) throw new HttpsError("invalid-argument", "Unsupported collection.");
-    let query = db.collection(collection).where("published", "==", true);
-    if (date) {
-      validDate(date, "date");
-      if (collection === "announcements") {
-        query = query.where("startDate", "<=", date).where("endDate", ">=", date);
-      } else if (collection === "schedules") {
-        query = query.where("startDate", "<=", date).where("endDate", ">=", date);
-      }
+    if (date) validDate(date, "date");
+    const snapshot = await db.collection(collection).where("published", "==", true).limit(500).get();
+    let rows = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    if (date && (collection === "announcements" || collection === "schedules")) {
+      rows = rows.filter((row) => {
+        if (collection === "schedules" && row.scheduleType === "default") return true;
+        return (!row.startDate || row.startDate <= date) && (!row.endDate || row.endDate >= date);
+      });
     }
-    const snapshot = await query.get();
-    const rows = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
     if (collection === "memories" || collection === "jainCalendar" || collection === "gallery") {
       rows.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (a.order || 0) - (b.order || 0));
     } else {
       rows.sort((a, b) => (a.order || 0) - (b.order || 0));
+    }
+    if (bucket) {
+      rows = await Promise.all(rows.map(async (row) => {
+        if (!row.imagePath) return row;
+        const [imageUrl] = await bucket.file(row.imagePath).getSignedUrl({
+          action: "read",
+          expires: Date.now() + 15 * 60 * 1000,
+        });
+        return { ...row, imageUrl };
+      }));
     }
     return rows;
   }
