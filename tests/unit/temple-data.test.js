@@ -18,8 +18,14 @@ describe("temple homepage data", () => {
         date: "2026-10-25",
         tithi: "अश्विन शुक्ल पूर्णिमा (शरद पूर्णिमा)",
         entries: expect.arrayContaining([
-          expect.objectContaining({ title: "मुनि दीक्षा", description: "१०८ मुनि श्री विदित सागर जी" }),
-          expect.objectContaining({ title: "ऐलक दीक्षा", description: "१०५ ऐलक श्री विजित सागर जी" }),
+          expect.objectContaining({
+            title: "मुनि दीक्षा",
+            description: "१०८ मुनि श्री विदित सागर जी",
+          }),
+          expect.objectContaining({
+            title: "ऐलक दीक्षा",
+            description: "१०५ ऐलक श्री विजित सागर जी",
+          }),
         ]),
       }),
     );
