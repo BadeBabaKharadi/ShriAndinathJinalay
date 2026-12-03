@@ -130,8 +130,49 @@ function validateAnnouncement(record) {
   requireText(record.id, "id", 128);
   validateDateRange(record);
   requireText(record.title, "title", 180);
-  if (record.imageUrl != null && typeof record.imageUrl !== "string") {
-    throw new TypeError("imageUrl must be a string when supplied");
+  if (record.imageUrl != null && (typeof record.imageUrl !== "string" || !/^https:\/\//i.test(record.imageUrl))) {
+    throw new TypeError("imageUrl must be an HTTPS URL when supplied");
+  }
+  return true;
+}
+
+function validateQuote(record) {
+  requireText(record.id, "id", 128);
+  requireText(record.text || record.quote, "text", 800);
+  return true;
+}
+
+function validateCalendarEntry(record) {
+  requireText(record.id, "id", 128);
+  if (!normalizeDate(record.date)) throw new TypeError("date must use YYYY-MM-DD");
+  requireText(record.hindiDate, "hindiDate", 120);
+  if (record.special != null && typeof record.special !== "string") {
+    throw new TypeError("special must be a string when supplied");
+  }
+  return true;
+}
+
+function validateGalleryItem(record) {
+  requireText(record.id, "id", 128);
+  if (!record.fileName && !record.imageUrl) throw new TypeError("fileName or imageUrl is required");
+  if (record.imageUrl != null && (typeof record.imageUrl !== "string" || !/^https:\/\//i.test(record.imageUrl))) {
+    throw new TypeError("imageUrl must be an HTTPS URL when supplied");
+  }
+  return true;
+}
+
+function validateSiteSettings(record) {
+  if (!Array.isArray(record.defaultSchedule) || record.defaultSchedule.length === 0) {
+    throw new TypeError("defaultSchedule must contain at least one schedule item");
+  }
+  record.defaultSchedule.forEach((item, index) => {
+    requireText(item.title, "defaultSchedule[" + index + "].title", 180);
+    if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(item.startTime || "")) {
+      throw new TypeError("defaultSchedule[" + index + "].startTime must use HH:mm");
+    }
+  });
+  if (record.site != null && (typeof record.site !== "object" || Array.isArray(record.site))) {
+    throw new TypeError("site must be an object");
   }
   return true;
 }
@@ -147,4 +188,8 @@ module.exports = {
   validateMemory,
   validateSchedule,
   validateAnnouncement,
+  validateQuote,
+  validateCalendarEntry,
+  validateGalleryItem,
+  validateSiteSettings,
 };
