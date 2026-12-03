@@ -51,13 +51,13 @@ Run from the repository root:
 npm --prefix migration run migrate-temple-content
 ```
 
-This is a read-only dry run by default. It maps the legacy quote, Jain calendar, memory and temple gallery JSON files into stable document IDs, and writes the default schedule and site configuration. It never deletes Firestore documents. Only after backup, review, Functions deployment and administrator approval should the operator run:
+This is a read-only dry run by default. It maps the legacy quote, Jain calendar, memory and temple gallery JSON files into stable document IDs, and writes the default schedule and site configuration. It backs up every overwritten document before writes, records newly created IDs, skips unchanged source hashes on reruns, and never deletes unrelated Firestore documents. The backup is stored under `migration/backups/`. Only after backup, review, Functions deployment and administrator approval should the operator run:
 
 ```bash
 npm --prefix migration run migrate-temple-content -- --apply --confirm-production
 ```
 
-Use Application Default Credentials for the production project. Do not commit service-account keys or secrets. The script targets the named production database, not `(default)`.
+Use Application Default Credentials for the production project. Do not commit service-account keys or secrets. The script targets the named production database, not `(default)`. A rollback plan can be reviewed without writes using `npm --prefix migration run rollback-temple-content -- migration/backups/<backup-file>.json`; applying requires both `--apply --confirm-production`. Rollback restores overwritten documents and deletes only newly-created documents whose source hash still matches the migration, refusing to delete records modified after migration.
 
 ## Rollout
 
