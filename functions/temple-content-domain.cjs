@@ -1,0 +1,146 @@
+"use strict";
+
+const COLLECTIONS = Object.freeze({
+  memories: "templeMemories",
+  schedules: "templeSchedules",
+  announcements: "templeAnnouncements",
+  quotes: "jainQuotes",
+  calendar: "jainCalendar",
+  gallery: "templeGallery",
+  settings: "templeSiteSettings",
+});
+
+function normalizeDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return null;
+  }
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day ? value : null;
+}
+
+function requireText(value, field, maxLength = 500) {
+  if (typeof value !== "string" || !value.trim() || value.trim().length > maxLength) {
+    throw new TypeError(field + " must be a non-empty string of at most " + maxLength + " characters");
+  }
+  return value.trim();
+}
+
+function validateDateRange(record) {
+  const startDate = normalizeDate(record.startDate || record.date);
+  const endDate = normalizeDate(record.endDate || record.date);
+  if (!startDate || !endDate || startDate > endDate) {
+    throw new TypeError("A valid inclusive startDate/endDate range is required");
+  }
+  return { startDate, endDate };
+}
+
+function isActiveOnDate(record, date) {
+  const key = normalizeDate(date);
+  if (!key || record.status !== "published") return false;
+  const range = validateDateRange(record);
+  return range.startDate <= key && key <= range.endDate;
+}
+
+function sortMemoriesNewestFirst(records) {
+  return [...records].sort((a, b) => {
+    const dateOrder = String(b.date || "").localeCompare(String(a.date || ""));
+    if (dateOrder) return dateOrder;
+    return Number(a.order || 0) - Number(b.order || 0);
+  });
+}
+
+function sortOrderedItems(records) {
+  return [...records].sort((a, b) =>
+    Number(a.order || 0) - Number(b.order || 0) ||
+    String(a.startTime || "").localeCompare(String(b.startTime || "")) ||
+    String(a.id || "").localeCompare(String(b.id || "")),
+  );
+}
+
+function resolveDailySchedule({ date, defaultSchedule = [], overrides = [] }) {
+  const key = normalizeDate(date);
+  if (!key) throw new TypeError("date must use YYYY-MM-DD");
+  const matches = overrides
+    .filter((entry) => entry.status === "published" && isActiveOnDate(entry, key))
+    .sort((a, b) => {
+      const aExact = a.startDate === a.endDate ? 1 : 0;
+      const bExact = b.startDate === b.endDate ? 1 : 0;
+      return bExact - aExact ||
+        (Number(b.priority || 0) - Number(a.priority || 0)) ||
+        (String(a.startDate).length - String(b.startDate).length) ||
+        String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
+    });
+  const selected = matches[0];
+  return {
+    date: key,
+    source: selected ? "override" : "default",
+    scheduleId: selected?.id || null,
+    items: sortOrderedItems(selected ? selected.items || [] : defaultSchedule),
+  };
+}
+
+function getActiveAnnouncements(records, date) {
+  return records
+    .filter((entry) => isActiveOnDate(entry, date))
+    .sort((a, b) =>
+      Number(b.priority || 0) - Number(a.priority || 0) ||
+      Number(a.order || 0) - Number(b.order || 0) ||
+      String(a.id || "").localeCompare(String(b.id || "")),
+    );
+}
+
+function validateMemory(record) {
+  requireText(record.id, "id", 128);
+  const date = normalizeDate(record.date);
+  if (!date) throw new TypeError("date must use YYYY-MM-DD");
+  requireText(record.title, "title", 180);
+  if (!Array.isArray(record.entries) || record.entries.length === 0) {
+    throw new TypeError("entries must contain at least one structured memory entry");
+  }
+  record.entries.forEach((entry, index) => {
+    requireText(entry.title, "entries[" + index + "].title", 120);
+    requireText(entry.description, "entries[" + index + "].description", 300);
+  });
+  return true;
+}
+
+function validateSchedule(record) {
+  requireText(record.id, "id", 128);
+  validateDateRange(record);
+  if (!Array.isArray(record.items) || record.items.length === 0) {
+    throw new TypeError("items must contain at least one schedule item");
+  }
+  record.items.forEach((item, index) => {
+    requireText(item.title, "items[" + index + "].title", 180);
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.startTime || "")) {
+      throw new TypeError("items[" + index + "].startTime must use HH:mm");
+    }
+  });
+  return true;
+}
+
+function validateAnnouncement(record) {
+  requireText(record.id, "id", 128);
+  validateDateRange(record);
+  requireText(record.title, "title", 180);
+  if (record.imageUrl != null && typeof record.imageUrl !== "string") {
+    throw new TypeError("imageUrl must be a string when supplied");
+  }
+  return true;
+}
+
+module.exports = {
+  COLLECTIONS,
+  normalizeDate,
+  isActiveOnDate,
+  sortMemoriesNewestFirst,
+  sortOrderedItems,
+  resolveDailySchedule,
+  getActiveAnnouncements,
+  validateMemory,
+  validateSchedule,
+  validateAnnouncement,
+};
