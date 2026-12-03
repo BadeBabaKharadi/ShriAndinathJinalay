@@ -30,11 +30,13 @@ function serializeSnapshot(snapshot) {
 }
 
 function publicRecord(record) {
-  const {
-    createdAt, createdBy, updatedAt, updatedBy, deletedAt, deletedBy,
-    imageStoragePath, source, ...content
-  } = record;
-  return content;
+  const privateFields = new Set([
+    "createdAt", "createdBy", "updatedAt", "updatedBy",
+    "deletedAt", "deletedBy", "imageStoragePath", "source",
+  ]);
+  return Object.fromEntries(
+    Object.entries(record).filter(([key]) => !privateFields.has(key)),
+  );
 }
 
 async function getTempleHomeContentHandler(request) {
@@ -50,7 +52,10 @@ async function getTempleHomeContentHandler(request) {
   const memories = domain.sortMemoriesNewestFirst(records[domain.COLLECTIONS.memories]);
   const schedules = records[domain.COLLECTIONS.schedules].filter((item) => item.scheduleType !== "default");
   const settings = await db.collection(domain.COLLECTIONS.settings).doc("public").get();
-  const defaultSchedule = settings.exists ? settings.data().defaultSchedule || [] : [
+  const settingsData = settings.exists && settings.get("status") === "published"
+    ? settings.data()
+    : {};
+  const defaultSchedule = settingsData.defaultSchedule || [
     { id: "abhishek", title: "अभिषेक प्रारंभ", startTime: "07:20", order: 1 },
     { id: "shantidhara", title: "शांतिधारा प्रारंभ", startTime: "07:40", order: 2 },
   ];
@@ -65,7 +70,7 @@ async function getTempleHomeContentHandler(request) {
     quotes: records[domain.COLLECTIONS.quotes].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)).map(publicRecord),
     calendar: calendar.map(publicRecord),
     gallery: records[domain.COLLECTIONS.gallery].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)).map(publicRecord),
-    site: settings.exists ? publicRecord(settings.data().site || {}) : {},
+    site: publicRecord(settingsData.site || {}),
   };
 }
 
