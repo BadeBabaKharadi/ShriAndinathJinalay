@@ -96,8 +96,7 @@ async function loadTempleHome() {
   const englishDate = document.getElementById("english-date");
   const hindiDate = document.getElementById("hindi-date");
   const special = document.getElementById("today-special");
-  const dailyThought = document.getElementById("daily-thought");
-  const dailyFestival = document.getElementById("daily-festival");
+  const announcementText = document.getElementById("announce-text");
   const footerLocation = document.getElementById("footer-location");
   if (footerLocation) footerLocation.textContent = "ड्रीम्स वीरोदय सोसाइटी, खराड़ी, पुणे";
 
@@ -114,17 +113,30 @@ async function loadTempleHome() {
   }
   if (hindiDate) hindiDate.textContent = todayEntry?.hindiDate || "हिन्दी पंचांग तिथि उपलब्ध नहीं है";
   if (special) special.textContent = todayEntry?.special || "आज के लिए कोई विशेष पर्व नहीं है।";
-  if (dailyFestival) dailyFestival.textContent = todayEntry?.special
-    ? "आज का विशेष पर्व: " + todayEntry.special.replaceAll(";", " • ")
-    : "आज कोई विशेष पर्व निर्धारित नहीं है।";
-
   try {
     const announcements = await readJson("./data/announcements.json");
-    const daily = announcements.find((entry) => entry.date === todayKey);
-    if (dailyThought) dailyThought.textContent = daily?.text || "आज का सुविचार शीघ्र उपलब्ध होगा।";
+    const quotes = announcements.filter((quote) => typeof quote === "string" && quote.trim());
+    if (quotes.length && announcementText) {
+      // One shared quote per local calendar day; loop after the final quote.
+      const anchorDay = Date.UTC(2026, 7, 1);
+      const currentDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+      const elapsedDays = Math.floor((currentDay - anchorDay) / 86400000);
+      const quoteIndex = ((elapsedDays % quotes.length) + quotes.length) % quotes.length;
+      announcementText.textContent = todayEntry?.special
+        ? "आज का विशेष पर्व: " + todayEntry.special.replaceAll(";", " • ")
+        : "आज का सुविचार: " + quotes[quoteIndex];
+    } else if (announcementText) {
+      announcementText.textContent = todayEntry?.special
+        ? "आज का विशेष पर्व: " + todayEntry.special.replaceAll(";", " • ")
+        : "जय जिनेन्द्र! मंदिर में आपका हार्दिक स्वागत है।";
+    }
   } catch (error) {
-    console.warn("आज का सुविचार उपलब्ध नहीं है:", error);
-    if (dailyThought) dailyThought.textContent = "आज का सुविचार उपलब्ध नहीं है।";
+    console.warn("आज का सुविचार लोड नहीं हो सका:", error);
+    if (announcementText) {
+      announcementText.textContent = todayEntry?.special
+        ? "आज का विशेष पर्व: " + todayEntry.special.replaceAll(";", " • ")
+        : "जय जिनेन्द्र! मंदिर में आपका हार्दिक स्वागत है।";
+    }
   }
 
   let highlights = [];

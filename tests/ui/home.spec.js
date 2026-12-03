@@ -1,9 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
+test.beforeEach(async ({ page }, testInfo) => {
+  const fixedTime =
+    testInfo.title ===
+    "festival takes priority over the daily quote in the announcement banner"
+      ? "2026-12-03T12:00:00+05:30"
+      : "2026-12-01T12:00:00+05:30";
+
+  await page.addInitScript((time) => {
     const NativeDate = Date;
-    const fixedTime = new NativeDate("2026-12-01T12:00:00+05:30").getTime();
+    const fixedTime = new NativeDate(time).getTime();
 
     class FixedDate extends NativeDate {
       constructor(...args) {
@@ -16,7 +22,7 @@ test.beforeEach(async ({ page }) => {
     }
 
     globalThis.Date = FixedDate;
-  });
+  }, fixedTime);
 });
 
 test("temple homepage identity and announcement", async ({ page }) => {
@@ -49,10 +55,32 @@ test("temple homepage identity and announcement", async ({ page }) => {
     "जिनधर्म आराधना चातुर्मास",
   );
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await expect(page.locator("#daily-thought-title")).toHaveText(
-    "आज का सुविचार एवं विशेष पर्व",
+  await expect(page.locator("#announce-text")).toHaveText(
+    "आज का सुविचार: चातुर्मास में प्रतिदिन कुछ समय आत्मचिंतन के लिए निकालें।",
   );
-  await expect(page.locator("#daily-thought")).not.toBeEmpty();
+  await expect(page.locator("#daily-thought")).toHaveCount(0);
+});
+
+test("festival takes priority over the daily quote in the announcement banner", async ({
+  page,
+}) => {
+  await page.clock.install({
+    time: new Date("2026-12-03T12:00:00+05:30"),
+  });
+  await page.goto("/index.html");
+  await expect(page.locator("#announce-text")).toHaveText(
+    "आज का विशेष पर्व: महावीर स्वामी दीक्षा कल्याणक",
+  );
+});
+
+test("daily quote is shown in the announcement banner when there is no festival", async ({
+  page,
+}) => {
+  await page.goto("/index.html");
+  await expect(page.locator("#announce-text")).toHaveText(
+    "आज का सुविचार: चातुर्मास में प्रतिदिन कुछ समय आत्मचिंतन के लिए निकालें।",
+  );
+  await expect(page.locator("#daily-thought")).toHaveCount(0);
 });
 
 test("today's Hindi date and calendar", async ({ page }) => {
