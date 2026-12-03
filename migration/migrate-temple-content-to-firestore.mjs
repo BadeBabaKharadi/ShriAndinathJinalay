@@ -64,7 +64,7 @@ const records = [
       site: {
         title: "श्री १००८ आदिनाथ दिगंबर जैन मंदिर, खराड़ी, पुणे",
         location: home.location || "ड्रीम्स वीरोदय सोसाइटी, खराड़ी, पुणे",
-        heroImageUrl: "",
+        heroImageUrl: "https://badebabakharadi.com/images/temple/badebaba-hero.jpg",
         heroImageAlt: "श्री 1008 आदिनाथ भगवान बड़े बाबा का मूल मंदिर दर्शन",
       },
       legacyHome: home,
