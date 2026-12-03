@@ -39,7 +39,7 @@ The non-publicly-linked admin route is only an additional discovery barrier. Aut
 - `templeAdmin: true`
 - `templeId: "badebaba-kharadi"`
 
-The custom claim must be granted to a named administrator UID by a trusted operator using Firebase Admin credentials; the website must never allow a user to grant their own claim. Admin APIs write audit fields (`createdBy`, `updatedBy`, `createdAt`, `updatedAt`) and soft-delete records by changing status.
+The custom claim must be granted by a trusted operator using Firebase Admin credentials. The bootstrap script accepts the administrator email, resolves the Firebase Authentication account with getUserByEmail, rejects disabled accounts, and grants claims to the resolved UID. The website must never allow a user to grant their own claim. Admin APIs write audit fields (`createdBy`, `updatedBy`, `createdAt`, `updatedAt`) and soft-delete records by changing status.
 
 Storage uploads are limited to the `temple-content/{category}/` namespace, authenticated tenant admins, image/jpeg|png|webp and files under 10 MiB. Other Storage paths remain denied.
 
@@ -75,10 +75,10 @@ The admin page intentionally remains inactive until the Firebase Web App's publi
 Create or identify the administrator in Firebase Authentication, then grant the tenant-scoped custom claims from a trusted environment with Application Default Credentials:
 
 ```bash
-node functions/scripts/grant-temple-admin.cjs <FIREBASE_AUTH_UID> --confirm
+node functions/scripts/grant-temple-admin.cjs arpit.j.jain@gmail.com --confirm
 ```
 
-This operation preserves existing custom claims and never grants access based on the hidden URL or an email supplied by the browser. The administrator must sign out and sign in again to refresh the ID token. Never expose service-account credentials in GitHub Pages or commit them to the repository.
+This operation preserves existing custom claims and never grants access based on the hidden URL or an email supplied by the browser. The script prints the resolved email and UID for audit. The administrator must sign out and sign in again to refresh the ID token. Never expose service-account credentials in GitHub Pages or commit them to the repository.
 
 ## GitHub Actions deployment prerequisites
 
