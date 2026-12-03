@@ -24,11 +24,10 @@ test("memories are ordered newest date first with stable manual ordering", () =>
     { id: "later-b", date: "2026-10-25", order: 2 },
     { id: "later-a", date: "2026-10-25", order: 1 },
   ]);
-  assert.deepEqual(result.map((entry) => entry.id), [
-    "later-a",
-    "later-b",
-    "older",
-  ]);
+  assert.deepEqual(
+    result.map((entry) => entry.id),
+    ["later-a", "later-b", "older"],
+  );
 });
 
 test("date-specific schedule overrides a date-range schedule and default", () => {
@@ -43,17 +42,13 @@ test("date-specific schedule overrides a date-range schedule and default", () =>
         startDate: "2026-12-01",
         endDate: "2026-12-05",
         status: "published",
-        items: [
-          { id: "range-item", title: "प्रवचन", startTime: "08:00" },
-        ],
+        items: [{ id: "range-item", title: "प्रवचन", startTime: "08:00" }],
       },
       {
         id: "exact",
         date: "2026-12-03",
         status: "published",
-        items: [
-          { id: "exact-item", title: "विशेष पूजा", startTime: "09:00" },
-        ],
+        items: [{ id: "exact-item", title: "विशेष पूजा", startTime: "09:00" }],
       },
     ],
   });
@@ -80,7 +75,10 @@ test("default schedule is used when no published override matches", () => {
     ],
   });
   assert.equal(result.source, "default");
-  assert.deepEqual(result.items.map((item) => item.id), ["earlier", "later"]);
+  assert.deepEqual(
+    result.items.map((item) => item.id),
+    ["earlier", "later"],
+  );
 });
 
 test("announcements are hidden outside their inclusive published date range", () => {
@@ -183,60 +181,54 @@ test("validates optional announcement image URL field", () => {
   );
 });
 
-test(
-  "validates quotes, Jain calendar dates, gallery URLs and default schedule",
-  () => {
-    const domain = require("../temple-content-domain.cjs");
-    assert.equal(
-      domain.validateQuote({ id: "q1", text: "अहिंसा परमो धर्मः" }),
-      true,
-    );
-    assert.equal(
+test("validates quotes, Jain calendar dates, gallery URLs and default schedule", () => {
+  const domain = require("../temple-content-domain.cjs");
+  assert.equal(
+    domain.validateQuote({ id: "q1", text: "अहिंसा परमो धर्मः" }),
+    true,
+  );
+  assert.equal(
+    domain.validateCalendarEntry({
+      id: "2026-12-03",
+      date: "2026-12-03",
+      hindiDate: "मार्गशीर्ष कृष्ण अष्टमी",
+    }),
+    true,
+  );
+  assert.equal(
+    domain.validateGalleryItem({
+      id: "hero",
+      fileName: "badebaba-hero.jpg",
+    }),
+    true,
+  );
+  assert.equal(
+    domain.validateSiteSettings({
+      defaultSchedule: [{ title: "अभिषेक प्रारंभ", startTime: "07:20" }],
+      site: { heroImageUrl: "" },
+    }),
+    true,
+  );
+  assert.throws(() => domain.validateQuote({ id: "bad", text: "" }), /text/);
+  assert.throws(
+    () =>
       domain.validateCalendarEntry({
-        id: "2026-12-03",
-        date: "2026-12-03",
-        hindiDate: "मार्गशीर्ष कृष्ण अष्टमी",
+        id: "bad",
+        date: "2026-02-30",
+        hindiDate: "अष्टमी",
       }),
-      true,
-    );
-    assert.equal(
+    /date/,
+  );
+  assert.throws(
+    () =>
       domain.validateGalleryItem({
-        id: "hero",
-        fileName: "badebaba-hero.jpg",
+        id: "bad",
+        imageUrl: "javascript:alert(1)",
       }),
-      true,
-    );
-    assert.equal(
-      domain.validateSiteSettings({
-        defaultSchedule: [{ title: "अभिषेक प्रारंभ", startTime: "07:20" }],
-        site: { heroImageUrl: "" },
-      }),
-      true,
-    );
-    assert.throws(
-      () => domain.validateQuote({ id: "bad", text: "" }),
-      /text/,
-    );
-    assert.throws(
-      () =>
-        domain.validateCalendarEntry({
-          id: "bad",
-          date: "2026-02-30",
-          hindiDate: "अष्टमी",
-        }),
-      /date/,
-    );
-    assert.throws(
-      () =>
-        domain.validateGalleryItem({
-          id: "bad",
-          imageUrl: "javascript:alert(1)",
-        }),
-      /HTTPS/,
-    );
-    assert.throws(
-      () => domain.validateSiteSettings({ defaultSchedule: [] }),
-      /defaultSchedule/,
-    );
-  },
-);
+    /HTTPS/,
+  );
+  assert.throws(
+    () => domain.validateSiteSettings({ defaultSchedule: [] }),
+    /defaultSchedule/,
+  );
+});
