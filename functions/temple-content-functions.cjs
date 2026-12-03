@@ -144,7 +144,9 @@ async function deleteTempleContentHandler(request) {
   const db = database();
   const ref = db.collection(collectionName).doc(id);
   const existing = await ref.get();
-  const imageStoragePath = existing.exists ? existing.get("imageStoragePath") : null;
+  const imageStoragePath = existing.exists
+    ? existing.get("imageStoragePath") || existing.get("site.heroImageStoragePath")
+    : null;
   if (typeof imageStoragePath === "string" && /^temple-content\/[A-Za-z0-9_-]+\/[A-Za-z0-9._-]+$/.test(imageStoragePath)) {
     await getStorage().bucket().file(imageStoragePath).delete({ ignoreNotFound: true });
   }
