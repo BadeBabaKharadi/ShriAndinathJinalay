@@ -123,15 +123,20 @@ test("Sharad Poornima highlight records both Diksha ceremonies", async ({
     "#temple-highlights-grid .temple-highlight-card",
   );
   await expect(highlights).toHaveCount(1);
-  await expect(highlights).toContainText("अश्विन शुक्ल पूर्णिमा (शरद पूर्णिमा)");
+  await expect(highlights).toContainText(
+    "अश्विन शुक्ल पूर्णिमा (शरद पूर्णिमा)",
+  );
   await expect(highlights).toContainText("२५ अक्टूबर २०२६");
   await expect(highlights).toContainText("मुनि दीक्षा");
   await expect(highlights).toContainText("१०८ मुनि श्री विदित सागर जी");
   await expect(highlights).toContainText("ऐलक दीक्षा");
   await expect(highlights).toContainText("१०५ ऐलक श्री विजित सागर जी");
-  await expect(page.locator("#highlights-title")).toHaveText("जिनालय की स्मृतियाँ");
-  await expect(page.locator(".temple-highlights .temple-section-kicker")).toHaveCount(0);
-
+  await expect(page.locator("#highlights-title")).toHaveText(
+    "जिनालय की स्मृतियाँ",
+  );
+  await expect(
+    page.locator(".temple-highlights .temple-section-kicker"),
+  ).toHaveCount(0);
 });
 
 test("daily quote and festival are not displayed in Chaturmas", async ({
@@ -148,7 +153,9 @@ test("daily quote and festival are not displayed in Chaturmas", async ({
   await expect(page.locator(".location-name")).toHaveCount(0);
 });
 
-test("daily schedule shows the regular Abhishek and Shantidhara timings", async ({ page }) => {
+test("daily schedule shows the regular Abhishek and Shantidhara timings", async ({
+  page,
+}) => {
   await page.goto("/index.html");
   await expect(page.locator("#schedule-title")).toHaveText("आज का कार्यक्रम");
   const items = page.locator("#temple-daily-schedule li");
@@ -159,41 +166,53 @@ test("daily schedule shows the regular Abhishek and Shantidhara timings", async 
   await expect(items.nth(1)).toContainText("शांतिधारा प्रारंभ");
 });
 
-test("optional announcement section stays hidden when no announcement is active", async ({ page }) => {
+test("optional announcement section stays hidden when no announcement is active", async ({
+  page,
+}) => {
   await page.goto("/index.html");
   await expect(page.locator("#temple-announcements")).toBeHidden();
 });
 
-test("announcement card renders its configured date range and optional image", async ({ page }) => {
-  await page.route("https://asia-south1-jain-community-platform.cloudfunctions.net/getTempleHomeContent", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        result: {
-          date: "2026-12-03",
-          memories: [],
-          schedule: { items: [] },
-          quotes: [],
-          calendar: [],
-          gallery: [],
-          site: {},
-          announcements: [{
-            id: "muni-visit",
-            startDate: "2026-12-03",
-            endDate: "2026-12-04",
-            title: "मुनि श्री सुपार्श्व सागर जी विराजमान",
-            imageUrl: "https://example.test/muni.jpg",
-            imageAlt: "मुनि श्री सुपार्श्व सागर जी",
-          }],
-        },
-      }),
-    });
-  });
+test("announcement card renders its configured date range and optional image", async ({
+  page,
+}) => {
+  await page.route(
+    "https://asia-south1-jain-community-platform.cloudfunctions.net/getTempleHomeContent",
+    async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          result: {
+            date: "2026-12-03",
+            memories: [],
+            schedule: { items: [] },
+            quotes: [],
+            calendar: [],
+            gallery: [],
+            site: {},
+            announcements: [
+              {
+                id: "muni-visit",
+                startDate: "2026-12-03",
+                endDate: "2026-12-04",
+                title: "मुनि श्री सुपार्श्व सागर जी विराजमान",
+                imageUrl: "https://example.test/muni.jpg",
+                imageAlt: "मुनि श्री सुपार्श्व सागर जी",
+              },
+            ],
+          },
+        }),
+      });
+    },
+  );
   await page.goto("/index.html");
   const section = page.locator("#temple-announcements");
   await expect(section).toBeVisible();
   await expect(section).toContainText("मुनि श्री सुपार्श्व सागर जी विराजमान");
   await expect(section).toContainText("३ दिसंबर २०२६ – ४ दिसंबर २०२६");
-  await expect(section.locator("img")).toHaveAttribute("alt", "मुनि श्री सुपार्श्व सागर जी");
+  await expect(section.locator("img")).toHaveAttribute(
+    "alt",
+    "मुनि श्री सुपार्श्व सागर जी",
+  );
 });
