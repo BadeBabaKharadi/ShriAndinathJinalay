@@ -159,7 +159,7 @@ const backupPath = path.join(
   backupDirectory,
   "temple-content-" + new Date().toISOString().replaceAll(":", "-") + ".json",
 );
-await writeFile(backupPath, JSON.stringify(backup, null, 2) + "\\n", { flag: "wx" });
+await writeFile(backupPath, JSON.stringify(backup, null, 2) + "\n", { flag: "wx" });
 for (let offset = 0; offset < pending.length; offset += 400) {
   const batch = db.batch();
   for (const entry of pending.slice(offset, offset + 400)) {
