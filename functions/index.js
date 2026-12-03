@@ -249,3 +249,52 @@ Object.assign(exports, require("./booth-functions.cjs"));
 
 
 Object.assign(exports, require("./temple-content-functions.cjs"));
+
+
+// Temple content platform: public reads are limited to published records;
+// writes require a Firebase Auth identity carrying the temple content admin claim.
+const templeContent = require("./temple-content");
+
+exports.templeContentList = onCall(callableOptions(), async (request) => {
+  try {
+    const { type, date } = request.data || {};
+    return {
+      items: await templeContent.listPublishedContent({
+        db: getFirestore(undefined, FIRESTORE_DATABASE_ID),
+        type,
+        date,
+      }),
+    };
+  } catch (error) {
+    if (error.code === "permission-denied") throw new HttpsError("permission-denied", error.message);
+    throw new HttpsError("invalid-argument", error.message);
+  }
+});
+
+exports.templeContentSave = onCall(callableOptions(), async (request) => {
+  try {
+    return await templeContent.saveContent({
+      db: getFirestore(undefined, FIRESTORE_DATABASE_ID),
+      auth: request.auth,
+      type: request.data?.type,
+      input: request.data?.input,
+    });
+  } catch (error) {
+    if (error.code === "permission-denied") throw new HttpsError("permission-denied", error.message);
+    throw new HttpsError("invalid-argument", error.message);
+  }
+});
+
+exports.templeContentDelete = onCall(callableOptions(), async (request) => {
+  try {
+    return await templeContent.deleteContent({
+      db: getFirestore(undefined, FIRESTORE_DATABASE_ID),
+      auth: request.auth,
+      type: request.data?.type,
+      id: request.data?.id,
+    });
+  } catch (error) {
+    if (error.code === "permission-denied") throw new HttpsError("permission-denied", error.message);
+    throw new HttpsError("invalid-argument", error.message);
+  }
+});
