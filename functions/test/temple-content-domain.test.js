@@ -155,7 +155,7 @@ test("validates schedule times and inclusive date ranges", () => {
         endDate: "2026-12-02",
         items: [{ title: "अभिषेक", startTime: "25:00" }],
       }),
-    /inclusive date/,
+    /inclusive startDate\/endDate range/,
   );
 });
 
