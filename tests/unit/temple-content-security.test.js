@@ -14,7 +14,9 @@ describe("temple content platform security boundaries", () => {
   it("limits Storage writes to the temple administrator claim and safe image types", async () => {
     const rules = await read("storage.rules");
     expect(rules).toContain("request.auth.token.templeAdmin == true");
-    expect(rules).toContain('request.auth.token.templeId == "badebaba-kharadi"');
+    expect(rules).toContain(
+      'request.auth.token.templeId == "badebaba-kharadi"',
+    );
     expect(rules).toContain("request.resource.size < 10 * 1024 * 1024");
     expect(rules).toContain("image/(jpeg|png|webp)");
   });
