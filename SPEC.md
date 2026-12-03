@@ -726,3 +726,16 @@ Reassess the Flutter decision only after Phase C has demonstrated regular member
 | Days 2–3 | Implement the smallest vertical slice and its unit tests |
 | Day 4 | Add integration/UI tests; test mobile and error states |
 | Day 5 | Review diff, update docs/changelog, run full CI, deploy preview, and record the next week's starting point |
+
+
+## 10.2 Firestore-driven temple content (incremental release)
+
+The production Firebase project is `jain-community-platform`; every Functions/Admin SDK operation must explicitly use Firestore database `jcp-firestore-db-001` in `asia-south1`. The deleted `(default)` database must never be recreated or targeted.
+
+Content collections: `memories`, `schedules`, `announcements`, `quotes`, `jainCalendar`, `gallery`, and `heroImages`. Public content is published-only. The Functions layer owns reads and writes; Firestore and Storage client rules remain deny-by-default. Callable Functions require App Check; every mutation additionally requires a Firebase Auth token with the server-assigned `templeAdmin` custom claim. Browser code must never assign roles or be trusted as the authorization boundary.
+
+Memories are structured records with a date, tithi/date label, optional image, and ordered event items. They render newest first. Daily schedules support `default`, `date`, and `dateRange` records, with a date-specific record taking precedence over a range and the default. Announcements require inclusive start/end dates and disappear outside that window. Quotes and Jain calendar entries retain their existing source text and date values. Gallery and hero records point to private Storage object paths; public reads use short-lived signed URLs.
+
+Every mutation records immutable creator/updater identity and timestamps, plus an audit event. Image uploads are limited to JPEG/PNG/WebP and 5 MB. Content schema validation is server-side. The unguessable admin URL is only obscurity; Firebase Authentication, App Check, custom claims and server authorization are mandatory.
+
+The migration scripts default to dry-run, use deterministic document IDs, capture pre-import snapshots, never overwrite an existing deterministic document, and require explicit production confirmation for writes/rollback. No production migration, rules/index deployment, Functions deployment, admin claim assignment or content cutover may occur without verified project access and explicit owner approval. Preserve legacy JSON/assets until a successful cutover and rollback window are accepted.
