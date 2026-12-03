@@ -41,7 +41,8 @@ describe("temple content platform security boundaries", () => {
     expect(page).toContain('name="robots" content="noindex, nofollow"');
     expect(script).toContain("signInWithEmailAndPassword");
     expect(script).toContain("validateAdminClaims");
-    expect(script).toContain('templeId === "badebaba-kharadi"');
+    expect(script).toContain("platform?.templeId");
+    expect(script).toContain("platform.region");
     expect(config).not.toMatch(/AIza[\w-]{30,}/);
   });
 
@@ -50,6 +51,9 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain("--confirm");
     expect(script).toContain("setCustomUserClaims");
     expect(script).toContain('templeAdmin: true');
-    expect(script).toContain('templeId: "badebaba-kharadi"');
+    expect(script).toContain("getUserByEmail");
+    expect(script).toContain("user.uid");
+    expect(script).toContain("TEMPLE_ID");
+    expect(script).toContain("disabled");
   });
 });
