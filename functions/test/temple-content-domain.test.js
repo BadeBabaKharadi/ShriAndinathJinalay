@@ -68,7 +68,7 @@ test("validates structured memory entries instead of paragraph-only content", ()
   assert.equal(validateMemory({
     id: "sharad-poornima-2026",
     date: "2026-10-25",
-    title: "अश्विन शुक्ल पूर्णिमा (शरद पूर्णिमा)",
+    tithi: "अश्विन शुक्ल पूर्णिमा (शरद पूर्णिमा)",
     entries: [
       { title: "मुनि दीक्षा", description: "१०८ मुनि श्री विदित सागर जी" },
       { title: "ऐलक दीक्षा", description: "१०५ ऐलक श्री विजित सागर जी" },
