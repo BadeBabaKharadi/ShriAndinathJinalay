@@ -79,3 +79,7 @@ node functions/scripts/grant-temple-admin.cjs <FIREBASE_AUTH_UID> --confirm
 ```
 
 This operation preserves existing custom claims and never grants access based on the hidden URL or an email supplied by the browser. The administrator must sign out and sign in again to refresh the ID token. Never expose service-account credentials in GitHub Pages or commit them to the repository.
+
+## GitHub Actions deployment prerequisites
+
+The `Deploy temple Firebase services` workflow uses Google Workload Identity Federation (no long-lived service-account JSON key). Configure the GitHub Actions secrets `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT`, and the `firebase-production` environment. The Google service account must be restricted to this repository's GitHub OIDC subject and granted the minimum Firebase/Cloud Functions deployment roles plus Service Account User for the Functions runtime identity. Without these secrets, Firebase Functions and Storage rules cannot be deployed; Pages CI remains separate.
