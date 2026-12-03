@@ -57,6 +57,18 @@ const records = [
     data: { ...entry, order: index + 1, status: "published", source: "data/temple-gallery.json" },
   })),
   {
+    collection: "templeAnnouncements",
+    id: "muni-shri-suparshva-sagar-2026-12-03",
+    data: {
+      startDate: "2026-12-03",
+      endDate: "2026-12-04",
+      title: "मुनि श्री सुपार्श्व सागर जी विराजमान",
+      description: "३ एवं ४ दिसंबर २०२६",
+      status: "published",
+      priority: 10,
+    },
+  },
+  {
     collection: "templeSiteSettings",
     id: "public",
     data: {
