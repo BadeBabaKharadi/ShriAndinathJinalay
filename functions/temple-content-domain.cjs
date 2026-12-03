@@ -96,7 +96,7 @@ function validateMemory(record) {
   requireText(record.id, "id", 128);
   const date = normalizeDate(record.date);
   if (!date) throw new TypeError("date must use YYYY-MM-DD");
-  requireText(record.title, "title", 180);
+  requireText(record.tithi || record.title, "tithi", 180);
   if (!Array.isArray(record.entries) || record.entries.length === 0) {
     throw new TypeError("entries must contain at least one structured memory entry");
   }
