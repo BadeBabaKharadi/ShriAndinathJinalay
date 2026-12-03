@@ -10,7 +10,7 @@ const {
   validateMemory,
   validateSchedule,
   validateAnnouncement,
-} = require("../temple-content-domain");
+} = require("../temple-content-domain.cjs");
 
 test("normalizes only real ISO calendar dates", () => {
   assert.equal(normalizeDate("2026-12-03"), "2026-12-03");
@@ -89,7 +89,7 @@ test("validates schedule times and inclusive date ranges", () => {
     startDate: "2026-12-03",
     endDate: "2026-12-02",
     items: [{ title: "अभिषेक", startTime: "25:00" }],
-  }), /date range/);
+  }), /inclusive date/);
 });
 
 test("validates optional announcement image URL field", () => {
