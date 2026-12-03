@@ -163,3 +163,37 @@ test("optional announcement section stays hidden when no announcement is active"
   await page.goto("/index.html");
   await expect(page.locator("#temple-announcements")).toBeHidden();
 });
+
+test("announcement card renders its configured date range and optional image", async ({ page }) => {
+  await page.route("https://asia-south1-jain-community-platform.cloudfunctions.net/getTempleHomeContent", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        result: {
+          date: "2026-12-03",
+          memories: [],
+          schedule: { items: [] },
+          quotes: [],
+          calendar: [],
+          gallery: [],
+          site: {},
+          announcements: [{
+            id: "muni-visit",
+            startDate: "2026-12-03",
+            endDate: "2026-12-04",
+            title: "मुनि श्री सुपार्श्व सागर जी विराजमान",
+            imageUrl: "https://example.test/muni.jpg",
+            imageAlt: "मुनि श्री सुपार्श्व सागर जी",
+          }],
+        },
+      }),
+    });
+  });
+  await page.goto("/index.html");
+  const section = page.locator("#temple-announcements");
+  await expect(section).toBeVisible();
+  await expect(section).toContainText("मुनि श्री सुपार्श्व सागर जी विराजमान");
+  await expect(section).toContainText("३ दिसंबर २०२६ – ४ दिसंबर २०२६");
+  await expect(section.locator("img")).toHaveAttribute("alt", "मुनि श्री सुपार्श्व सागर जी");
+});
