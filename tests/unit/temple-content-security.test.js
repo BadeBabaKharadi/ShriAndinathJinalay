@@ -33,7 +33,8 @@ describe("temple content platform security boundaries", () => {
   it("does not expose audit fields or private storage paths from public content", async () => {
     const functions = await read("functions/temple-content-functions.cjs");
     expect(functions).toContain("function publicRecord(record)");
-    expect(functions).toContain("imageStoragePath, source");
+    expect(functions).toContain('"imageStoragePath"');
+    expect(functions).toContain('"source"');
   });
 
   it("requires real Firebase Authentication in addition to a hidden admin route", async () => {
