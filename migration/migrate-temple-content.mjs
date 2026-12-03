@@ -13,7 +13,17 @@ const ROOT = path.resolve(__dirname, "..");
 const DATABASE_ID = "jcp-firestore-db-001";
 const PROJECT_ID = "jain-community-platform";
 const SOURCES = [
-  ["memories", "data/temple-highlights.json", (rows) => rows.filter((x) => x && x.date).map((x) => ({ date: x.date, title: x.title || "", description: x.description || "", imagePath: x.imagePath || null, published: true }))],
+  ["memories", "data/temple-highlights.json", (rows) => rows.filter((x) => x && x.date).map((x) => ({
+    date: x.date,
+    tithi: x.date === "2026-10-25" ? "अश्विन शुक्ल पूर्णिमा (शरद पूर्णिमा)" : (x.tithi || ""),
+    dateLabel: x.dateLabel || x.subtitle || x.date,
+    items: x.date === "2026-10-25" ? [
+      { category: "मुनि दीक्षा", name: "१०८ मुनि श्री विदित सागर जी", order: 10 },
+      { category: "ऐलक दीक्षा", name: "१०५ ऐलक श्री विजित सागर जी", order: 20 },
+    ] : (Array.isArray(x.items) ? x.items : [{ category: "स्मृति", name: x.title || "", order: 10 }]),
+    imagePath: x.imagePath || null,
+    published: true,
+  }))],
   ["quotes", "data/announcements.json", (rows) => rows.filter((x) => typeof x === "string" && x.trim()).map((quote, order) => ({ title: quote.trim(), order, published: true }))],
   ["jainCalendar", "data/hindu-calendar.json", (rows) => rows.filter((x) => x && x.date).map((x) => ({ ...x, published: true }))],
   ["gallery", "data/gallery.json", (rows) => rows.filter((x) => x && x.fileName).map((x) => ({ ...x, imagePath: "images/gallery/" + x.fileName, published: true }))],
