@@ -1,5 +1,6 @@
 import process from "node:process";
-import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applicationDefault, initializeApp } from "firebase-admin/app";
@@ -9,6 +10,7 @@ import { FIRESTORE_DATABASE_ID } from "../functions/config.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const apply = process.argv.includes("--apply");
 const confirmed = process.argv.includes("--confirm-production");
+const backupDirectory = path.join(path.dirname(fileURLToPath(import.meta.url)), "backups");
 
 async function readJson(relativePath) {
   return JSON.parse(await readFile(path.join(root, relativePath), "utf8"));
@@ -85,6 +87,9 @@ const records = [
   },
 ];
 
+const sourceHash = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+for (const record of records) record.data.sourceHash = sourceHash(record.data);
+
 console.log(JSON.stringify({
   mode: apply ? "APPLY" : "DRY_RUN",
   project: "jain-community-platform",
@@ -110,15 +115,59 @@ const app = initializeApp({
   projectId: "jain-community-platform",
 });
 const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+const backup = {
+  createdAt: new Date().toISOString(),
+  projectId: "jain-community-platform",
+  databaseId: FIRESTORE_DATABASE_ID,
+  documents: [],
+};
+const unchanged = [];
+const pending = [];
 for (let offset = 0; offset < records.length; offset += 400) {
+  const chunk = records.slice(offset, offset + 400);
+  const refs = chunk.map((record) => db.collection(record.collection).doc(record.id));
+  const snapshots = await db.getAll(...refs);
+  for (let index = 0; index < chunk.length; index += 1) {
+    const record = chunk[index];
+    const snapshot = snapshots[index];
+    if (snapshot.exists && snapshot.get("sourceHash") === record.data.sourceHash) {
+      unchanged.push(record.collection + "/" + record.id);
+      continue;
+    }
+    if (snapshot.exists) {
+      backup.documents.push({
+        collection: record.collection,
+        id: record.id,
+        data: snapshot.data(),
+      });
+    }
+    pending.push({
+      ref: refs[index],
+      data: {
+        ...record.data,
+        createdAt: snapshot.exists ? snapshot.get("createdAt") || FieldValue.serverTimestamp() : FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      },
+    });
+  }
+}
+await mkdir(backupDirectory, { recursive: true });
+const backupPath = path.join(
+  backupDirectory,
+  "temple-content-" + new Date().toISOString().replaceAll(":", "-") + ".json",
+);
+await writeFile(backupPath, JSON.stringify(backup, null, 2) + "\\n", { flag: "wx" });
+for (let offset = 0; offset < pending.length; offset += 400) {
   const batch = db.batch();
-  for (const record of records.slice(offset, offset + 400)) {
-    batch.set(db.collection(record.collection).doc(record.id), {
-      ...record.data,
-      createdAt: FieldValue.serverTimestamp(),
-      updatedAt: FieldValue.serverTimestamp(),
-    }, { merge: true });
+  for (const entry of pending.slice(offset, offset + 400)) {
+    batch.set(entry.ref, entry.data, { merge: true });
   }
   await batch.commit();
 }
-console.log("Migration completed. Existing documents not present in the source were left untouched.");
+console.log(JSON.stringify({
+  migrated: pending.length,
+  unchanged: unchanged.length,
+  backedUp: backup.documents.length,
+  backupPath,
+  rollback: "Restore backup.documents to their original collection/document IDs with an audited operator script.",
+}, null, 2));
