@@ -220,3 +220,5 @@ body[data-site-section="temple"] {
 .temple-memory-entries strong, .temple-memory-entries span { display: block; }
 .temple-memory-entries strong { color: #6e321a; }
 .temple-highlight-card .temple-highlight-date { color: #94600c; font-size: 1rem; font-weight: 800; line-height: 1.7; }
+
+.temple-announcement-card .temple-announcement-date { margin-bottom: .2rem; color: #94600c; font-size: .9rem; font-weight: 800; }
