@@ -148,9 +148,16 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== "jain-communit
       const uploaded = await uploadBytes(fileRef, file, { contentType: file.type });
       const imageUrl = await getDownloadURL(uploaded.ref);
       const current = $("record-json").value.trim() ? JSON.parse($("record-json").value) : {};
-      current.imageUrl = imageUrl;
-      current.imageStoragePath = uploaded.ref.fullPath;
-      current.imageAlt = current.imageAlt || file.name;
+      if (currentCollection() === "templeSiteSettings") {
+        current.site = current.site || {};
+        current.site.heroImageUrl = imageUrl;
+        current.site.heroImageStoragePath = uploaded.ref.fullPath;
+        current.site.heroImageAlt = current.site.heroImageAlt || file.name;
+      } else {
+        current.imageUrl = imageUrl;
+        current.imageStoragePath = uploaded.ref.fullPath;
+        current.imageAlt = current.imageAlt || file.name;
+      }
       $("record-json").value = JSON.stringify(current, null, 2);
       setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड JSON में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
     } catch (error) {
