@@ -67,3 +67,15 @@ Use Application Default Credentials for the production project. Do not commit se
 4. Verify public reads and authenticated admin CRUD with a least-privilege admin account.
 5. Deploy the Pages build after the required GitHub Actions checks pass.
 6. Keep the legacy JSON files during the rollback window; they remain the frontend fallback until the Firebase rollout is verified.
+
+## Administrator bootstrap
+
+The admin page intentionally remains inactive until the Firebase Web App's public configuration is supplied in `js/temple-admin-config.js`. Obtain this from Firebase Console → Project settings → Your apps (Web app). The API key is a public Firebase client identifier, not a service-account credential; apply Firebase API-key restrictions where supported. Do not paste private keys into this file.
+
+Create or identify the administrator in Firebase Authentication, then grant the tenant-scoped custom claims from a trusted environment with Application Default Credentials:
+
+```bash
+node functions/scripts/grant-temple-admin.cjs <FIREBASE_AUTH_UID> --confirm
+```
+
+This operation preserves existing custom claims and never grants access based on the hidden URL or an email supplied by the browser. The administrator must sign out and sign in again to refresh the ID token. Never expose service-account credentials in GitHub Pages or commit them to the repository.
