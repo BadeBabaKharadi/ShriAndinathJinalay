@@ -150,6 +150,14 @@ function renderDailySchedule(schedule) {
   }
 }
 
+function formatFullDate(dateKey) {
+  if (!dateKey || !/^\\d{4}-\\d{2}-\\d{2}$/.test(dateKey)) return "";
+  const date = new Date(dateKey + "T12:00:00+05:30");
+  return new Intl.DateTimeFormat("hi-IN", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata",
+  }).format(date);
+}
+
 function renderAnnouncements(items) {
   const section = document.getElementById("temple-announcements");
   const list = document.getElementById("temple-announcements-list");
@@ -171,6 +179,12 @@ function renderAnnouncements(items) {
       image.decoding = "async";
       card.append(image);
     }
+    const date = document.createElement("p");
+    date.className = "temple-announcement-date";
+    const start = formatFullDate(item.startDate || item.date);
+    const end = formatFullDate(item.endDate || item.date);
+    date.textContent = start && end && start !== end ? start + " – " + end : start || end;
+    if (date.textContent) card.append(date);
     const title = document.createElement("h3");
     title.textContent = item.title || "";
     card.append(title);
@@ -289,5 +303,6 @@ window.TempleHome = {
   renderHighlights,
   renderDailySchedule,
   renderAnnouncements,
+  formatFullDate,
   getIndiaDateKey,
 };
