@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 test.beforeEach(async ({ page }, testInfo) => {
   const fixedTime =
     testInfo.title ===
-    "festival takes priority over the daily quote in the announcement banner"
+      "festival takes priority over the daily quote in the announcement banner" ||
+    testInfo.title === "upcoming festivals show the next three future observances"
       ? "2026-12-03T12:00:00+05:30"
       : "2026-12-01T12:00:00+05:30";
 
@@ -64,9 +65,6 @@ test("temple homepage identity and announcement", async ({ page }) => {
 test("festival takes priority over the daily quote in the announcement banner", async ({
   page,
 }) => {
-  await page.clock.install({
-    time: new Date("2026-12-03T12:00:00+05:30"),
-  });
   await page.goto("/index.html");
   await expect(page.locator("#announce-text")).toHaveText(
     "आज का विशेष पर्व: महावीर स्वामी दीक्षा कल्याणक",
@@ -83,23 +81,30 @@ test("daily quote is shown in the announcement banner when there is no festival"
   await expect(page.locator("#daily-thought")).toHaveCount(0);
 });
 
-test("today's Hindi date and calendar", async ({ page }) => {
+test("today's Hindi tithi is compact and the full calendar is removed", async ({ page }) => {
   await page.goto("/index.html");
+  await expect(page.locator("#today-title")).toHaveText("आज की तिथि");
   await expect(page.locator("#hindi-date")).toHaveText(
-    "मार्गशीर्ष कृष्ण अष्टमी",
+    "आज मार्गशीर्ष कृष्ण अष्टमी",
   );
   await expect(page.locator("#english-date")).toHaveAttribute(
     "datetime",
     "2026-12-01",
   );
-  await expect(
-    page.locator('#calendar-grid button[data-date="2026-12-01"]'),
-  ).toHaveAttribute("aria-current", "date");
-  await page.locator("#calendar-next").click();
-  await expect(page.locator("#calendar-month")).toContainText("जनवरी");
-  await expect(
-    page.locator('#calendar-grid button[data-date="2027-01-01"]'),
-  ).toHaveCount(1);
+  await expect(page.locator("#calendar-grid")).toHaveCount(0);
+  await expect(page.locator("#calendar-month")).toHaveCount(0);
+});
+
+test("upcoming festivals show the next three future observances", async ({ page }) => {
+  await page.goto("/index.html");
+  const festivals = page.locator("#upcoming-festivals li");
+  await expect(festivals).toHaveCount(3);
+  await expect(festivals.nth(0)).toContainText("9 दिस॰");
+  await expect(festivals.nth(0)).toContainText("पुष्पदंत भगवान जन्म एवं दीक्षा कल्याणक");
+  await expect(festivals.nth(1)).toContainText("19 दिस॰");
+  await expect(festivals.nth(1)).toContainText("अरनाथ भगवान दीक्षा कल्याणक");
+  await expect(festivals.nth(2)).toContainText("20 दिस॰");
+  await expect(festivals.nth(2)).toContainText("नमिनाथ भगवान केवलज्ञान कल्याणक");
 });
 
 test("Sharad Poornima highlight records both Diksha ceremonies", async ({
@@ -115,22 +120,6 @@ test("Sharad Poornima highlight records both Diksha ceremonies", async ({
   await expect(highlights).toContainText("२५ अक्टूबर २०२६");
 });
 
-test("special calendar dates open an accessible explanation", async ({
-  page,
-}) => {
-  await page.goto("/index.html");
-  await page.locator('#calendar-grid button[data-date="2026-12-03"]').click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("महावीर स्वामी दीक्षा कल्याणक");
-  await expect(dialog).toContainText(
-    "दीक्षा कल्याणक वैराग्य, त्याग और संयम के मार्ग",
-  );
-  await expect(dialog).toContainText("मार्गशीर्ष कृष्ण दशमी");
-  await dialog.getByRole("button", { name: "बंद करें" }).click();
-  await expect(dialog).not.toBeVisible();
-});
-
 test("daily quote and festival are not displayed in Chaturmas", async ({
   page,
 }) => {
@@ -143,22 +132,4 @@ test("daily quote and festival are not displayed in Chaturmas", async ({
   ).toBeVisible();
   await expect(page.locator(".chaturmas-page-title")).toHaveCount(1);
   await expect(page.locator(".location-name")).toHaveCount(0);
-});
-
-test("combined festival dates explain Paryushan and Kalyanak", async ({
-  page,
-}) => {
-  await page.goto("/index.html");
-  for (let month = 0; month < 3; month += 1) {
-    await page.locator("#calendar-prev").click();
-  }
-  await page.locator('#calendar-grid button[data-date="2026-09-19"]').click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("पर्युषण पर्व");
-  await expect(dialog).toContainText("पुष्पदंत भगवान मोक्ष कल्याणक");
-  await expect(dialog).toContainText(
-    "आत्मशुद्धि, संयम, तप, स्वाध्याय और क्षमाभाव",
-  );
-  await expect(dialog).toContainText("मोक्ष कल्याणक कर्मबंधन से पूर्ण मुक्ति");
 });
