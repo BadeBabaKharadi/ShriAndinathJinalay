@@ -1,6 +1,7 @@
 "use strict";
 
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { getStorage } = require("firebase-admin/storage");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { FIRESTORE_DATABASE_ID } = require("./config");
 const domain = require("./temple-content-domain.cjs");
@@ -28,6 +29,14 @@ function serializeSnapshot(snapshot) {
   }));
 }
 
+function publicRecord(record) {
+  const {
+    createdAt, createdBy, updatedAt, updatedBy, deletedAt, deletedBy,
+    imageStoragePath, source, ...content
+  } = record;
+  return content;
+}
+
 async function getTempleHomeContentHandler(request) {
   const date = domain.normalizeDate(request.data?.date);
   if (!date) throw new HttpsError("invalid-argument", "date must use YYYY-MM-DD");
@@ -50,13 +59,13 @@ async function getTempleHomeContentHandler(request) {
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   return {
     date,
-    memories,
+    memories: memories.map(publicRecord),
     schedule: domain.resolveDailySchedule({ date, defaultSchedule, overrides: schedules }),
-    announcements: domain.getActiveAnnouncements(records[domain.COLLECTIONS.announcements], date),
-    quotes: records[domain.COLLECTIONS.quotes].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)),
-    calendar,
-    gallery: records[domain.COLLECTIONS.gallery].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)),
-    site: settings.exists ? settings.data().site || {} : {},
+    announcements: domain.getActiveAnnouncements(records[domain.COLLECTIONS.announcements], date).map(publicRecord),
+    quotes: records[domain.COLLECTIONS.quotes].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)).map(publicRecord),
+    calendar: calendar.map(publicRecord),
+    gallery: records[domain.COLLECTIONS.gallery].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)).map(publicRecord),
+    site: settings.exists ? publicRecord(settings.data().site || {}) : {},
   };
 }
 
@@ -117,7 +126,14 @@ async function deleteTempleContentHandler(request) {
   if (!ADMIN_COLLECTIONS.has(collectionName) || !ID_PATTERN.test(id || "")) {
     throw new HttpsError("invalid-argument", "A supported collection and valid content id are required.");
   }
-  await database().collection(collectionName).doc(id).set({
+  const db = database();
+  const ref = db.collection(collectionName).doc(id);
+  const existing = await ref.get();
+  const imageStoragePath = existing.exists ? existing.get("imageStoragePath") : null;
+  if (typeof imageStoragePath === "string" && imageStoragePath.startsWith("temple-content/")) {
+    await getStorage().bucket().file(imageStoragePath).delete({ ignoreNotFound: true });
+  }
+  await ref.set({
     status: "deleted",
     deletedAt: FieldValue.serverTimestamp(),
     deletedBy: actorUid,
