@@ -46,7 +46,12 @@ if (
 
 const schedule = [
   { id: "abhishek", title: "अभिषेक प्रारंभ", startTime: "07:20", order: 1 },
-  { id: "shantidhara", title: "शांतिधारा प्रारंभ", startTime: "07:40", order: 2 },
+  {
+    id: "shantidhara",
+    title: "शांतिधारा प्रारंभ",
+    startTime: "07:40",
+    order: 2,
+  },
 ];
 
 const records = [
@@ -144,7 +149,8 @@ console.log(
 
 if (!apply) {
   console.log(
-    "Dry run only. No Firebase connection or writes were performed. Use --apply --confirm-production after reviewing the backup and deployment plan.",
+    "Dry run only. No Firebase connection or writes were performed. Use --apply --confirm-production " +
+      "after reviewing the backup and deployment plan.",
   );
   process.exit(0);
 }
@@ -181,7 +187,10 @@ for (let offset = 0; offset < records.length; offset += 400) {
     const record = chunk[index];
     const snapshot = snapshots[index];
 
-    if (snapshot.exists && snapshot.get("sourceHash") === record.data.sourceHash) {
+    if (
+      snapshot.exists &&
+      snapshot.get("sourceHash") === record.data.sourceHash
+    ) {
       unchanged.push(record.collection + "/" + record.id);
       continue;
     }
@@ -240,7 +249,8 @@ console.log(
       backedUp: backup.documents.length,
       backupPath,
       rollback:
-        "Restore backup.documents to their original collection/document IDs with an audited operator script.",
+        "Restore backup.documents to their original collection/document IDs with an " +
+        "audited operator script.",
     },
     null,
     2,
