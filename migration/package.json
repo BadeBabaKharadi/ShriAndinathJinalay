@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "migrate": "node migrate-kshamawani-to-firestore.mjs"
+    "migrate": "node migrate-kshamawani-to-firestore.mjs",
+    "migrate-temple-content": "node migrate-temple-content-to-firestore.mjs"
   },
   "dependencies": {
     "firebase-admin": "^14.4.0",
