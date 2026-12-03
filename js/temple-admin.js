@@ -5,6 +5,7 @@ import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstati
 
 const $ = (id) => document.getElementById(id);
 const config = window.TEMPLE_FIREBASE_CONFIG;
+const platform = window.TEMPLE_PLATFORM_CONFIG;
 const status = $("admin-status");
 const loginPanel = $("login-panel");
 const workspace = $("workspace");
@@ -24,7 +25,7 @@ function currentCollection() {
 
 function validateAdminClaims(result) {
   return result?.claims?.templeAdmin === true &&
-    result?.claims?.templeId === "badebaba-kharadi";
+    result?.claims?.templeId === platform?.templeId;
 }
 
 async function invoke(name, data = {}) {
@@ -79,14 +80,14 @@ async function unlockWorkspace(user) {
   await refreshRecords();
 }
 
-if (!config?.apiKey || !config?.projectId || config.projectId !== "jain-community-platform") {
+if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.projectId) {
   $("configuration-warning").hidden = false;
   $("login-form").querySelector("button").disabled = true;
   setStatus("प्रशासक लॉगिन सक्रिय करने के लिए Firebase Web App configuration आवश्यक है।", true);
 } else {
   const app = initializeApp(config);
   auth = getAuth(app);
-  functions = getFunctions(app, "asia-south1");
+  functions = getFunctions(app, platform.region);
   storage = getStorage(app);
   $("login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
