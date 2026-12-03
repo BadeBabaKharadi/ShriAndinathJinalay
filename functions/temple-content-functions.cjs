@@ -1,0 +1,151 @@
+"use strict";
+
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { FIRESTORE_DATABASE_ID } = require("./config");
+const domain = require("./temple-content-domain.cjs");
+
+const PUBLIC_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS));
+const ADMIN_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS));
+const TEMPLE_ID = "badebaba-kharadi";
+const ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/;
+
+function database() {
+  return getFirestore(undefined, FIRESTORE_DATABASE_ID);
+}
+
+function requireTempleAdmin(request) {
+  const token = request.auth?.token;
+  if (!token || token.templeAdmin !== true || token.templeId !== TEMPLE_ID) {
+    throw new HttpsError("permission-denied", "Temple administrator access is required.");
+  }
+  return request.auth.uid;
+}
+
+function serializeSnapshot(snapshot) {
+  return snapshot.docs.map((document) => ({
+    id: document.id,
+    ...document.data(),
+  }));
+}
+
+async function getTempleHomeContentHandler(request) {
+  const date = domain.normalizeDate(request.data?.date);
+  if (!date) throw new HttpsError("invalid-argument", "date must use YYYY-MM-DD");
+  const db = database();
+  const names = Object.values(domain.COLLECTIONS);
+  const snapshots = await Promise.all(names.map((name) => db.collection(name).get()));
+  const records = Object.fromEntries(names.map((name, index) => [
+    name,
+    serializeSnapshot(snapshots[index]).filter((item) => item.status === "published"),
+  ]));
+  const memories = domain.sortMemoriesNewestFirst(records[domain.COLLECTIONS.memories]);
+  const schedules = records[domain.COLLECTIONS.schedules].filter((item) => item.scheduleType !== "default");
+  const settings = await db.collection(domain.COLLECTIONS.settings).doc("public").get();
+  const defaultSchedule = settings.exists ? settings.data().defaultSchedule || [] : [
+    { id: "abhishek", title: "अभिषेक प्रारंभ", startTime: "07:20", order: 1 },
+    { id: "shantidhara", title: "शांतिधारा प्रारंभ", startTime: "07:40", order: 2 },
+  ];
+  const calendar = records[domain.COLLECTIONS.calendar]
+    .filter((entry) => entry.date >= date)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  return {
+    date,
+    memories,
+    schedule: domain.resolveDailySchedule({ date, defaultSchedule, overrides: schedules }),
+    announcements: domain.getActiveAnnouncements(records[domain.COLLECTIONS.announcements], date),
+    quotes: records[domain.COLLECTIONS.quotes].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)),
+    calendar,
+    gallery: records[domain.COLLECTIONS.gallery].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)),
+    site: settings.exists ? settings.data().site || {} : {},
+  };
+}
+
+async function getTempleAdminContentHandler(request) {
+  requireTempleAdmin(request);
+  const collectionName = request.data?.collection;
+  if (!ADMIN_COLLECTIONS.has(collectionName)) {
+    throw new HttpsError("invalid-argument", "Unsupported content collection.");
+  }
+  const snapshot = await database().collection(collectionName).get();
+  return serializeSnapshot(snapshot).sort((a, b) =>
+    String(a.date || "").localeCompare(String(b.date || "")) ||
+    Number(a.order || 0) - Number(b.order || 0),
+  );
+}
+
+async function saveTempleContentHandler(request) {
+  const actorUid = requireTempleAdmin(request);
+  const { collection: collectionName, id, content } = request.data || {};
+  if (!ADMIN_COLLECTIONS.has(collectionName) || !ID_PATTERN.test(id || "")) {
+    throw new HttpsError("invalid-argument", "A supported collection and valid content id are required.");
+  }
+  if (!content || typeof content !== "object" || Array.isArray(content)) {
+    throw new HttpsError("invalid-argument", "content must be an object.");
+  }
+  try {
+    if (collectionName === domain.COLLECTIONS.memories) domain.validateMemory({ ...content, id });
+    if (collectionName === domain.COLLECTIONS.schedules && content.scheduleType !== "default") domain.validateSchedule({ ...content, id });
+    if (collectionName === domain.COLLECTIONS.announcements) domain.validateAnnouncement({ ...content, id });
+  } catch (error) {
+    throw new HttpsError("invalid-argument", error.message);
+  }
+  if (content.status && !["draft", "published", "archived"].includes(content.status)) {
+    throw new HttpsError("invalid-argument", "status must be draft, published or archived.");
+  }
+  const ref = database().collection(collectionName).doc(id);
+  await database().runTransaction(async (transaction) => {
+    const existing = await transaction.get(ref);
+    const safeContent = { ...content };
+    delete safeContent.createdAt;
+    delete safeContent.updatedAt;
+    delete safeContent.createdBy;
+    transaction.set(ref, {
+      ...safeContent,
+      status: content.status || "draft",
+      createdAt: existing.exists ? existing.get("createdAt") : FieldValue.serverTimestamp(),
+      createdBy: existing.exists ? existing.get("createdBy") : actorUid,
+      updatedAt: FieldValue.serverTimestamp(),
+      updatedBy: actorUid,
+    }, { merge: true });
+  });
+  return { id, saved: true };
+}
+
+async function deleteTempleContentHandler(request) {
+  const actorUid = requireTempleAdmin(request);
+  const { collection: collectionName, id } = request.data || {};
+  if (!ADMIN_COLLECTIONS.has(collectionName) || !ID_PATTERN.test(id || "")) {
+    throw new HttpsError("invalid-argument", "A supported collection and valid content id are required.");
+  }
+  await database().collection(collectionName).doc(id).set({
+    status: "deleted",
+    deletedAt: FieldValue.serverTimestamp(),
+    deletedBy: actorUid,
+    updatedAt: FieldValue.serverTimestamp(),
+    updatedBy: actorUid,
+  }, { merge: true });
+  return { id, deleted: true };
+}
+
+exports.getTempleHomeContent = onCall(async (request) => {
+  try {
+    return await getTempleHomeContentHandler(request);
+  } catch (error) {
+    if (error instanceof HttpsError) throw error;
+    console.error("Public temple content read failed", error);
+    throw new HttpsError("unavailable", "Temple content is temporarily unavailable.");
+  }
+});
+
+exports.getTempleAdminContent = onCall(async (request) => getTempleAdminContentHandler(request));
+exports.saveTempleContent = onCall(async (request) => saveTempleContentHandler(request));
+exports.deleteTempleContent = onCall(async (request) => deleteTempleContentHandler(request));
+
+module.exports = {
+  requireTempleAdmin,
+  getTempleHomeContentHandler,
+  getTempleAdminContentHandler,
+  saveTempleContentHandler,
+  deleteTempleContentHandler,
+};
