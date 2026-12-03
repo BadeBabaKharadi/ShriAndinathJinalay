@@ -33,7 +33,7 @@ test("date-specific schedule overrides a date-range schedule and default", () =>
     defaultSchedule: [{ id: "default", title: "अभिषेक", startTime: "07:20", order: 1 }],
     overrides: [
       { id: "range", startDate: "2026-12-01", endDate: "2026-12-05", status: "published", items: [{ id: "range-item", title: "प्रवचन", startTime: "08:00" }] },
-      { id: "exact", startDate: "2026-12-03", endDate: "2026-12-03", status: "published", items: [{ id: "exact-item", title: "विशेष पूजा", startTime: "09:00" }] },
+      { id: "exact", date: "2026-12-03", status: "published", items: [{ id: "exact-item", title: "विशेष पूजा", startTime: "09:00" }] },
     ],
   });
   assert.equal(result.source, "override");
