@@ -5,7 +5,6 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { FIRESTORE_DATABASE_ID } = require("./config");
 const domain = require("./temple-content-domain.cjs");
 
-const PUBLIC_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS));
 const ADMIN_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS));
 const TEMPLE_ID = "badebaba-kharadi";
 const ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/;
@@ -142,10 +141,3 @@ exports.getTempleAdminContent = onCall(async (request) => getTempleAdminContentH
 exports.saveTempleContent = onCall(async (request) => saveTempleContentHandler(request));
 exports.deleteTempleContent = onCall(async (request) => deleteTempleContentHandler(request));
 
-module.exports = {
-  requireTempleAdmin,
-  getTempleHomeContentHandler,
-  getTempleAdminContentHandler,
-  saveTempleContentHandler,
-  deleteTempleContentHandler,
-};
