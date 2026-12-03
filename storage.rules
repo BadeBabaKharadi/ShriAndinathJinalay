@@ -1,6 +1,19 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    // Temple media is publicly readable after publication. Only users with the
+    // tenant-scoped administrator custom claim may upload or replace files.
+    match /temple-content/{category}/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.templeAdmin == true
+        && request.auth.token.templeId == "badebaba-kharadi"
+        && request.resource != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // All other existing Storage paths remain denied by default.
     match /{allPaths=**} {
       allow read, write: if false;
     }
