@@ -186,54 +186,57 @@ test("validates optional announcement image URL field", () => {
 test(
   "validates quotes, Jain calendar dates, gallery URLs and default schedule",
   () => {
-  const domain = require("../temple-content-domain.cjs");
-  assert.equal(
-    domain.validateQuote({ id: "q1", text: "अहिंसा परमो धर्मः" }),
-    true,
-  );
-  assert.equal(
-    domain.validateCalendarEntry({
-      id: "2026-12-03",
-      date: "2026-12-03",
-      hindiDate: "मार्गशीर्ष कृष्ण अष्टमी",
-    }),
-    true,
-  );
-  assert.equal(
-    domain.validateGalleryItem({ id: "hero", fileName: "badebaba-hero.jpg" }),
-    true,
-  );
-  assert.equal(
-    domain.validateSiteSettings({
-      defaultSchedule: [{ title: "अभिषेक प्रारंभ", startTime: "07:20" }],
-      site: { heroImageUrl: "" },
-    }),
-    true,
-  );
-  assert.throws(
-    () => domain.validateQuote({ id: "bad", text: "" }),
-    /text/,
-  );
-  assert.throws(
-    () =>
+    const domain = require("../temple-content-domain.cjs");
+    assert.equal(
+      domain.validateQuote({ id: "q1", text: "अहिंसा परमो धर्मः" }),
+      true,
+    );
+    assert.equal(
       domain.validateCalendarEntry({
-        id: "bad",
-        date: "2026-02-30",
-        hindiDate: "अष्टमी",
+        id: "2026-12-03",
+        date: "2026-12-03",
+        hindiDate: "मार्गशीर्ष कृष्ण अष्टमी",
       }),
-    /date/,
-  );
-  assert.throws(
-    () =>
+      true,
+    );
+    assert.equal(
       domain.validateGalleryItem({
-        id: "bad",
-        imageUrl: "javascript:alert(1)",
+        id: "hero",
+        fileName: "badebaba-hero.jpg",
       }),
-    /HTTPS/,
-  );
-  assert.throws(
-    () => domain.validateSiteSettings({ defaultSchedule: [] }),
-    /defaultSchedule/,
-  );
+      true,
+    );
+    assert.equal(
+      domain.validateSiteSettings({
+        defaultSchedule: [{ title: "अभिषेक प्रारंभ", startTime: "07:20" }],
+        site: { heroImageUrl: "" },
+      }),
+      true,
+    );
+    assert.throws(
+      () => domain.validateQuote({ id: "bad", text: "" }),
+      /text/,
+    );
+    assert.throws(
+      () =>
+        domain.validateCalendarEntry({
+          id: "bad",
+          date: "2026-02-30",
+          hindiDate: "अष्टमी",
+        }),
+      /date/,
+    );
+    assert.throws(
+      () =>
+        domain.validateGalleryItem({
+          id: "bad",
+          imageUrl: "javascript:alert(1)",
+        }),
+      /HTTPS/,
+    );
+    assert.throws(
+      () => domain.validateSiteSettings({ defaultSchedule: [] }),
+      /defaultSchedule/,
+    );
   },
 );
