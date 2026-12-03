@@ -155,8 +155,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             galleryData.filter(
                 item =>
                     item &&
-                    (typeof item.fileName === "string" && item.fileName.trim() !== "") ||
-                    (typeof item.imageUrl === "string" && /^https:\/\//i.test(item.imageUrl))
+                    ((typeof item.fileName === "string" && item.fileName.trim() !== "") ||
+                    (typeof item.imageUrl === "string" && /^https:\/\//i.test(item.imageUrl)))
             );
 
 
