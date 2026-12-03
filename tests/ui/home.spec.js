@@ -81,7 +81,9 @@ test("daily quote is shown in the announcement banner when there is no festival"
   await expect(page.locator("#daily-thought")).toHaveCount(0);
 });
 
-test("today's Hindi tithi is compact and the full calendar is removed", async ({ page }) => {
+test("today's Hindi tithi is compact and the full calendar is removed", async ({
+  page,
+}) => {
   await page.goto("/index.html");
   await expect(page.locator("#today-title")).toHaveText("आज की तिथि");
   await expect(page.locator("#hindi-date")).toHaveText(
@@ -95,16 +97,22 @@ test("today's Hindi tithi is compact and the full calendar is removed", async ({
   await expect(page.locator("#calendar-month")).toHaveCount(0);
 });
 
-test("upcoming festivals show the next three future observances", async ({ page }) => {
+test("upcoming festivals show the next three future observances", async ({
+  page,
+}) => {
   await page.goto("/index.html");
   const festivals = page.locator("#upcoming-festivals li");
   await expect(festivals).toHaveCount(3);
-  await expect(festivals.nth(0)).toContainText("9 दिस॰");
-  await expect(festivals.nth(0)).toContainText("पुष्पदंत भगवान जन्म एवं दीक्षा कल्याणक");
-  await expect(festivals.nth(1)).toContainText("19 दिस॰");
+  await expect(festivals.nth(0)).toContainText("9 दिसंबर");
+  await expect(festivals.nth(0)).toContainText(
+    "पुष्पदंत भगवान जन्म एवं दीक्षा कल्याणक",
+  );
+  await expect(festivals.nth(1)).toContainText("19 दिसंबर");
   await expect(festivals.nth(1)).toContainText("अरनाथ भगवान दीक्षा कल्याणक");
-  await expect(festivals.nth(2)).toContainText("20 दिस॰");
-  await expect(festivals.nth(2)).toContainText("नमिनाथ भगवान केवलज्ञान कल्याणक");
+  await expect(festivals.nth(2)).toContainText("20 दिसंबर");
+  await expect(festivals.nth(2)).toContainText(
+    "नमिनाथ भगवान केवलज्ञान कल्याणक",
+  );
 });
 
 test("Sharad Poornima highlight records both Diksha ceremonies", async ({
