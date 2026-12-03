@@ -95,6 +95,13 @@ async function saveTempleContentHandler(request) {
     if (collectionName === domain.COLLECTIONS.memories) domain.validateMemory({ ...content, id });
     if (collectionName === domain.COLLECTIONS.schedules && content.scheduleType !== "default") domain.validateSchedule({ ...content, id });
     if (collectionName === domain.COLLECTIONS.announcements) domain.validateAnnouncement({ ...content, id });
+    if (collectionName === domain.COLLECTIONS.quotes) domain.validateQuote({ ...content, id });
+    if (collectionName === domain.COLLECTIONS.calendar) domain.validateCalendarEntry({ ...content, id });
+    if (collectionName === domain.COLLECTIONS.gallery) domain.validateGalleryItem({ ...content, id });
+    if (collectionName === domain.COLLECTIONS.settings) {
+      if (id !== "public") throw new TypeError("Only the public site settings document can be edited.");
+      domain.validateSiteSettings(content);
+    }
   } catch (error) {
     throw new HttpsError("invalid-argument", error.message);
   }
@@ -108,6 +115,9 @@ async function saveTempleContentHandler(request) {
     delete safeContent.createdAt;
     delete safeContent.updatedAt;
     delete safeContent.createdBy;
+    delete safeContent.updatedBy;
+    delete safeContent.deletedAt;
+    delete safeContent.deletedBy;
     transaction.set(ref, {
       ...safeContent,
       status: content.status || "draft",
@@ -130,7 +140,7 @@ async function deleteTempleContentHandler(request) {
   const ref = db.collection(collectionName).doc(id);
   const existing = await ref.get();
   const imageStoragePath = existing.exists ? existing.get("imageStoragePath") : null;
-  if (typeof imageStoragePath === "string" && imageStoragePath.startsWith("temple-content/")) {
+  if (typeof imageStoragePath === "string" && /^temple-content\/[A-Za-z0-9_-]+\/[A-Za-z0-9._-]+$/.test(imageStoragePath)) {
     await getStorage().bucket().file(imageStoragePath).delete({ ignoreNotFound: true });
   }
   await ref.set({
