@@ -183,7 +183,9 @@ test("validates optional announcement image URL field", () => {
   );
 });
 
-test("validates quotes, Jain calendar dates, gallery URLs and default schedule", () => {
+test(
+  "validates quotes, Jain calendar dates, gallery URLs and default schedule",
+  () => {
   const domain = require("../temple-content-domain.cjs");
   assert.equal(
     domain.validateQuote({ id: "q1", text: "अहिंसा परमो धर्मः" }),
@@ -208,7 +210,10 @@ test("validates quotes, Jain calendar dates, gallery URLs and default schedule",
     }),
     true,
   );
-  assert.throws(() => domain.validateQuote({ id: "bad", text: "" }), /text/);
+  assert.throws(
+    () => domain.validateQuote({ id: "bad", text: "" }),
+    /text/,
+  );
   assert.throws(
     () =>
       domain.validateCalendarEntry({
@@ -230,4 +235,5 @@ test("validates quotes, Jain calendar dates, gallery URLs and default schedule",
     () => domain.validateSiteSettings({ defaultSchedule: [] }),
     /defaultSchedule/,
   );
-});
+  },
+);
