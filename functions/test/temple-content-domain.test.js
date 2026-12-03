@@ -185,7 +185,10 @@ test("validates optional announcement image URL field", () => {
 
 test("validates quotes, Jain calendar dates, gallery URLs and default schedule", () => {
   const domain = require("../temple-content-domain.cjs");
-  assert.equal(domain.validateQuote({ id: "q1", text: "अहिंसा परमो धर्मः" }), true);
+  assert.equal(
+    domain.validateQuote({ id: "q1", text: "अहिंसा परमो धर्मः" }),
+    true,
+  );
   assert.equal(
     domain.validateCalendarEntry({
       id: "2026-12-03",
