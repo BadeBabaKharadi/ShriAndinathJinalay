@@ -149,6 +149,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== "jain-communit
       const imageUrl = await getDownloadURL(uploaded.ref);
       const current = $("record-json").value.trim() ? JSON.parse($("record-json").value) : {};
       current.imageUrl = imageUrl;
+      current.imageStoragePath = uploaded.ref.fullPath;
       current.imageAlt = current.imageAlt || file.name;
       $("record-json").value = JSON.stringify(current, null, 2);
       setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड JSON में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
