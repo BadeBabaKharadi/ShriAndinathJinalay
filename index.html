@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="श्री १००८ आदिनाथ दिगंबर जैन मंदिर, खराड़ी, पुणे — मंदिर परिचय, आज की हिन्दी पंचांग तिथि, कैलेंडर और मंदिर की प्रमुख झलकियाँ।">
+  <meta name="description" content="श्री १००८ आदिनाथ दिगंबर जैन मंदिर, खराड़ी, पुणे — मंदिर परिचय, आज की हिन्दी पंचांग तिथि, आगामी पर्व और मंदिर की प्रमुख झलकियाँ।">
   <meta name="theme-color" content="#6e3a1d">
   <title>श्री १००८ आदिनाथ दिगंबर जैन मंदिर, खराड़ी, पुणे</title>
   <link rel="icon" type="image/png" href="favicon.png">
@@ -35,37 +35,19 @@
 
     <section class="temple-date-panel" aria-labelledby="today-title">
       <div class="temple-today">
-        <p class="temple-section-kicker">आज का पंचांग</p>
-        <h2 id="today-title">आज की हिन्दी तिथि</h2>
-        <time id="english-date" class="temple-english-date" datetime="">आज की तारीख लोड हो रही है…</time>
+        <div class="temple-today-heading">
+          <h2 id="today-title">आज की तिथि</h2>
+          <time id="english-date" class="temple-english-date" datetime="">आज की तारीख लोड हो रही है…</time>
+        </div>
         <p id="hindi-date" class="temple-hindi-date" aria-live="polite">हिन्दी तिथि लोड हो रही है…</p>
-        <p id="today-special" class="temple-today-special"></p>
-      </div>
-      <div class="temple-calendar" aria-label="हिन्दू पंचांग कैलेंडर">
-        <div class="temple-calendar-heading">
-          <button id="calendar-prev" type="button" class="calendar-nav" aria-label="पिछला महीना">‹</button>
-          <h2 id="calendar-month" aria-live="polite">कैलेंडर</h2>
-          <button id="calendar-next" type="button" class="calendar-nav" aria-label="अगला महीना">›</button>
+        <div class="temple-upcoming" aria-labelledby="upcoming-title">
+          <h3 id="upcoming-title">आगामी पर्व</h3>
+          <ul id="upcoming-festivals" class="temple-upcoming-list" aria-live="polite">
+            <li>आगामी पर्व लोड हो रहे हैं…</li>
+          </ul>
         </div>
-        <div class="calendar-weekdays" aria-hidden="true">
-          <span>रवि</span><span>सोम</span><span>मंगल</span><span>बुध</span><span>गुरु</span><span>शुक्र</span><span>शनि</span>
-        </div>
-        <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="महीने की तिथियाँ"></div>
-        <p class="calendar-legend"><span class="legend-today"></span> आज <span class="legend-special"></span> विशेष पर्व — विवरण देखने के लिए तिथि चुनें</p>
-        <dialog id="calendar-event-dialog" class="calendar-event-dialog" aria-labelledby="calendar-event-title">
-          <div class="calendar-event-dialog-content">
-            <button id="calendar-event-close" class="calendar-event-close" type="button" aria-label="बंद करें">×</button>
-            <p class="temple-section-kicker">पंचांग विशेष</p>
-            <h2 id="calendar-event-title">विशेष पर्व</h2>
-            <p id="calendar-event-date" class="calendar-event-date"></p>
-            <p id="calendar-event-tithi" class="calendar-event-tithi"></p>
-            <p id="calendar-event-description" class="calendar-event-description"></p>
-          </div>
-        </dialog>
       </div>
     </section>
-
-
 
     <section class="temple-highlights" aria-labelledby="highlights-title">
       <div class="temple-section-heading">
