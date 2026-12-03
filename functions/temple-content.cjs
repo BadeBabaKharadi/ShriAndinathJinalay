@@ -182,9 +182,9 @@ function callableOptions() {
 }
 
 function buildExports() {
-  const { initializeApp } = require("firebase-admin/app");
+  const { getApp } = require("firebase-admin/app");
   const { getFirestore } = require("firebase-admin/firestore");
-  const app = initializeApp();
+  const app = getApp();
   const db = getFirestore(app, FIRESTORE_DATABASE_ID);
   const bucket = getStorage(app).bucket();
   const handlers = createTempleContentHandlers({ db, bucket });
