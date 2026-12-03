@@ -1,0 +1,199 @@
+"use strict";
+
+const { randomUUID } = require("node:crypto");
+const { HttpsError, onCall } = require("firebase-functions/v2/https");
+const { FieldValue } = require("firebase-admin/firestore");
+const { getStorage } = require("firebase-admin/storage");
+const { FIRESTORE_DATABASE_ID } = require("./config");
+
+const COLLECTIONS = Object.freeze([
+  "memories",
+  "schedules",
+  "announcements",
+  "quotes",
+  "jainCalendar",
+  "gallery",
+  "heroImages",
+]);
+const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const REGION = "asia-south1";
+
+function cleanText(value, field, max = 500) {
+  if (typeof value !== "string" || !value.trim() || value.length > max) {
+    throw new HttpsError("invalid-argument", `Invalid ${field}.`);
+  }
+  return value.trim();
+}
+
+function validDate(value, field) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new HttpsError("invalid-argument", `Invalid ${field}.`);
+  }
+  const date = new Date(`${value}T00:00:00.000Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    throw new HttpsError("invalid-argument", `Invalid ${field}.`);
+  }
+  return value;
+}
+
+function validateRecord(collection, input) {
+  if (!COLLECTIONS.includes(collection) || !input || typeof input !== "object" || Array.isArray(input)) {
+    throw new HttpsError("invalid-argument", "Unsupported content record.");
+  }
+  const data = { ...input };
+  delete data.id;
+  delete data.createdAt;
+  delete data.updatedAt;
+  delete data.createdBy;
+  delete data.updatedBy;
+  if (data.title !== undefined) data.title = cleanText(data.title, "title", 180);
+  if (data.description !== undefined && (typeof data.description !== "string" || data.description.length > 4000)) {
+    throw new HttpsError("invalid-argument", "Invalid description.");
+  }
+  if (data.date !== undefined) data.date = validDate(data.date, "date");
+  if (data.startDate !== undefined) data.startDate = validDate(data.startDate, "startDate");
+  if (data.endDate !== undefined) data.endDate = validDate(data.endDate, "endDate");
+  if (data.startDate && data.endDate && data.startDate > data.endDate) {
+    throw new HttpsError("invalid-argument", "startDate must not be after endDate.");
+  }
+  if (data.order !== undefined && (!Number.isInteger(data.order) || data.order < 0 || data.order > 100000)) {
+    throw new HttpsError("invalid-argument", "Invalid order.");
+  }
+  if (data.items !== undefined && (!Array.isArray(data.items) || data.items.length > 50)) {
+    throw new HttpsError("invalid-argument", "Invalid items.");
+  }
+  if (data.imagePath !== undefined && (typeof data.imagePath !== "string" || !/^temple-content\/[a-zA-Z0-9_./-]+$/.test(data.imagePath))) {
+    throw new HttpsError("invalid-argument", "Invalid imagePath.");
+  }
+  if (data.published !== undefined && typeof data.published !== "boolean") {
+    throw new HttpsError("invalid-argument", "Invalid published flag.");
+  }
+  return data;
+}
+
+function assertAdmin(request) {
+  if (!request.auth || request.auth.token?.templeAdmin !== true) {
+    throw new HttpsError("permission-denied", "Temple administrator role required.");
+  }
+  return request.auth.uid;
+}
+
+function createTempleContentHandlers({ db, bucket, clock = () => new Date() }) {
+  async function publicList({ collection, date }) {
+    if (!COLLECTIONS.includes(collection)) throw new HttpsError("invalid-argument", "Unsupported collection.");
+    let query = db.collection(collection).where("published", "==", true);
+    if (date) {
+      validDate(date, "date");
+      if (collection === "announcements") {
+        query = query.where("startDate", "<=", date).where("endDate", ">=", date);
+      } else if (collection === "schedules") {
+        query = query.where("startDate", "<=", date).where("endDate", ">=", date);
+      }
+    }
+    const snapshot = await query.get();
+    const rows = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    if (collection === "memories" || collection === "jainCalendar" || collection === "gallery") {
+      rows.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (a.order || 0) - (b.order || 0));
+    } else {
+      rows.sort((a, b) => (a.order || 0) - (b.order || 0));
+    }
+    return rows;
+  }
+
+  async function save(request) {
+    const uid = assertAdmin(request);
+    const { collection, id } = request.data || {};
+    const data = validateRecord(collection, request.data?.record);
+    const ref = id ? db.collection(collection).doc(cleanText(id, "id", 128)) : db.collection(collection).doc();
+    const existing = id ? await ref.get() : null;
+    if (id && !existing.exists) throw new HttpsError("not-found", "Content record not found.");
+    const now = clock();
+    const payload = {
+      ...data,
+      updatedAt: now,
+      updatedBy: uid,
+      ...(existing?.exists ? {} : { createdAt: now, createdBy: uid }),
+    };
+    await ref.set(payload, { merge: false });
+    await db.collection("templeContentAudit").add({
+      action: existing?.exists ? "update" : "create",
+      collection,
+      documentId: ref.id,
+      actorUid: uid,
+      occurredAt: FieldValue.serverTimestamp(),
+    });
+    return { id: ref.id };
+  }
+
+  async function remove(request) {
+    const uid = assertAdmin(request);
+    const { collection, id } = request.data || {};
+    if (!COLLECTIONS.includes(collection)) throw new HttpsError("invalid-argument", "Unsupported collection.");
+    const documentId = cleanText(id, "id", 128);
+    const ref = db.collection(collection).doc(documentId);
+    const existing = await ref.get();
+    if (!existing.exists) throw new HttpsError("not-found", "Content record not found.");
+    await db.collection("templeContentAudit").add({
+      action: "delete",
+      collection,
+      documentId,
+      actorUid: uid,
+      occurredAt: FieldValue.serverTimestamp(),
+      before: existing.data(),
+    });
+    await ref.delete();
+    return { deleted: true };
+  }
+
+  async function uploadImage(request) {
+    const uid = assertAdmin(request);
+    const { fileName, contentType, base64 } = request.data || {};
+    cleanText(fileName, "fileName", 120);
+    if (!IMAGE_TYPES.has(contentType) || typeof base64 !== "string") {
+      throw new HttpsError("invalid-argument", "Only JPEG, PNG and WebP images are accepted.");
+    }
+    const bytes = Buffer.from(base64, "base64");
+    if (!bytes.length || bytes.length > MAX_IMAGE_BYTES || bytes.toString("base64").replace(/=+$/, "") !== base64.replace(/=+$/, "")) {
+      throw new HttpsError("invalid-argument", "Image must be valid base64 and no larger than 5 MB.");
+    }
+    const ext = contentType === "image/jpeg" ? "jpg" : contentType.split("/")[1];
+    const path = `temple-content/${randomUUID()}.${ext}`;
+    const file = bucket.file(path);
+    await file.save(bytes, {
+      resumable: false,
+      metadata: { contentType, cacheControl: "public,max-age=3600", metadata: { uploadedBy: uid } },
+      preconditionOpts: { ifGenerationMatch: 0 },
+    });
+    await db.collection("templeContentAudit").add({
+      action: "image-upload",
+      imagePath: path,
+      actorUid: uid,
+      occurredAt: FieldValue.serverTimestamp(),
+    });
+    return { imagePath: path };
+  }
+
+  return { publicList, save, remove, uploadImage };
+}
+
+function callableOptions() {
+  return { region: REGION, enforceAppCheck: true, maxInstances: 5 };
+}
+
+function buildExports() {
+  const { initializeApp } = require("firebase-admin/app");
+  const { getFirestore } = require("firebase-admin/firestore");
+  const app = initializeApp();
+  const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+  const bucket = getStorage(app).bucket();
+  const handlers = createTempleContentHandlers({ db, bucket });
+  return {
+    templeContentPublicList: onCall(callableOptions(), (request) => handlers.publicList(request.data || {})),
+    templeContentSave: onCall(callableOptions(), (request) => handlers.save(request)),
+    templeContentDelete: onCall(callableOptions(), (request) => handlers.remove(request)),
+    templeContentUploadImage: onCall({ ...callableOptions(), timeoutSeconds: 60, memory: "512MiB" }, (request) => handlers.uploadImage(request)),
+  };
+}
+
+module.exports = { COLLECTIONS, validateRecord, createTempleContentHandlers, assertAdmin, buildExports };
