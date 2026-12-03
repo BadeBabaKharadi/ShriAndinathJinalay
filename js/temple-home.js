@@ -8,7 +8,7 @@ function formatFestivalDate(dateKey) {
   const date = new Date(dateKey + "T12:00:00");
   return new Intl.DateTimeFormat("hi-IN", {
     day: "numeric",
-    month: "short"
+    month: "long"
   }).format(date);
 }
 
