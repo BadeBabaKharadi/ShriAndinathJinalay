@@ -161,7 +161,9 @@ function collectStructuredContent() {
     setPath(content, input.dataset.field, value);
   });
   $("structured-fields").querySelectorAll("[data-list]").forEach((list) => {
-    content[list.dataset.list] = [...list.querySelectorAll(".repeatable-row")].map((row) => {
+    const rows = [...list.querySelectorAll(".repeatable-row")];
+    if (!rows.length) return;
+    content[list.dataset.list] = rows.map((row) => {
       const item = {};
       row.querySelectorAll("[data-key]").forEach((input) => {
         let value = input.value;
@@ -205,8 +207,10 @@ async function refreshRecords() {
     const records = await invoke("getTempleAdminContent", { collection: currentCollection() });
     renderRecords(records);
     setStatus(records.length + " रिकॉर्ड लोड हुए।");
+    return true;
   } catch (error) {
     setStatus(error.message || "रिकॉर्ड लोड नहीं हो सके।", true);
+    return false;
   }
 }
 
@@ -307,8 +311,9 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       delete content.updatedAt;
       await invoke("saveTempleContent", { collection: currentCollection(), id, content });
       selectedRecord = null;
-      await refreshRecords();
-      setStatus("रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।");
+      const refreshed = await refreshRecords();
+      if (refreshed) setStatus("रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।");
+      else setStatus("रिकॉर्ड सुरक्षित हो गया, लेकिन सूची रीफ़्रेश नहीं हो सकी। रीफ़्रेश करें।", true);
     } catch (error) {
       const code = error.code ? " (" + error.code + ")" : "";
       const message = error.code === "functions/internal"
