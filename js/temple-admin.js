@@ -72,6 +72,105 @@ async function invoke(name, data = {}) {
   return response.data;
 }
 
+
+const EDITOR_SCHEMAS = {
+  templeMemories: {
+    fields: [["date","तिथि / तारीख","date"],["tithi","हिंदी तिथि"],["title","शीर्षक"],["status","स्थिति","status"],["order","क्रम","number"]],
+    lists: [["entries","स्मृति विवरण", [["title","शीर्षक"],["description","विवरण"]]]],
+  },
+  templeSchedules: {
+    fields: [["date","तारीख","date"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["scheduleType","कार्यक्रम प्रकार"],["priority","प्राथमिकता","number"],["status","स्थिति","status"]],
+    lists: [["items","कार्यक्रम सूची", [["title","कार्यक्रम"],["startTime","समय","time"],["description","विवरण"]]]],
+  },
+  templeAnnouncements: {
+    fields: [["title","घोषणा शीर्षक"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["priority","प्राथमिकता","number"],["order","क्रम","number"],["imageUrl","तस्वीर URL"],["status","स्थिति","status"]],
+  },
+  jainQuotes: { fields: [["text","सुविचार","textarea"],["quote","वैकल्पिक उद्धरण","textarea"],["author","रचयिता"],["order","क्रम","number"],["status","स्थिति","status"]] },
+  jainCalendar: { fields: [["date","अंग्रेज़ी तारीख","date"],["hindiDate","हिंदी तिथि"],["special","पर्व / विशेष अवसर"],["order","क्रम","number"],["status","स्थिति","status"]] },
+  templeGallery: { fields: [["title","चित्र शीर्षक"],["fileName","फ़ाइल नाम"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का विवरण"],["order","क्रम","number"],["status","स्थिति","status"]] },
+  templeSiteSettings: {
+    fields: [["status","स्थिति","status"],["site.title","वेबसाइट शीर्षक"],["site.description","वेबसाइट विवरण","textarea"],["site.heroImageUrl","मुख्य तस्वीर URL"],["site.heroImageAlt","मुख्य तस्वीर विवरण"]],
+    lists: [["defaultSchedule","दैनिक डिफ़ॉल्ट कार्यक्रम", [["title","कार्यक्रम"],["startTime","समय","time"],["order","क्रम","number"]]]],
+  },
+};
+function getPath(object, path) { return path.split(".").reduce((value, key) => value?.[key], object); }
+function setPath(object, path, value) {
+  const keys = path.split(".");
+  let target = object;
+  while (keys.length > 1) { const key = keys.shift(); target[key] ||= {}; target = target[key]; }
+  if (value === "") delete target[keys[0]]; else target[keys[0]] = value;
+}
+function renderStructuredEditor(record = {}) {
+  const root = $("structured-fields");
+  root.replaceChildren();
+  const schema = EDITOR_SCHEMAS[currentCollection()];
+  const heading = document.createElement("h4");
+  heading.textContent = "आसान फ़ील्ड संपादन";
+  root.append(heading);
+  for (const [name, label, type = "text"] of schema.fields) {
+    const wrap = document.createElement("div");
+    wrap.className = "field-control";
+    const caption = document.createElement("label");
+    caption.textContent = label; caption.htmlFor = "field-" + name.replaceAll(".", "-");
+    let input;
+    if (type === "textarea") { input = document.createElement("textarea"); input.rows = 3; }
+    else if (type === "status") {
+      input = document.createElement("select");
+      for (const value of ["draft","published","archived"]) {
+        const option = document.createElement("option"); option.value = value;
+        option.textContent = ({draft:"ड्राफ़्ट",published:"प्रकाशित",archived:"संग्रहीत"})[value]; input.append(option);
+      }
+    } else { input = document.createElement("input"); input.type = type; }
+    input.id = caption.htmlFor; input.dataset.field = name;
+    const value = getPath(record, name);
+    input.value = value == null ? (type === "status" ? "draft" : "") : String(value);
+    wrap.append(caption, input); root.append(wrap);
+  }
+  for (const [name, label, columns] of (schema.lists || [])) {
+    const section = document.createElement("section"); section.className = "repeatable-section";
+    const title = document.createElement("h4"); title.textContent = label; section.append(title);
+    const rows = document.createElement("div"); rows.dataset.list = name;
+    const addRow = (item = {}) => {
+      const row = document.createElement("div"); row.className = "repeatable-row";
+      for (const [key, captionText, type = "text"] of columns) {
+        const wrap = document.createElement("div"); const caption = document.createElement("label");
+        caption.textContent = captionText;
+        const input = document.createElement(type === "textarea" ? "textarea" : "input");
+        if (type !== "textarea") input.type = type;
+        input.dataset.key = key; input.value = item[key] == null ? "" : String(item[key]);
+        wrap.append(caption,input); row.append(wrap);
+      }
+      const remove = document.createElement("button"); remove.type = "button"; remove.className = "secondary";
+      remove.textContent = "यह पंक्ति हटाएँ"; remove.addEventListener("click", () => row.remove()); row.append(remove);
+      rows.append(row);
+    };
+    (Array.isArray(record[name]) ? record[name] : []).forEach(addRow);
+    const add = document.createElement("button"); add.type = "button"; add.className = "secondary";
+    add.textContent = "+ पंक्ति जोड़ें"; add.addEventListener("click", () => addRow());
+    section.append(rows, add); root.append(section);
+  }
+}
+function collectStructuredContent() {
+  const content = {};
+  $("structured-fields").querySelectorAll("[data-field]").forEach((input) => {
+    let value = input.value;
+    if (input.type === "number" && value !== "") value = Number(value);
+    setPath(content, input.dataset.field, value);
+  });
+  $("structured-fields").querySelectorAll("[data-list]").forEach((list) => {
+    content[list.dataset.list] = [...list.querySelectorAll(".repeatable-row")].map((row) => {
+      const item = {};
+      row.querySelectorAll("[data-key]").forEach((input) => {
+        let value = input.value;
+        if (input.type === "number" && value !== "") value = Number(value);
+        if (value !== "") item[input.dataset.key] = value;
+      });
+      return item;
+    });
+  });
+  return content;
+}
+
 function renderRecords(records) {
   const list = $("record-list");
   list.replaceChildren();
@@ -90,6 +189,7 @@ function renderRecords(records) {
       selectedRecord = record;
       $("record-id").value = record.id;
       $("record-json").value = JSON.stringify(record, null, 2);
+      renderStructuredEditor(record);
       setStatus("रिकॉर्ड संपादन के लिए लोड हो गया।");
     });
     list.append(button);
@@ -178,12 +278,14 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     selectedRecord = null;
     $("record-id").value = "";
     $("record-json").value = JSON.stringify({ status: "draft" }, null, 2);
+    renderStructuredEditor({ status: "draft" });
     $("advanced-editor").open = false;
     setStatus("नया रिकॉर्ड बनाने के लिए ID और विवरण भरें।");
     $("record-id").focus();
   });
 
-  $("collection").addEventListener("change", refreshRecords);
+  $("collection").addEventListener("change", () => { selectedRecord = null; renderStructuredEditor({ status: "draft" }); refreshRecords(); });
+  renderStructuredEditor({ status: "draft" });
   $("save-record").addEventListener("click", async () => {
     const button = $("save-record");
     setBusy(button, true, "सहेजा जा रहा है…");
@@ -191,7 +293,13 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     try {
       const id = $("record-id").value.trim();
       if (!id) throw new Error("रिकॉर्ड ID आवश्यक है।");
-      const content = JSON.parse($("record-json").value);
+      let content = collectStructuredContent();
+      if ($("advanced-editor").open && $("record-json").value.trim()) {
+        const advanced = JSON.parse($("record-json").value);
+        content = { ...advanced, ...content };
+      } else if (selectedRecord) {
+        content = { ...selectedRecord, ...content };
+      }
       delete content.createdAt;
       delete content.updatedAt;
       await invoke("saveTempleContent", { collection: currentCollection(), id, content });
@@ -222,6 +330,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       await invoke("deleteTempleContent", { collection: currentCollection(), id });
       $("record-id").value = "";
       $("record-json").value = "";
+      renderStructuredEditor({ status: "draft" });
       selectedRecord = null;
       await refreshRecords();
       setStatus("रिकॉर्ड संग्रह से निष्क्रिय कर दिया गया।");
