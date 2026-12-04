@@ -172,20 +172,19 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
 
-        // --------------------------------------------------
-        // Sort newest → oldest
-        // --------------------------------------------------
-
-        galleryData.sort(
-            (a, b) => {
-
-                return (
-                    new Date(b.date) -
-                    new Date(a.date)
-                );
-
-            }
+        // Honor an explicit order only when every record has one.
+        // Legacy gallery JSON keeps its historical newest-first order.
+        const hasManualOrder = galleryData.length > 0 && galleryData.every(
+            item => item.order !== undefined && item.order !== null && item.order !== ""
         );
+
+        galleryData.sort((a, b) => {
+            if (hasManualOrder) {
+                const order = Number(a.order) - Number(b.order);
+                if (order) return order;
+            }
+            return new Date(b.date || 0) - new Date(a.date || 0);
+        });
 
 
         if (galleryData.length === 0) {
@@ -296,7 +295,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // --------------------------------------------------
 
         image.alt =
-            item.title ||
+            item.imageAlt || item.title ||
             "Gallery image";
 
 

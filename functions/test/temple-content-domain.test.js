@@ -10,6 +10,7 @@ const {
   validateMemory,
   validateSchedule,
   validateAnnouncement,
+  sortGalleryItems,
 } = require("../temple-content-domain.cjs");
 
 test("normalizes only real ISO calendar dates", () => {
@@ -230,5 +231,25 @@ test("validates quotes, Jain calendar dates, gallery URLs and default schedule",
   assert.throws(
     () => domain.validateSiteSettings({ defaultSchedule: [] }),
     /defaultSchedule/,
+  );
+});
+
+test("gallery honors saved manual order before legacy date order", () => {
+  const manuallyOrdered = sortGalleryItems([
+    { id: "second", date: "2026-12-04", order: 2 },
+    { id: "first", date: "2026-12-03", order: 1 },
+  ]);
+  assert.deepEqual(
+    manuallyOrdered.map((item) => item.id),
+    ["first", "second"],
+  );
+
+  const legacy = sortGalleryItems([
+    { id: "older", date: "2026-12-01" },
+    { id: "newer", date: "2026-12-04" },
+  ]);
+  assert.deepEqual(
+    legacy.map((item) => item.id),
+    ["newer", "older"],
   );
 });

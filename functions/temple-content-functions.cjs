@@ -68,7 +68,9 @@ async function getTempleHomeContentHandler(request) {
     announcements: domain.getActiveAnnouncements(records[domain.COLLECTIONS.announcements], date).map(publicRecord),
     quotes: records[domain.COLLECTIONS.quotes].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)).map(publicRecord),
     calendar: calendar.map(publicRecord),
-    gallery: records[domain.COLLECTIONS.gallery].sort((a, b) => Number(a.order || 0) - Number(b.order || 0)).map(publicRecord),
+    gallery: domain
+      .sortGalleryItems(records[domain.COLLECTIONS.gallery])
+      .map(publicRecord),
     site: publicRecord(settingsData.site || {}),
   };
 }
