@@ -144,25 +144,27 @@ function renderStructuredEditor(record = {}) {
         wrap.append(caption,input); row.append(wrap);
       }
       const remove = document.createElement("button"); remove.type = "button"; remove.className = "secondary";
-      remove.textContent = "यह पंक्ति हटाएँ"; remove.addEventListener("click", () => row.remove()); row.append(remove);
+      remove.textContent = "यह पंक्ति हटाएँ"; remove.addEventListener("click", () => { rows.dataset.touched = "true"; row.remove(); }); row.append(remove);
       rows.append(row);
+      if (arguments.length === 0) rows.dataset.touched = "true";
     };
     (Array.isArray(record[name]) ? record[name] : []).forEach(addRow);
     const add = document.createElement("button"); add.type = "button"; add.className = "secondary";
-    add.textContent = "+ पंक्ति जोड़ें"; add.addEventListener("click", () => addRow());
+    add.textContent = "+ पंक्ति जोड़ें"; add.addEventListener("click", () => { rows.dataset.touched = "true"; addRow(); });
     section.append(rows, add); root.append(section);
   }
 }
-function collectStructuredContent() {
-  const content = {};
+function collectStructuredContent(base = {}) {
+  const content = structuredClone(base);
   $("structured-fields").querySelectorAll("[data-field]").forEach((input) => {
     let value = input.value;
     if (input.type === "number" && value !== "") value = Number(value);
+    // Apply every visible field, including deliberate clears, over the fallback record.
     setPath(content, input.dataset.field, value);
   });
   $("structured-fields").querySelectorAll("[data-list]").forEach((list) => {
+    if (list.dataset.touched !== "true") return;
     const rows = [...list.querySelectorAll(".repeatable-row")];
-    if (!rows.length) return;
     content[list.dataset.list] = rows.map((row) => {
       const item = {};
       row.querySelectorAll("[data-key]").forEach((input) => {
@@ -300,13 +302,11 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     try {
       const id = $("record-id").value.trim();
       if (!id) throw new Error("रिकॉर्ड ID आवश्यक है।");
-      let content = collectStructuredContent();
+      let baseContent = selectedRecord || {};
       if ($("advanced-editor").open && $("record-json").value.trim()) {
-        const advanced = JSON.parse($("record-json").value);
-        content = { ...advanced, ...content };
-      } else if (selectedRecord) {
-        content = { ...selectedRecord, ...content };
+        baseContent = JSON.parse($("record-json").value);
       }
+      const content = collectStructuredContent(baseContent);
       delete content.createdAt;
       delete content.updatedAt;
       await invoke("saveTempleContent", { collection: currentCollection(), id, content });
