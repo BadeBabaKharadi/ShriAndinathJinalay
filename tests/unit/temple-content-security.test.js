@@ -71,6 +71,7 @@ describe("temple content platform security boundaries", () => {
     expect(page).toContain('id="upload-progress-bar"');
     expect(page).toContain('id="cancel-upload"');
     expect(script).toContain("activeUploadTask.cancel()");
+    expect(script).toContain("renderStructuredEditor(current)");
   });
 
   it("labels the Chaturmas team destination as team details", async () => {
