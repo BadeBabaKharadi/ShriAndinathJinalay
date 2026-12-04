@@ -32,17 +32,25 @@ describe("temple content platform security boundaries", () => {
 
   it("does not write undefined legacy creation audit fields during content saves", async () => {
     const functions = await read("functions/temple-content-functions.cjs");
-    expect(functions).toContain('const createdAt = existing.get("createdAt")');
-    expect(functions).toContain('if (createdAt !== undefined) audit.createdAt = createdAt');
-    expect(functions).toContain('if (createdBy !== undefined) audit.createdBy = createdBy');
-    expect(functions).toContain('throw new HttpsError("internal", "Temple content could not be saved.');
+    expect(functions).toContain(
+      'const createdAt = existing.get("createdAt")',
+    );
+    expect(functions).toContain(
+      "if (createdAt !== undefined) audit.createdAt = createdAt",
+    );
+    expect(functions).toContain(
+      "if (createdBy !== undefined) audit.createdBy = createdBy",
+    );
+    expect(functions).toContain(
+      'throw new HttpsError("internal", "Temple content could not be saved.',
+    );
   });
 
   it("uses resumable image uploads and exposes progress in the admin UI", async () => {
     const script = await read("js/temple-admin.js");
     const page = await read("admin-8f3c2a91d6b74e05.html");
     expect(script).toContain("uploadBytesResumable");
-    expect(script).toContain('snapshot.bytesTransferred');
+    expect(script).toContain("snapshot.bytesTransferred");
     expect(page).toContain('id="upload-progress"');
     expect(page).toContain('id="upload-progress-bar"');
   });
@@ -71,7 +79,9 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain("platform?.templeId");
     expect(script).toContain("platform.region");
     expect(config).toContain('projectId: "jain-community-platform"');
-    expect(config).not.toMatch(/-----BEGIN PRIVATE KEY-----|"private_key"\s*:/);
+    expect(config).not.toMatch(
+      /-----BEGIN PRIVATE KEY-----|"private_key"\s*:/,
+    );
   });
 
   it("requires explicit confirmation before granting administrator claims", async () => {
