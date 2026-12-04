@@ -86,6 +86,25 @@ describe("temple content platform security boundaries", () => {
     expect(navbar).not.toContain("मुनि संघ");
   });
 
+  it("provides a focused Content Studio navigation without enabling unfinished modules", async () => {
+    const page = await read("admin-8f3c2a91d6b74e05.html");
+    const script = await read("js/temple-admin.js");
+    for (const collection of [
+      "templeMemories",
+      "templeSiteSettings",
+      "templeGallery",
+      "templeAnnouncements",
+    ]) {
+      expect(page).toContain('data-content-module="' + collection + '"');
+    }
+    expect(page).toContain('aria-label="सामग्री प्रबंधन मॉड्यूल"');
+    expect(page).toContain('id="active-module-title"');
+    expect(page).toContain('class="studio-module is-planned" disabled');
+    expect(script).toContain("function activateContentModule(collectionName)");
+    expect(script).toContain('button.setAttribute("aria-pressed", String(active))');
+    expect(script).toContain('button.addEventListener("click", () => {');
+  });
+
   it("does not expose audit fields or private storage paths from public content", async () => {
     const functions = await read("functions/temple-content-functions.cjs");
     expect(functions).toContain("function publicRecord(record)");
