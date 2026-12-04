@@ -378,6 +378,8 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         current.imageAlt = current.imageAlt || file.name;
       }
       $("record-json").value = JSON.stringify(current, null, 2);
+      // Keep the visible structured editor in sync; JSON is only an advanced fallback.
+      renderStructuredEditor(current);
       finishUploadProgress("तस्वीर अपलोड और प्रोसेस हो गई। URL रिकॉर्ड में जोड़ दिया गया है। अब रिकॉर्ड सहेजें।");
       setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
     } catch (error) {
