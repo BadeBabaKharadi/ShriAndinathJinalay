@@ -71,6 +71,14 @@
         <label for="record-id">रिकॉर्ड ID</label>
         <input id="record-id" type="text" maxlength="128" placeholder="उदाहरण: sharad-poornima-2026">
         <div id="structured-fields" class="structured-fields" aria-live="polite"></div>
+        <section id="hero-preview-panel" class="hero-preview-panel" hidden aria-labelledby="hero-preview-title">
+          <h4 id="hero-preview-title">मुख्य तस्वीर का पूर्वावलोकन</h4>
+          <figure class="hero-preview-figure">
+            <img id="hero-preview-image" alt="" hidden>
+            <figcaption id="hero-preview-caption">तस्वीर चुनने पर उसका पूर्वावलोकन यहाँ दिखेगा।</figcaption>
+          </figure>
+          <p id="hero-preview-empty">अभी कोई सुरक्षित HTTPS तस्वीर URL उपलब्ध नहीं है।</p>
+        </section>
         <details id="advanced-editor" class="advanced-editor">
           <summary>उन्नत संपादन (JSON) — तकनीकी उपयोगकर्ताओं के लिए</summary>
           <label for="record-json">रिकॉर्ड JSON</label>
