@@ -11,7 +11,9 @@ describe("temple content platform security boundaries", () => {
     expect(rules).toContain("allow read, write: if false;");
   });
 
-  it("limits Storage writes to the temple administrator claim and safe image types", async () => {
+  it(
+    "limits Storage writes to the temple administrator claim and safe image types",
+    async () => {
     const rules = await read("storage.rules");
     expect(rules).toContain("request.auth.token.templeAdmin == true");
     expect(rules).toContain(
@@ -30,7 +32,9 @@ describe("temple content platform security boundaries", () => {
     expect(functions).toContain("updatedBy");
   });
 
-  it("does not write undefined legacy creation audit fields during content saves", async () => {
+  it(
+    "does not write undefined legacy creation audit fields during content saves",
+    async () => {
     const functions = await read("functions/temple-content-functions.cjs");
     expect(functions).toContain(
       'const createdAt = existing.get("createdAt")',
@@ -62,14 +66,18 @@ describe("temple content platform security boundaries", () => {
     expect(navbar).not.toContain("मुनि संघ");
   });
 
-  it("does not expose audit fields or private storage paths from public content", async () => {
+  it(
+    "does not expose audit fields or private storage paths from public content",
+    async () => {
     const functions = await read("functions/temple-content-functions.cjs");
     expect(functions).toContain("function publicRecord(record)");
     expect(functions).toContain('"imageStoragePath"');
     expect(functions).toContain('"source"');
   });
 
-  it("requires real Firebase Authentication in addition to a hidden admin route", async () => {
+  it(
+    "requires real Firebase Authentication in addition to a hidden admin route",
+    async () => {
     const page = await read("admin-8f3c2a91d6b74e05.html");
     const script = await read("js/temple-admin.js");
     const config = await read("js/temple-admin-config.js");
@@ -84,7 +92,9 @@ describe("temple content platform security boundaries", () => {
     );
   });
 
-  it("requires explicit confirmation before granting administrator claims", async () => {
+  it(
+    "requires explicit confirmation before granting administrator claims",
+    async () => {
     const script = await read("functions/scripts/grant-temple-admin.cjs");
     expect(script).toContain("--confirm");
     expect(script).toContain("setCustomUserClaims");
