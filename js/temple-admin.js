@@ -230,6 +230,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     }
   });
   $("upload-media").addEventListener("click", async () => {
+    let uploadStarted = false;
     try {
       const file = $("media-file").files[0];
       if (!file) throw new Error("पहले तस्वीर चुनें।");
@@ -241,6 +242,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       const fileRef = ref(storage, "temple-content/" + category + "/" + crypto.randomUUID() + "." + extension);
       const uploadButton = $("upload-media");
       setBusy(uploadButton, true, "तस्वीर अपलोड हो रही है…");
+      uploadStarted = true;
       updateUploadProgress(0, "अपलोड शुरू हो रहा है…");
       let uploaded;
       try {
@@ -266,6 +268,9 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       finishUploadProgress("तस्वीर अपलोड और प्रोसेस हो गई। URL रिकॉर्ड में जोड़ दिया गया है। अब रिकॉर्ड सहेजें।");
       setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
     } catch (error) {
+      if (uploadStarted) {
+        finishUploadProgress("तस्वीर की प्रोसेसिंग पूरी नहीं हो सकी: " + (error.message || "अज्ञात त्रुटि"), true);
+      }
       setStatus(error.message || "तस्वीर अपलोड नहीं हो सकी।", true);
     } finally {
       setBusy($("upload-media"), false, "तस्वीर अपलोड करें और URL जोड़ें");
