@@ -439,7 +439,11 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         throw uploadError;
       }
       const imageUrl = await getDownloadURL(uploaded.ref);
-      const current = $("record-json").value.trim() ? JSON.parse($("record-json").value) : {};
+      let current = selectedRecord || {};
+      if ($("advanced-editor").open && $("record-json").value.trim()) {
+        current = JSON.parse($("record-json").value);
+      }
+      current = collectStructuredContent(current);
       if (currentCollection() === "templeSiteSettings") {
         current.site = current.site || {};
         current.site.heroImageUrl = imageUrl;
