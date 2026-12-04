@@ -30,6 +30,30 @@ describe("temple content platform security boundaries", () => {
     expect(functions).toContain("updatedBy");
   });
 
+  it("does not write undefined legacy creation audit fields during content saves", async () => {
+    const functions = await read("functions/temple-content-functions.cjs");
+    expect(functions).toContain('const createdAt = existing.get("createdAt")');
+    expect(functions).toContain('if (createdAt !== undefined) audit.createdAt = createdAt');
+    expect(functions).toContain('if (createdBy !== undefined) audit.createdBy = createdBy');
+    expect(functions).toContain('throw new HttpsError("internal", "Temple content could not be saved.');
+  });
+
+  it("uses resumable image uploads and exposes progress in the admin UI", async () => {
+    const script = await read("js/temple-admin.js");
+    const page = await read("admin-8f3c2a91d6b74e05.html");
+    expect(script).toContain("uploadBytesResumable");
+    expect(script).toContain('snapshot.bytesTransferred');
+    expect(page).toContain('id="upload-progress"');
+    expect(page).toContain('id="upload-progress-bar"');
+  });
+
+  it("labels the Chaturmas team destination as team details", async () => {
+    const navbar = await read("components/chaturmas-navbar.html");
+    expect(navbar).toContain('aria-label="टीम विवरण"');
+    expect(navbar).toContain(">टीम</span>");
+    expect(navbar).not.toContain("मुनि संघ");
+  });
+
   it("does not expose audit fields or private storage paths from public content", async () => {
     const functions = await read("functions/temple-content-functions.cjs");
     expect(functions).toContain("function publicRecord(record)");
