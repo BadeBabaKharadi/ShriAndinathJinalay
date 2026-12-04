@@ -216,8 +216,6 @@ test("announcement card renders its configured date range and optional image", a
     "मुनि श्री सुपार्श्व सागर जी",
   );
 });
-
-
 test("homepage applies the configured hero image alt text and caption", async ({
   page,
 }) => {
