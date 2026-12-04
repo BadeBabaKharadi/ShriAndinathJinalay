@@ -26,7 +26,9 @@ test("2026 Chaturmas keeps its Hindi navigation and Home returns to the temple h
     "href",
     "team.html",
   );
-  await expect(nav.getByRole("link", { name: "टीम विवरण" })).toContainText("टीम");
+  await expect(nav.getByRole("link", { name: "टीम विवरण" })).toContainText(
+    "टीम",
+  );
   await expect(
     nav.getByRole("link", { name: /दैनिक कार्यक्रम|कार्यक्रम/ }),
   ).toHaveCount(0);
