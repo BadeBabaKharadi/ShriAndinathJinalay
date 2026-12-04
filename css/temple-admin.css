@@ -45,3 +45,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .section-heading, .progress-heading { align-items: stretch; flex-direction: column; }
   .admin-section { padding: .75rem; }
 }
+
+.structured-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0; padding: 1rem; border: 1px solid #ead9bd; border-radius: .8rem; background: #fffdf8; }
+.structured-fields h4 { grid-column: 1 / -1; margin: .2rem 0; }
+.field-control { min-width: 0; }
+.field-control input, .field-control textarea, .field-control select { width: 100%; }
+.repeatable-section { grid-column: 1 / -1; padding-top: .6rem; border-top: 1px solid #ead9bd; }
+.repeatable-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: .6rem 0; padding: .7rem; border: 1px solid #ead9bd; border-radius: .6rem; }
+.repeatable-row button { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 600px) { .structured-fields, .repeatable-row { grid-template-columns: 1fr; } }
