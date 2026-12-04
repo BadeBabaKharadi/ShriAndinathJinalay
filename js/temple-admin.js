@@ -24,6 +24,34 @@ function currentCollection() {
   return $("collection").value;
 }
 
+const CONTENT_MODULES = {
+  templeMemories: "स्मृतियाँ",
+  templeSiteSettings: "मुख्य तस्वीर",
+  templeGallery: "गैलरी",
+  templeAnnouncements: "घोषणाएँ",
+};
+
+function activateContentModule(collectionName) {
+  const collection = $("collection");
+  if (![...collection.options].some((option) => option.value === collectionName)) {
+    return false;
+  }
+  collection.value = collectionName;
+  document.querySelectorAll("[data-content-module]").forEach((button) => {
+    const active = button.dataset.contentModule === collectionName;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  $("active-module-title").textContent =
+    CONTENT_MODULES[collectionName] || collection.selectedOptions[0].textContent;
+  selectedRecord = null;
+  $("record-id").value = "";
+  $("record-json").value = JSON.stringify({ status: "draft" }, null, 2);
+  renderStructuredEditor({ status: "draft" });
+  refreshRecords();
+  return true;
+}
+
 function validateAdminClaims(result) {
   return result?.claims?.templeAdmin === true &&
     result?.claims?.templeId === platform?.templeId;
@@ -282,6 +310,12 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     setStatus("लॉगआउट हो गया।");
   });
   $("refresh").addEventListener("click", refreshRecords);
+  document.querySelectorAll("[data-content-module]").forEach((button) => {
+    button.addEventListener("click", () => {
+      activateContentModule(button.dataset.contentModule);
+    });
+  });
+
   $("new-record").addEventListener("click", () => {
     selectedRecord = null;
     $("record-id").value = "";
