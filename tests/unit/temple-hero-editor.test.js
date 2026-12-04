@@ -22,21 +22,29 @@ describe("Temple hero editor", () => {
     expect(script).toContain("function updateHeroPreview");
   });
 
-  it("preserves uploaded hero metadata when saving structured edits", async () => {
-    const script = await read("js/temple-admin.js");
-    expect(script).toContain("const content = collectStructuredContent(baseContent);");
-    expect(script).toContain("selectedRecord = current;");
-    expect(script).toContain(
-      "current.site.heroImageStoragePath = uploaded.ref.fullPath;",
-    );
-  });
+  it(
+    "preserves uploaded hero metadata when saving structured edits",
+    async () => {
+      const script = await read("js/temple-admin.js");
+      expect(script).toContain(
+        "const content = collectStructuredContent(baseContent);",
+      );
+      expect(script).toContain("selectedRecord = current;");
+      expect(script).toContain(
+        "current.site.heroImageStoragePath = uploaded.ref.fullPath;",
+      );
+    },
+  );
 
-  it("retains the public caption when no managed caption is configured", async () => {
-    const html = await read("index.html");
-    const script = await read("js/temple-home.js");
-    expect(html).toContain('id="temple-hero-caption"');
-    expect(script).toContain(
-      "const heroCaption = firestoreContent.site.heroImageCaption;",
-    );
-  });
+  it(
+    "retains the public caption when no managed caption is configured",
+    async () => {
+      const html = await read("index.html");
+      const script = await read("js/temple-home.js");
+      expect(html).toContain('id="temple-hero-caption"');
+      expect(script).toContain(
+        "const heroCaption = firestoreContent.site.heroImageCaption;",
+      );
+    },
+  );
 });
