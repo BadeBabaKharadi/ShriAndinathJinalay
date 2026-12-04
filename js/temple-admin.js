@@ -146,7 +146,6 @@ function renderStructuredEditor(record = {}) {
       const remove = document.createElement("button"); remove.type = "button"; remove.className = "secondary";
       remove.textContent = "यह पंक्ति हटाएँ"; remove.addEventListener("click", () => { rows.dataset.touched = "true"; row.remove(); }); row.append(remove);
       rows.append(row);
-      if (arguments.length === 0) rows.dataset.touched = "true";
     };
     (Array.isArray(record[name]) ? record[name] : []).forEach(addRow);
     const add = document.createElement("button"); add.type = "button"; add.className = "secondary";
