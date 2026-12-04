@@ -185,17 +185,25 @@ test("validates optional announcement image URL field", () => {
     /imageUrl/,
   );
   assert.throws(
-    () => validateAnnouncement({
-      id: "bad-description", startDate: "2026-12-03", endDate: "2026-12-04",
-      title: "घोषणा", description: "x".repeat(2001),
-    }),
+    () =>
+      validateAnnouncement({
+        id: "bad-description",
+        startDate: "2026-12-03",
+        endDate: "2026-12-04",
+        title: "घोषणा",
+        description: "x".repeat(2001),
+      }),
     /description/,
   );
   assert.throws(
-    () => validateAnnouncement({
-      id: "bad-order", startDate: "2026-12-03", endDate: "2026-12-04",
-      title: "घोषणा", order: -1,
-    }),
+    () =>
+      validateAnnouncement({
+        id: "bad-order",
+        startDate: "2026-12-03",
+        endDate: "2026-12-04",
+        title: "घोषणा",
+        order: -1,
+      }),
     /order/,
   );
 });
