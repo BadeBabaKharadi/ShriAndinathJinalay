@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-functions.js";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
 
@@ -80,22 +80,53 @@ async function unlockWorkspace(user) {
   await refreshRecords();
 }
 
+function describeAuthError(error) {
+  if (error.code === "auth/popup-blocked") {
+    return "ब्राउज़र ने Google लॉगिन पॉपअप रोका है। इस साइट के लिए पॉपअप अनुमति दें और दोबारा प्रयास करें।";
+  }
+  if (error.code === "auth/unauthorized-domain") {
+    return "यह वेबसाइट Firebase Authentication के अधिकृत डोमेन में नहीं है। Firebase Console में इस डोमेन को जोड़ें।";
+  }
+  if (error.code === "auth/operation-not-allowed") {
+    return "Firebase Console में Google sign-in provider सक्षम करें।";
+  }
+  if (error.code === "auth/account-exists-with-different-credential") {
+    return "इस ईमेल पर दूसरा sign-in तरीका पहले से जुड़ा है। उसी provider से लॉगिन करें।";
+  }
+  return error.message || "लॉगिन असफल रहा।";
+}
+
 if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.projectId) {
   $("configuration-warning").hidden = false;
   $("login-form").querySelector("button").disabled = true;
+  $("google-sign-in").disabled = true;
   setStatus("प्रशासक लॉगिन सक्रिय करने के लिए Firebase Web App configuration आवश्यक है।", true);
 } else {
   const app = initializeApp(config);
   auth = getAuth(app);
   functions = getFunctions(app, platform.region);
   storage = getStorage(app);
+  $("google-sign-in").addEventListener("click", async () => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    try {
+      const credential = await signInWithPopup(auth, provider);
+      if (credential.user.email?.toLowerCase() !== "arpit.j.jain@gmail.com") {
+        await signOut(auth);
+        throw new Error("कृपया अधिकृत मंदिर प्रशासक Google खाते arpit.j.jain@gmail.com से लॉगिन करें।");
+      }
+      await unlockWorkspace(credential.user);
+    } catch (error) {
+      setStatus(describeAuthError(error), true);
+    }
+  });
   $("login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     try {
       const credential = await signInWithEmailAndPassword(auth, $("admin-email").value.trim(), $("admin-password").value);
       await unlockWorkspace(credential.user);
     } catch (error) {
-      setStatus(error.message || "लॉगिन असफल रहा।", true);
+      setStatus(describeAuthError(error), true);
     }
   });
   $("sign-out").addEventListener("click", async () => {
