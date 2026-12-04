@@ -13,6 +13,7 @@ let auth = null;
 let functions = null;
 let storage = null;
 let selectedRecord = null;
+let activeUploadTask = null;
 
 function setStatus(message, isError = false) {
   status.textContent = message;
@@ -54,6 +55,8 @@ function finishUploadProgress(message, isError = false) {
 
 function uploadWithProgress(fileRef, file) {
   const task = uploadBytesResumable(fileRef, file, { contentType: file.type });
+  activeUploadTask = task;
+  $("cancel-upload").hidden = false;
   return new Promise((resolve, reject) => {
     task.on("state_changed", (snapshot) => {
       const percent = snapshot.totalBytes
@@ -63,7 +66,7 @@ function uploadWithProgress(fileRef, file) {
         snapshot.bytesTransferred.toLocaleString("en-IN") + " / " +
         snapshot.totalBytes.toLocaleString("en-IN") + " bytes)");
     }, reject, () => resolve(task.snapshot));
-  });
+  }).finally(() => { activeUploadTask = null; $("cancel-upload").hidden = true; });
 }
 
 async function invoke(name, data = {}) {
@@ -338,6 +341,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       setStatus(error.message || "रिकॉर्ड निष्क्रिय नहीं हो सका।", true);
     }
   });
+  $("cancel-upload").addEventListener("click", () => { if (activeUploadTask) activeUploadTask.cancel(); });
   $("upload-media").addEventListener("click", async () => {
     let uploadStarted = false;
     try {
