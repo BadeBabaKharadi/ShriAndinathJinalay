@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const read = (file) =>
-  fs.readFile(path.join(process.cwd(), file), "utf8");
+const read = (file) => fs.readFile(path.join(process.cwd(), file), "utf8");
 
 describe("Content Studio navigation", () => {
   it("exposes the four implemented content modules", async () => {
