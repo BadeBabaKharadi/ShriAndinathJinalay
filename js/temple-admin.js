@@ -174,6 +174,15 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     setStatus("लॉगआउट हो गया।");
   });
   $("refresh").addEventListener("click", refreshRecords);
+  $("new-record").addEventListener("click", () => {
+    selectedRecord = null;
+    $("record-id").value = "";
+    $("record-json").value = JSON.stringify({ status: "draft" }, null, 2);
+    $("advanced-editor").open = false;
+    setStatus("नया रिकॉर्ड बनाने के लिए ID और विवरण भरें।");
+    $("record-id").focus();
+  });
+
   $("collection").addEventListener("change", refreshRecords);
   $("save-record").addEventListener("click", async () => {
     const button = $("save-record");
