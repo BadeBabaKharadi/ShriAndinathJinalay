@@ -234,7 +234,6 @@ test("validates quotes, Jain calendar dates, gallery URLs and default schedule",
   );
 });
 
-
 test("gallery honors saved manual order before legacy date order", () => {
   const manuallyOrdered = sortGalleryItems([
     { id: "second", date: "2026-12-04", order: 2 },
