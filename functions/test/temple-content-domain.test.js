@@ -165,7 +165,11 @@ test("validates optional announcement image URL field", () => {
       startDate: "2026-12-03",
       endDate: "2026-12-04",
       title: "मुनि श्री सुपार्श्व सागर जी विराजमान",
+      description: "मंदिर में विशेष धार्मिक आयोजन",
       imageUrl: "https://example.test/muni.jpg",
+      imageAlt: "मंदिर में विराजमान भगवान आदिनाथ",
+      priority: 2,
+      order: 1,
     }),
     true,
   );
@@ -179,6 +183,20 @@ test("validates optional announcement image URL field", () => {
         imageUrl: 42,
       }),
     /imageUrl/,
+  );
+  assert.throws(
+    () => validateAnnouncement({
+      id: "bad-description", startDate: "2026-12-03", endDate: "2026-12-04",
+      title: "घोषणा", description: "x".repeat(2001),
+    }),
+    /description/,
+  );
+  assert.throws(
+    () => validateAnnouncement({
+      id: "bad-order", startDate: "2026-12-03", endDate: "2026-12-04",
+      title: "घोषणा", order: -1,
+    }),
+    /order/,
   );
 });
 
