@@ -293,6 +293,11 @@ async function loadTempleHome() {
   if (hero && typeof heroUrl === "string" && /^https:\/\//i.test(heroUrl)) {
     hero.src = heroUrl;
     hero.alt = firestoreContent.site.heroImageAlt || hero.alt;
+    const caption = document.getElementById("temple-hero-caption");
+    const heroCaption = firestoreContent.site.heroImageCaption;
+    if (caption && typeof heroCaption === "string" && heroCaption.trim()) {
+      caption.textContent = heroCaption;
+    }
   }
 }
 
