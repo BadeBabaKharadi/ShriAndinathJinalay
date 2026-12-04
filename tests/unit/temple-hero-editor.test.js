@@ -14,7 +14,7 @@ describe("Temple hero editor", () => {
 
   it("edits hero URL, alt text and caption as structured fields", async () => {
     const script = await read("js/temple-admin.js");
-    expect(script).toContain('[ "site.heroImageUrl", "मुख्य तस्वीर URL" ]');
+    expect(script).toContain('["site.heroImageUrl","मुख्य तस्वीर URL"]');
     expect(script).toContain(
       '["site.heroImageAlt","तस्वीर का वैकल्पिक विवरण"]',
     );
