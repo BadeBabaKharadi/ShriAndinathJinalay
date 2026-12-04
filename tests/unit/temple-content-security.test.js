@@ -58,7 +58,12 @@ describe("temple content platform security boundaries", () => {
       expect(script).toContain(collection + ":");
     }
     expect(script).toContain("function renderStructuredEditor");
-    expect(script).toContain("function collectStructuredContent");
+    expect(script).toContain("function collectStructuredContent(base = {})");
+    expect(script).toContain("const content = structuredClone(base)");
+    expect(script).toContain("setPath(content, input.dataset.field, value)");
+    expect(script).toContain('list.dataset.touched !== "true"');
+    expect(script).toContain("content[list.dataset.list] = rows.map");
+    expect(script).toContain("rows.dataset.touched = \"true\"");
     expect(script).toContain("data-list");
   });
 
