@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-functions.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
+import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
 
 const $ = (id) => document.getElementById(id);
 const config = window.TEMPLE_FIREBASE_CONFIG;
@@ -26,6 +26,44 @@ function currentCollection() {
 function validateAdminClaims(result) {
   return result?.claims?.templeAdmin === true &&
     result?.claims?.templeId === platform?.templeId;
+}
+
+function setBusy(button, busy, label) {
+  button.disabled = busy;
+  button.setAttribute("aria-busy", String(busy));
+  if (label) button.textContent = label;
+}
+
+function updateUploadProgress(percent, message) {
+  const panel = $("upload-progress");
+  if (!panel) return;
+  panel.hidden = false;
+  $("upload-progress-bar").value = Math.max(0, Math.min(100, percent));
+  $("upload-progress-label").textContent = message;
+  panel.dataset.state = percent >= 100 ? "complete" : "uploading";
+}
+
+function finishUploadProgress(message, isError = false) {
+  const panel = $("upload-progress");
+  if (!panel) return;
+  panel.hidden = false;
+  panel.dataset.state = isError ? "error" : "complete";
+  $("upload-progress-bar").value = isError ? 0 : 100;
+  $("upload-progress-label").textContent = message;
+}
+
+function uploadWithProgress(fileRef, file) {
+  const task = uploadBytesResumable(fileRef, file, { contentType: file.type });
+  return new Promise((resolve, reject) => {
+    task.on("state_changed", (snapshot) => {
+      const percent = snapshot.totalBytes
+        ? Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100)
+        : 0;
+      updateUploadProgress(percent, "तस्वीर अपलोड हो रही है… " + percent + "% (" +
+        snapshot.bytesTransferred.toLocaleString("en-IN") + " / " +
+        snapshot.totalBytes.toLocaleString("en-IN") + " bytes)");
+    }, reject, () => resolve(task.snapshot));
+  });
 }
 
 async function invoke(name, data = {}) {
@@ -138,6 +176,9 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
   $("refresh").addEventListener("click", refreshRecords);
   $("collection").addEventListener("change", refreshRecords);
   $("save-record").addEventListener("click", async () => {
+    const button = $("save-record");
+    setBusy(button, true, "सहेजा जा रहा है…");
+    setStatus("रिकॉर्ड सर्वर पर सुरक्षित किया जा रहा है…");
     try {
       const id = $("record-id").value.trim();
       if (!id) throw new Error("रिकॉर्ड ID आवश्यक है।");
@@ -149,7 +190,19 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       await refreshRecords();
       setStatus("रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।");
     } catch (error) {
-      setStatus(error.message || "रिकॉर्ड सहेजा नहीं जा सका।", true);
+      const code = error.code ? " (" + error.code + ")" : "";
+      const message = error.code === "functions/internal"
+        ? "सर्वर पर रिकॉर्ड सहेजते समय त्रुटि हुई। रिकॉर्ड सुरक्षित नहीं हुआ। त्रुटि कोड INTERNAL।"
+        : (error.message || "रिकॉर्ड सहेजा नहीं जा सका।") + code;
+      setStatus(message, true);
+      console.error("Temple content save failed", {
+        code: error.code || "unknown",
+        message: error.message || "No message",
+        collection: currentCollection(),
+        recordId: $("record-id").value.trim(),
+      });
+    } finally {
+      setBusy(button, false, "ड्राफ़्ट / प्रकाशित रिकॉर्ड सहेजें");
     }
   });
   $("delete-record").addEventListener("click", async () => {
@@ -177,7 +230,17 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       const category = currentCollection().replace(/[^a-zA-Z0-9_-]/g, "");
       const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
       const fileRef = ref(storage, "temple-content/" + category + "/" + crypto.randomUUID() + "." + extension);
-      const uploaded = await uploadBytes(fileRef, file, { contentType: file.type });
+      const uploadButton = $("upload-media");
+      setBusy(uploadButton, true, "तस्वीर अपलोड हो रही है…");
+      updateUploadProgress(0, "अपलोड शुरू हो रहा है…");
+      let uploaded;
+      try {
+        uploaded = await uploadWithProgress(fileRef, file);
+        updateUploadProgress(100, "अपलोड पूरा हुआ। सर्वर से तस्वीर URL प्राप्त हो रहा है…");
+      } catch (uploadError) {
+        finishUploadProgress("तस्वीर अपलोड नहीं हो सकी: " + (uploadError.message || "अज्ञात त्रुटि"), true);
+        throw uploadError;
+      }
       const imageUrl = await getDownloadURL(uploaded.ref);
       const current = $("record-json").value.trim() ? JSON.parse($("record-json").value) : {};
       if (currentCollection() === "templeSiteSettings") {
@@ -191,9 +254,12 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         current.imageAlt = current.imageAlt || file.name;
       }
       $("record-json").value = JSON.stringify(current, null, 2);
-      setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड JSON में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
+      finishUploadProgress("तस्वीर अपलोड और प्रोसेस हो गई। URL रिकॉर्ड में जोड़ दिया गया है। अब रिकॉर्ड सहेजें।");
+      setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
     } catch (error) {
       setStatus(error.message || "तस्वीर अपलोड नहीं हो सकी।", true);
+    } finally {
+      setBusy($("upload-media"), false, "तस्वीर अपलोड करें और URL जोड़ें");
     }
   });
 }
