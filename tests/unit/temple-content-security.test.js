@@ -32,7 +32,9 @@ describe("temple content platform security boundaries", () => {
 
   it("does not write undefined legacy creation audit fields during content saves", async () => {
     const functions = await read("functions/temple-content-functions.cjs");
-    expect(functions).toContain('const createdAt = existing.get("createdAt")');
+    expect(functions).toContain(
+      'const createdAt = existing.get("createdAt")',
+    );
     expect(functions).toContain(
       "if (createdAt !== undefined) audit.createdAt = createdAt",
     );
