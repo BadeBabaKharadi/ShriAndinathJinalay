@@ -1,0 +1,8 @@
+node_modules/
+functions/node_modules/
+dist/
+coverage/
+.vite/
+.firebase/
+playwright-report/
+test-results/
