@@ -35,14 +35,15 @@ jobs:
         run: PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install --with-deps chromium
       - name: Apply pinned formatting and capture exact source corrections
         run: |
-          npx prettier --write functions/test/temple-content-domain.test.js migration/migrate-temple-content-to-firestore.mjs
+          npx prettier --write functions/test/temple-content-domain.test.js migration/migrate-temple-content-to-firestore.mjs tests/unit/temple-content-security.test.js
       - name: Upload formatter corrections for reviewed commit
         uses: actions/upload-artifact@v4
         with:
-          name: pr133-prettier-corrections
+          name: temple-admin-prettier-corrections
           path: |
             functions/test/temple-content-domain.test.js
             migration/migrate-temple-content-to-firestore.mjs
+            tests/unit/temple-content-security.test.js
           if-no-files-found: error
           retention-days: 3
       - name: Run required checks
