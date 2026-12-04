@@ -120,7 +120,7 @@ const EDITOR_SCHEMAS = {
   jainCalendar: { fields: [["date","अंग्रेज़ी तारीख","date"],["hindiDate","हिंदी तिथि"],["special","पर्व / विशेष अवसर"],["order","क्रम","number"],["status","स्थिति","status"]] },
   templeGallery: { fields: [["title","चित्र शीर्षक"],["fileName","फ़ाइल नाम"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का विवरण"],["order","क्रम","number"],["status","स्थिति","status"]] },
   templeSiteSettings: {
-    fields: [["status","स्थिति","status"],["site.title","वेबसाइट शीर्षक"],["site.description","वेबसाइट विवरण","textarea"],["site.heroImageUrl","मुख्य तस्वीर URL"],["site.heroImageAlt","मुख्य तस्वीर विवरण"]],
+    fields: [["status","स्थिति","status"],["site.title","वेबसाइट शीर्षक"],["site.description","वेबसाइट विवरण","textarea"],["site.heroImageUrl","मुख्य तस्वीर URL"],["site.heroImageAlt","तस्वीर का वैकल्पिक विवरण"],["site.heroImageCaption","तस्वीर का कैप्शन"]],
     lists: [["defaultSchedule","दैनिक डिफ़ॉल्ट कार्यक्रम", [["title","कार्यक्रम"],["startTime","समय","time"],["order","क्रम","number"]]]],
   },
 };
@@ -131,6 +131,35 @@ function setPath(object, path, value) {
   while (keys.length > 1) { const key = keys.shift(); target[key] ||= {}; target = target[key]; }
   if (value === "") delete target[keys[0]]; else target[keys[0]] = value;
 }
+function updateHeroPreview(record = {}) {
+  const panel = $("hero-preview-panel");
+  if (!panel) return;
+  const active = currentCollection() === "templeSiteSettings";
+  panel.hidden = !active;
+  if (!active) return;
+
+  const image = $("hero-preview-image");
+  const empty = $("hero-preview-empty");
+  const url = getPath(record, "site.heroImageUrl");
+  const alt = getPath(record, "site.heroImageAlt");
+  const caption = getPath(record, "site.heroImageCaption");
+  if (typeof url === "string" && /^https:\/\//i.test(url)) {
+    image.src = url;
+    image.alt = typeof alt === "string" ? alt : "";
+    image.hidden = false;
+    empty.hidden = true;
+  } else {
+    image.removeAttribute("src");
+    image.alt = "";
+    image.hidden = true;
+    empty.hidden = false;
+  }
+  $("hero-preview-caption").textContent =
+    typeof caption === "string" && caption.trim()
+      ? caption
+      : "तस्वीर चुनने पर उसका कैप्शन यहाँ दिखेगा।";
+}
+
 function renderStructuredEditor(record = {}) {
   const root = $("structured-fields");
   root.replaceChildren();
@@ -180,6 +209,7 @@ function renderStructuredEditor(record = {}) {
     add.textContent = "+ पंक्ति जोड़ें"; add.addEventListener("click", () => { rows.dataset.touched = "true"; addRow(); });
     section.append(rows, add); root.append(section);
   }
+  updateHeroPreview(record);
 }
 function collectStructuredContent(base = {}) {
   const content = structuredClone(base);
@@ -328,6 +358,11 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
 
   $("collection").addEventListener("change", () => { selectedRecord = null; renderStructuredEditor({ status: "draft" }); refreshRecords(); });
   renderStructuredEditor({ status: "draft" });
+  $("structured-fields").addEventListener("input", () => {
+    if (currentCollection() === "templeSiteSettings") {
+      updateHeroPreview(collectStructuredContent(selectedRecord || {}));
+    }
+  });
   $("save-record").addEventListener("click", async () => {
     const button = $("save-record");
     setBusy(button, true, "सहेजा जा रहा है…");
@@ -404,7 +439,11 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         throw uploadError;
       }
       const imageUrl = await getDownloadURL(uploaded.ref);
-      const current = $("record-json").value.trim() ? JSON.parse($("record-json").value) : {};
+      let current = selectedRecord || {};
+      if ($("advanced-editor").open && $("record-json").value.trim()) {
+        current = JSON.parse($("record-json").value);
+      }
+      current = collectStructuredContent(current);
       if (currentCollection() === "templeSiteSettings") {
         current.site = current.site || {};
         current.site.heroImageUrl = imageUrl;
@@ -416,6 +455,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         current.imageAlt = current.imageAlt || file.name;
       }
       $("record-json").value = JSON.stringify(current, null, 2);
+      selectedRecord = current;
       // Keep the visible structured editor in sync; JSON is only an advanced fallback.
       renderStructuredEditor(current);
       finishUploadProgress("तस्वीर अपलोड और प्रोसेस हो गई। URL रिकॉर्ड में जोड़ दिया गया है। अब रिकॉर्ड सहेजें।");
