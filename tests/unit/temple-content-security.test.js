@@ -30,6 +30,62 @@ describe("temple content platform security boundaries", () => {
     expect(functions).toContain("updatedBy");
   });
 
+  it("does not write undefined legacy creation audit fields during content saves", async () => {
+    const functions = await read("functions/temple-content-functions.cjs");
+    expect(functions).toContain('const createdAt = existing.get("createdAt")');
+    expect(functions).toContain(
+      "if (createdAt !== undefined) audit.createdAt = createdAt",
+    );
+    expect(functions).toContain(
+      "if (createdBy !== undefined) audit.createdBy = createdBy",
+    );
+    expect(functions).toContain(
+      'throw new HttpsError("internal", "Temple content could not be saved.',
+    );
+  });
+
+  it("provides collection-specific structured fields and repeatable nested content", async () => {
+    const script = await read("js/temple-admin.js");
+    for (const collection of [
+      "templeMemories",
+      "templeSchedules",
+      "templeAnnouncements",
+      "jainQuotes",
+      "jainCalendar",
+      "templeGallery",
+      "templeSiteSettings",
+    ]) {
+      expect(script).toContain(collection + ":");
+    }
+    expect(script).toContain("function renderStructuredEditor");
+    expect(script).toContain("function collectStructuredContent(base = {})");
+    expect(script).toContain("const content = structuredClone(base)");
+    expect(script).toContain("setPath(content, input.dataset.field, value)");
+    expect(script).toContain('list.dataset.touched !== "true"');
+    expect(script).toContain("content[list.dataset.list] = rows.map");
+    expect(script).toContain('rows.dataset.touched = "true"');
+    expect(script).toContain("data-list");
+  });
+
+  it("uses resumable image uploads and exposes progress in the admin UI", async () => {
+    const script = await read("js/temple-admin.js");
+    const page = await read("admin-8f3c2a91d6b74e05.html");
+    expect(script).toContain("uploadBytesResumable");
+    expect(script).toContain("snapshot.bytesTransferred");
+    expect(page).toContain('id="upload-progress"');
+    expect(page).toContain('id="upload-progress-bar"');
+    expect(page).toContain('id="cancel-upload"');
+    expect(script).toContain("activeUploadTask.cancel()");
+    expect(script).toContain("renderStructuredEditor(current)");
+  });
+
+  it("labels the Chaturmas team destination as team details", async () => {
+    const navbar = await read("components/chaturmas-navbar.html");
+    expect(navbar).toContain('aria-label="टीम विवरण"');
+    expect(navbar).toContain(">टीम</span>");
+    expect(navbar).not.toContain("मुनि संघ");
+  });
+
   it("does not expose audit fields or private storage paths from public content", async () => {
     const functions = await read("functions/temple-content-functions.cjs");
     expect(functions).toContain("function publicRecord(record)");

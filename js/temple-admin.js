@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-functions.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
+import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
 
 const $ = (id) => document.getElementById(id);
 const config = window.TEMPLE_FIREBASE_CONFIG;
@@ -13,6 +13,7 @@ let auth = null;
 let functions = null;
 let storage = null;
 let selectedRecord = null;
+let activeUploadTask = null;
 
 function setStatus(message, isError = false) {
   status.textContent = message;
@@ -28,10 +29,152 @@ function validateAdminClaims(result) {
     result?.claims?.templeId === platform?.templeId;
 }
 
+function setBusy(button, busy, label) {
+  button.disabled = busy;
+  button.setAttribute("aria-busy", String(busy));
+  if (label) button.textContent = label;
+}
+
+function updateUploadProgress(percent, message) {
+  const panel = $("upload-progress");
+  if (!panel) return;
+  panel.hidden = false;
+  $("upload-progress-bar").value = Math.max(0, Math.min(100, percent));
+  $("upload-progress-label").textContent = message;
+  panel.dataset.state = percent >= 100 ? "complete" : "uploading";
+}
+
+function finishUploadProgress(message, isError = false) {
+  const panel = $("upload-progress");
+  if (!panel) return;
+  panel.hidden = false;
+  panel.dataset.state = isError ? "error" : "complete";
+  $("upload-progress-bar").value = isError ? 0 : 100;
+  $("upload-progress-label").textContent = message;
+}
+
+function uploadWithProgress(fileRef, file) {
+  const task = uploadBytesResumable(fileRef, file, { contentType: file.type });
+  activeUploadTask = task;
+  $("cancel-upload").hidden = false;
+  return new Promise((resolve, reject) => {
+    task.on("state_changed", (snapshot) => {
+      const percent = snapshot.totalBytes
+        ? Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100)
+        : 0;
+      updateUploadProgress(percent, "तस्वीर अपलोड हो रही है… " + percent + "% (" +
+        snapshot.bytesTransferred.toLocaleString("en-IN") + " / " +
+        snapshot.totalBytes.toLocaleString("en-IN") + " bytes)");
+    }, reject, () => resolve(task.snapshot));
+  }).finally(() => { activeUploadTask = null; $("cancel-upload").hidden = true; });
+}
+
 async function invoke(name, data = {}) {
   const callable = httpsCallable(functions, name);
   const response = await callable(data);
   return response.data;
+}
+
+
+const EDITOR_SCHEMAS = {
+  templeMemories: {
+    fields: [["date","तिथि / तारीख","date"],["tithi","हिंदी तिथि"],["title","शीर्षक"],["status","स्थिति","status"],["order","क्रम","number"]],
+    lists: [["entries","स्मृति विवरण", [["title","शीर्षक"],["description","विवरण"]]]],
+  },
+  templeSchedules: {
+    fields: [["date","तारीख","date"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["scheduleType","कार्यक्रम प्रकार"],["priority","प्राथमिकता","number"],["status","स्थिति","status"]],
+    lists: [["items","कार्यक्रम सूची", [["title","कार्यक्रम"],["startTime","समय","time"],["description","विवरण"]]]],
+  },
+  templeAnnouncements: {
+    fields: [["title","घोषणा शीर्षक"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["priority","प्राथमिकता","number"],["order","क्रम","number"],["imageUrl","तस्वीर URL"],["status","स्थिति","status"]],
+  },
+  jainQuotes: { fields: [["text","सुविचार","textarea"],["quote","वैकल्पिक उद्धरण","textarea"],["author","रचयिता"],["order","क्रम","number"],["status","स्थिति","status"]] },
+  jainCalendar: { fields: [["date","अंग्रेज़ी तारीख","date"],["hindiDate","हिंदी तिथि"],["special","पर्व / विशेष अवसर"],["order","क्रम","number"],["status","स्थिति","status"]] },
+  templeGallery: { fields: [["title","चित्र शीर्षक"],["fileName","फ़ाइल नाम"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का विवरण"],["order","क्रम","number"],["status","स्थिति","status"]] },
+  templeSiteSettings: {
+    fields: [["status","स्थिति","status"],["site.title","वेबसाइट शीर्षक"],["site.description","वेबसाइट विवरण","textarea"],["site.heroImageUrl","मुख्य तस्वीर URL"],["site.heroImageAlt","मुख्य तस्वीर विवरण"]],
+    lists: [["defaultSchedule","दैनिक डिफ़ॉल्ट कार्यक्रम", [["title","कार्यक्रम"],["startTime","समय","time"],["order","क्रम","number"]]]],
+  },
+};
+function getPath(object, path) { return path.split(".").reduce((value, key) => value?.[key], object); }
+function setPath(object, path, value) {
+  const keys = path.split(".");
+  let target = object;
+  while (keys.length > 1) { const key = keys.shift(); target[key] ||= {}; target = target[key]; }
+  if (value === "") delete target[keys[0]]; else target[keys[0]] = value;
+}
+function renderStructuredEditor(record = {}) {
+  const root = $("structured-fields");
+  root.replaceChildren();
+  const schema = EDITOR_SCHEMAS[currentCollection()];
+  const heading = document.createElement("h4");
+  heading.textContent = "आसान फ़ील्ड संपादन";
+  root.append(heading);
+  for (const [name, label, type = "text"] of schema.fields) {
+    const wrap = document.createElement("div");
+    wrap.className = "field-control";
+    const caption = document.createElement("label");
+    caption.textContent = label; caption.htmlFor = "field-" + name.replaceAll(".", "-");
+    let input;
+    if (type === "textarea") { input = document.createElement("textarea"); input.rows = 3; }
+    else if (type === "status") {
+      input = document.createElement("select");
+      for (const value of ["draft","published","archived"]) {
+        const option = document.createElement("option"); option.value = value;
+        option.textContent = ({draft:"ड्राफ़्ट",published:"प्रकाशित",archived:"संग्रहीत"})[value]; input.append(option);
+      }
+    } else { input = document.createElement("input"); input.type = type; }
+    input.id = caption.htmlFor; input.dataset.field = name;
+    const value = getPath(record, name);
+    input.value = value == null ? (type === "status" ? "draft" : "") : String(value);
+    wrap.append(caption, input); root.append(wrap);
+  }
+  for (const [name, label, columns] of (schema.lists || [])) {
+    const section = document.createElement("section"); section.className = "repeatable-section";
+    const title = document.createElement("h4"); title.textContent = label; section.append(title);
+    const rows = document.createElement("div"); rows.dataset.list = name;
+    const addRow = (item = {}) => {
+      const row = document.createElement("div"); row.className = "repeatable-row";
+      for (const [key, captionText, type = "text"] of columns) {
+        const wrap = document.createElement("div"); const caption = document.createElement("label");
+        caption.textContent = captionText;
+        const input = document.createElement(type === "textarea" ? "textarea" : "input");
+        if (type !== "textarea") input.type = type;
+        input.dataset.key = key; input.value = item[key] == null ? "" : String(item[key]);
+        wrap.append(caption,input); row.append(wrap);
+      }
+      const remove = document.createElement("button"); remove.type = "button"; remove.className = "secondary";
+      remove.textContent = "यह पंक्ति हटाएँ"; remove.addEventListener("click", () => { rows.dataset.touched = "true"; row.remove(); }); row.append(remove);
+      rows.append(row);
+    };
+    (Array.isArray(record[name]) ? record[name] : []).forEach(addRow);
+    const add = document.createElement("button"); add.type = "button"; add.className = "secondary";
+    add.textContent = "+ पंक्ति जोड़ें"; add.addEventListener("click", () => { rows.dataset.touched = "true"; addRow(); });
+    section.append(rows, add); root.append(section);
+  }
+}
+function collectStructuredContent(base = {}) {
+  const content = structuredClone(base);
+  $("structured-fields").querySelectorAll("[data-field]").forEach((input) => {
+    let value = input.value;
+    if (input.type === "number" && value !== "") value = Number(value);
+    // Apply every visible field, including deliberate clears, over the fallback record.
+    setPath(content, input.dataset.field, value);
+  });
+  $("structured-fields").querySelectorAll("[data-list]").forEach((list) => {
+    if (list.dataset.touched !== "true") return;
+    const rows = [...list.querySelectorAll(".repeatable-row")];
+    content[list.dataset.list] = rows.map((row) => {
+      const item = {};
+      row.querySelectorAll("[data-key]").forEach((input) => {
+        let value = input.value;
+        if (input.type === "number" && value !== "") value = Number(value);
+        if (value !== "") item[input.dataset.key] = value;
+      });
+      return item;
+    });
+  });
+  return content;
 }
 
 function renderRecords(records) {
@@ -52,6 +195,7 @@ function renderRecords(records) {
       selectedRecord = record;
       $("record-id").value = record.id;
       $("record-json").value = JSON.stringify(record, null, 2);
+      renderStructuredEditor(record);
       setStatus("रिकॉर्ड संपादन के लिए लोड हो गया।");
     });
     list.append(button);
@@ -64,8 +208,10 @@ async function refreshRecords() {
     const records = await invoke("getTempleAdminContent", { collection: currentCollection() });
     renderRecords(records);
     setStatus(records.length + " रिकॉर्ड लोड हुए।");
+    return true;
   } catch (error) {
     setStatus(error.message || "रिकॉर्ड लोड नहीं हो सके।", true);
+    return false;
   }
 }
 
@@ -136,20 +282,51 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     setStatus("लॉगआउट हो गया।");
   });
   $("refresh").addEventListener("click", refreshRecords);
-  $("collection").addEventListener("change", refreshRecords);
+  $("new-record").addEventListener("click", () => {
+    selectedRecord = null;
+    $("record-id").value = "";
+    $("record-json").value = JSON.stringify({ status: "draft" }, null, 2);
+    renderStructuredEditor({ status: "draft" });
+    $("advanced-editor").open = false;
+    setStatus("नया रिकॉर्ड बनाने के लिए ID और विवरण भरें।");
+    $("record-id").focus();
+  });
+
+  $("collection").addEventListener("change", () => { selectedRecord = null; renderStructuredEditor({ status: "draft" }); refreshRecords(); });
+  renderStructuredEditor({ status: "draft" });
   $("save-record").addEventListener("click", async () => {
+    const button = $("save-record");
+    setBusy(button, true, "सहेजा जा रहा है…");
+    setStatus("रिकॉर्ड सर्वर पर सुरक्षित किया जा रहा है…");
     try {
       const id = $("record-id").value.trim();
       if (!id) throw new Error("रिकॉर्ड ID आवश्यक है।");
-      const content = JSON.parse($("record-json").value);
+      let baseContent = selectedRecord || {};
+      if ($("advanced-editor").open && $("record-json").value.trim()) {
+        baseContent = JSON.parse($("record-json").value);
+      }
+      const content = collectStructuredContent(baseContent);
       delete content.createdAt;
       delete content.updatedAt;
       await invoke("saveTempleContent", { collection: currentCollection(), id, content });
       selectedRecord = null;
-      await refreshRecords();
-      setStatus("रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।");
+      const refreshed = await refreshRecords();
+      if (refreshed) setStatus("रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।");
+      else setStatus("रिकॉर्ड सुरक्षित हो गया, लेकिन सूची रीफ़्रेश नहीं हो सकी। रीफ़्रेश करें।", true);
     } catch (error) {
-      setStatus(error.message || "रिकॉर्ड सहेजा नहीं जा सका।", true);
+      const code = error.code ? " (" + error.code + ")" : "";
+      const message = error.code === "functions/internal"
+        ? "सर्वर पर रिकॉर्ड सहेजते समय त्रुटि हुई। रिकॉर्ड सुरक्षित नहीं हुआ। त्रुटि कोड INTERNAL।"
+        : (error.message || "रिकॉर्ड सहेजा नहीं जा सका।") + code;
+      setStatus(message, true);
+      console.error("Temple content save failed", {
+        code: error.code || "unknown",
+        message: error.message || "No message",
+        collection: currentCollection(),
+        recordId: $("record-id").value.trim(),
+      });
+    } finally {
+      setBusy(button, false, "ड्राफ़्ट / प्रकाशित रिकॉर्ड सहेजें");
     }
   });
   $("delete-record").addEventListener("click", async () => {
@@ -160,6 +337,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       await invoke("deleteTempleContent", { collection: currentCollection(), id });
       $("record-id").value = "";
       $("record-json").value = "";
+      renderStructuredEditor({ status: "draft" });
       selectedRecord = null;
       await refreshRecords();
       setStatus("रिकॉर्ड संग्रह से निष्क्रिय कर दिया गया।");
@@ -167,7 +345,9 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       setStatus(error.message || "रिकॉर्ड निष्क्रिय नहीं हो सका।", true);
     }
   });
+  $("cancel-upload").addEventListener("click", () => { if (activeUploadTask) activeUploadTask.cancel(); });
   $("upload-media").addEventListener("click", async () => {
+    let uploadStarted = false;
     try {
       const file = $("media-file").files[0];
       if (!file) throw new Error("पहले तस्वीर चुनें।");
@@ -177,7 +357,18 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       const category = currentCollection().replace(/[^a-zA-Z0-9_-]/g, "");
       const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
       const fileRef = ref(storage, "temple-content/" + category + "/" + crypto.randomUUID() + "." + extension);
-      const uploaded = await uploadBytes(fileRef, file, { contentType: file.type });
+      const uploadButton = $("upload-media");
+      setBusy(uploadButton, true, "तस्वीर अपलोड हो रही है…");
+      uploadStarted = true;
+      updateUploadProgress(0, "अपलोड शुरू हो रहा है…");
+      let uploaded;
+      try {
+        uploaded = await uploadWithProgress(fileRef, file);
+        updateUploadProgress(100, "अपलोड पूरा हुआ। सर्वर से तस्वीर URL प्राप्त हो रहा है…");
+      } catch (uploadError) {
+        finishUploadProgress("तस्वीर अपलोड नहीं हो सकी: " + (uploadError.message || "अज्ञात त्रुटि"), true);
+        throw uploadError;
+      }
       const imageUrl = await getDownloadURL(uploaded.ref);
       const current = $("record-json").value.trim() ? JSON.parse($("record-json").value) : {};
       if (currentCollection() === "templeSiteSettings") {
@@ -191,9 +382,17 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         current.imageAlt = current.imageAlt || file.name;
       }
       $("record-json").value = JSON.stringify(current, null, 2);
-      setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड JSON में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
+      // Keep the visible structured editor in sync; JSON is only an advanced fallback.
+      renderStructuredEditor(current);
+      finishUploadProgress("तस्वीर अपलोड और प्रोसेस हो गई। URL रिकॉर्ड में जोड़ दिया गया है। अब रिकॉर्ड सहेजें।");
+      setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
     } catch (error) {
+      if (uploadStarted) {
+        finishUploadProgress("तस्वीर की प्रोसेसिंग पूरी नहीं हो सकी: " + (error.message || "अज्ञात त्रुटि"), true);
+      }
       setStatus(error.message || "तस्वीर अपलोड नहीं हो सकी।", true);
+    } finally {
+      setBusy($("upload-media"), false, "तस्वीर अपलोड करें और URL जोड़ें");
     }
   });
 }

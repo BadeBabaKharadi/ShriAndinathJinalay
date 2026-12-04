@@ -46,16 +46,31 @@
         <option value="templeSiteSettings">मंदिर सेटिंग / डिफ़ॉल्ट कार्यक्रम</option>
       </select>
       <button id="refresh" type="button" class="secondary">सूची रीफ़्रेश करें</button>
-      <div id="record-list" class="record-list" aria-live="polite"></div>
+      <section class="admin-section">
+        <div class="section-heading">
+          <div><h3>रिकॉर्ड सूची</h3><p>किसी रिकॉर्ड को चुनकर संपादन करें या नया रिकॉर्ड बनाएँ।</p></div>
+          <button id="new-record" type="button" class="secondary">+ नया रिकॉर्ड</button>
+        </div>
+        <div id="record-list" class="record-list" aria-live="polite"></div>
+      </section>
       <div class="editor">
         <h3>रिकॉर्ड जोड़ें / संपादित करें</h3>
         <label for="record-id">रिकॉर्ड ID</label>
         <input id="record-id" type="text" maxlength="128" placeholder="उदाहरण: sharad-poornima-2026">
-        <label for="record-json">रिकॉर्ड JSON</label>
-        <textarea id="record-json" rows="14" spellcheck="false" placeholder='{"status":"draft"}'></textarea>
+        <div id="structured-fields" class="structured-fields" aria-live="polite"></div>
+        <details id="advanced-editor" class="advanced-editor">
+          <summary>उन्नत संपादन (JSON) — तकनीकी उपयोगकर्ताओं के लिए</summary>
+          <label for="record-json">रिकॉर्ड JSON</label>
+          <textarea id="record-json" rows="14" spellcheck="false" placeholder='{"status":"draft"}'></textarea>
+        </details>
         <label for="media-file">वैकल्पिक तस्वीर अपलोड करें</label>
         <input id="media-file" type="file" accept="image/jpeg,image/png,image/webp">
         <button id="upload-media" type="button" class="secondary">तस्वीर अपलोड करें और URL जोड़ें</button>
+        <div id="upload-progress" class="upload-progress" hidden aria-live="polite">
+          <div class="progress-heading"><strong>तस्वीर अपलोड</strong><span id="upload-progress-label">तैयार</span></div>
+          <progress id="upload-progress-bar" max="100" value="0"></progress>
+          <button id="cancel-upload" type="button" class="secondary" hidden>अपलोड रद्द करें</button>
+        </div>
         <div class="editor-actions">
           <button id="save-record" type="button">ड्राफ़्ट / प्रकाशित रिकॉर्ड सहेजें</button>
           <button id="delete-record" type="button" class="danger">रिकॉर्ड हटाएँ</button>

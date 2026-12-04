@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
-    "format:check": "prettier --check package.json CONTRIBUTING.md eslint.config.mjs playwright.config.js vitest.config.js firebase.json firestore.indexes.json 'functions/**/*.js' 'functions/package.json' 'migration/**/*.mjs' 'migration/package.json' 'scripts/**/*.mjs' 'tests/**/*.js'",
+    "format:check": "prettier --check package.json CONTRIBUTING.md eslint.config.mjs playwright.config.js vitest.config.js firebase.json firestore.indexes.json .prettierrc.json .vscode/settings.json .vscode/extensions.json '.github/workflows/*.yml' 'functions/**/*.js' 'functions/package.json' 'migration/**/*.mjs' 'migration/package.json' 'scripts/**/*.mjs' 'tests/**/*.js'",
+    "format": "prettier --write package.json CONTRIBUTING.md eslint.config.mjs playwright.config.js vitest.config.js firebase.json firestore.indexes.json .prettierrc.json .vscode/settings.json .vscode/extensions.json '.github/workflows/*.yml' 'functions/**/*.js' 'functions/package.json' 'migration/**/*.mjs' 'migration/package.json' 'scripts/**/*.mjs' 'tests/**/*.js'",
     "lint": "eslint functions scripts tests",
     "test:unit": "vitest run",
     "test:functions": "node --test functions/test/*.test.js",
@@ -16,7 +17,8 @@
     "check": "npm run format:check && npm run lint && npm run test:unit && npm run test:functions && npm run test:pratibha-client && npm run test:integration && npm run test:links && npm run test:ui",
     "test:integration": "vitest run tests/integration",
     "test:kshamawani-load": "node scripts/kshamawani-load-test.mjs",
-    "test:pratibha-client": "node --check js/pratibha-samman.js"
+    "test:pratibha-client": "node --check js/pratibha-samman.js",
+    "prepare": "node scripts/install-git-hooks.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",

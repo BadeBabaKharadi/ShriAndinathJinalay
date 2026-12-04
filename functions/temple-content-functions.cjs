@@ -113,24 +113,50 @@ async function saveTempleContentHandler(request) {
     throw new HttpsError("invalid-argument", "status must be draft, published or archived.");
   }
   const ref = database().collection(collectionName).doc(id);
-  await database().runTransaction(async (transaction) => {
-    const existing = await transaction.get(ref);
-    const safeContent = { ...content };
-    delete safeContent.createdAt;
-    delete safeContent.updatedAt;
-    delete safeContent.createdBy;
-    delete safeContent.updatedBy;
-    delete safeContent.deletedAt;
-    delete safeContent.deletedBy;
-    transaction.set(ref, {
-      ...safeContent,
-      status: content.status || "draft",
-      createdAt: existing.exists ? existing.get("createdAt") : FieldValue.serverTimestamp(),
-      createdBy: existing.exists ? existing.get("createdBy") : actorUid,
-      updatedAt: FieldValue.serverTimestamp(),
-      updatedBy: actorUid,
-    }, { merge: true });
-  });
+  try {
+    await database().runTransaction(async (transaction) => {
+      const existing = await transaction.get(ref);
+      const safeContent = { ...content };
+      delete safeContent.createdAt;
+      delete safeContent.updatedAt;
+      delete safeContent.createdBy;
+      delete safeContent.updatedBy;
+      delete safeContent.deletedAt;
+      delete safeContent.deletedBy;
+
+      // Legacy/migrated documents may not have creation audit fields. Never
+      // pass undefined to Firestore: that causes an opaque INTERNAL callable error.
+      const audit = {
+        updatedAt: FieldValue.serverTimestamp(),
+        updatedBy: actorUid,
+      };
+      if (existing.exists) {
+        const createdAt = existing.get("createdAt");
+        const createdBy = existing.get("createdBy");
+        if (createdAt !== undefined) audit.createdAt = createdAt;
+        if (createdBy !== undefined) audit.createdBy = createdBy;
+      } else {
+        audit.createdAt = FieldValue.serverTimestamp();
+        audit.createdBy = actorUid;
+      }
+
+      transaction.set(ref, {
+        ...safeContent,
+        status: content.status || "draft",
+        ...audit,
+      }, { merge: true });
+    });
+  } catch (error) {
+    console.error("Temple content save failed", {
+      collection: collectionName,
+      recordId: id,
+      actorUid,
+      code: error.code || "unknown",
+      message: error.message || "No error message",
+    });
+    if (error instanceof HttpsError) throw error;
+    throw new HttpsError("internal", "Temple content could not be saved. Check server logs for the correlated save failure.");
+  }
   return { id, saved: true };
 }
 
