@@ -22,10 +22,11 @@ test("2026 Chaturmas keeps its Hindi navigation and Home returns to the temple h
     "href",
     "gallery.html",
   );
-  await expect(nav.getByRole("link", { name: "मुनि संघ" })).toHaveAttribute(
+  await expect(nav.getByRole("link", { name: "टीम विवरण" })).toHaveAttribute(
     "href",
     "team.html",
   );
+  await expect(nav.getByRole("link", { name: "टीम विवरण" })).toContainText("टीम");
   await expect(
     nav.getByRole("link", { name: /दैनिक कार्यक्रम|कार्यक्रम/ }),
   ).toHaveCount(0);
@@ -69,7 +70,7 @@ test("all Chaturmas content pages use the Hindi navigation without a daily progr
     await expect(
       nav.getByRole("link", { name: "चित्रदीर्घा" }),
     ).toHaveAttribute("href", "gallery.html");
-    await expect(nav.getByRole("link", { name: "मुनि संघ" })).toHaveAttribute(
+    await expect(nav.getByRole("link", { name: "टीम विवरण" })).toHaveAttribute(
       "href",
       "team.html",
     );
