@@ -154,9 +154,14 @@ function validateCalendarEntry(record) {
 
 function sortGalleryItems(records) {
   const items = [...records];
-  const hasManualOrder = items.length > 0 && items.every((item) =>
-    item.order !== undefined && item.order !== null && item.order !== "",
-  );
+  const hasManualOrder =
+    items.length > 0 &&
+    items.every(
+      (item) =>
+        item.order !== undefined &&
+        item.order !== null &&
+        item.order !== "",
+    );
   return items.sort((a, b) => {
     if (hasManualOrder) {
       const order = Number(a.order) - Number(b.order);
