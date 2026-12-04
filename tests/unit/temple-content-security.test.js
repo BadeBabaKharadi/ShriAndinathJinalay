@@ -52,6 +52,16 @@ describe("temple content platform security boundaries", () => {
     },
   );
 
+  it("provides collection-specific structured fields and repeatable nested content", async () => {
+    const script = await read("js/temple-admin.js");
+    for (const collection of ["templeMemories", "templeSchedules", "templeAnnouncements", "jainQuotes", "jainCalendar", "templeGallery", "templeSiteSettings"]) {
+      expect(script).toContain(collection + ":");
+    }
+    expect(script).toContain("function renderStructuredEditor");
+    expect(script).toContain("function collectStructuredContent");
+    expect(script).toContain("data-list");
+  });
+
   it("uses resumable image uploads and exposes progress in the admin UI", async () => {
     const script = await read("js/temple-admin.js");
     const page = await read("admin-8f3c2a91d6b74e05.html");
@@ -59,6 +69,8 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain("snapshot.bytesTransferred");
     expect(page).toContain('id="upload-progress"');
     expect(page).toContain('id="upload-progress-bar"');
+    expect(page).toContain('id="cancel-upload"');
+    expect(script).toContain("activeUploadTask.cancel()");
   });
 
   it("labels the Chaturmas team destination as team details", async () => {
