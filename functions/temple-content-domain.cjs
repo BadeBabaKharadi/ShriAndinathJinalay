@@ -130,8 +130,19 @@ function validateAnnouncement(record) {
   requireText(record.id, "id", 128);
   validateDateRange(record);
   requireText(record.title, "title", 180);
+  if (record.description != null && (typeof record.description !== "string" || record.description.length > 2000)) {
+    throw new TypeError("description must be a string of at most 2000 characters");
+  }
   if (record.imageUrl != null && (typeof record.imageUrl !== "string" || !/^https:\/\//i.test(record.imageUrl))) {
     throw new TypeError("imageUrl must be an HTTPS URL when supplied");
+  }
+  if (record.imageAlt != null && (typeof record.imageAlt !== "string" || record.imageAlt.length > 240)) {
+    throw new TypeError("imageAlt must be a string of at most 240 characters");
+  }
+  for (const field of ["priority", "order"]) {
+    if (record[field] != null && (!Number.isFinite(Number(record[field])) || Number(record[field]) < 0)) {
+      throw new TypeError(field + " must be a non-negative number");
+    }
   }
   return true;
 }

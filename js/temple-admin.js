@@ -115,7 +115,7 @@ const EDITOR_SCHEMAS = {
     lists: [["items","कार्यक्रम सूची", [["title","कार्यक्रम"],["startTime","समय","time"],["description","विवरण"]]]],
   },
   templeAnnouncements: {
-    fields: [["title","घोषणा शीर्षक"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["priority","प्राथमिकता","number"],["order","क्रम","number"],["imageUrl","तस्वीर URL"],["status","स्थिति","status"]],
+    fields: [["title","घोषणा शीर्षक"],["description","घोषणा विवरण","textarea"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["priority","प्राथमिकता","number"],["order","क्रम","number"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का वैकल्पिक विवरण"],["status","स्थिति","status"]],
   },
   jainQuotes: { fields: [["text","सुविचार","textarea"],["quote","वैकल्पिक उद्धरण","textarea"],["author","रचयिता"],["order","क्रम","number"],["status","स्थिति","status"]] },
   jainCalendar: { fields: [["date","अंग्रेज़ी तारीख","date"],["hindiDate","हिंदी तिथि"],["special","पर्व / विशेष अवसर"],["order","क्रम","number"],["status","स्थिति","status"]] },

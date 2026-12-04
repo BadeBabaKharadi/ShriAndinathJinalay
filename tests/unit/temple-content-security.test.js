@@ -58,6 +58,8 @@ describe("temple content platform security boundaries", () => {
       expect(script).toContain(collection + ":");
     }
     expect(script).toContain("function renderStructuredEditor");
+    expect(script).toContain('["description","घोषणा विवरण","textarea"]');
+    expect(script).toContain('["imageAlt","तस्वीर का वैकल्पिक विवरण"]');
     expect(script).toContain("function collectStructuredContent(base = {})");
     expect(script).toContain("const content = structuredClone(base)");
     expect(script).toContain("setPath(content, input.dataset.field, value)");
