@@ -216,3 +216,47 @@ test("announcement card renders its configured date range and optional image", a
     "मुनि श्री सुपार्श्व सागर जी",
   );
 });
+
+
+test("homepage applies the configured hero image alt text and caption", async ({
+  page,
+}) => {
+  await page.route(
+    "https://asia-south1-jain-community-platform.cloudfunctions.net/getTempleHomeContent",
+    async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          result: {
+            date: "2026-12-01",
+            memories: [],
+            schedule: { items: [] },
+            quotes: [],
+            calendar: [],
+            gallery: [],
+            site: {
+              heroImageUrl: "https://example.test/hero.jpg",
+              heroImageAlt: "भगवान आदिनाथ का नया दर्शन",
+              heroImageCaption: "प्रथम तीर्थंकर भगवान आदिनाथ का दर्शन",
+            },
+            announcements: [],
+          },
+        }),
+      });
+    },
+  );
+
+  await page.goto("/index.html");
+  await expect(page.locator(".temple-deity-image")).toHaveAttribute(
+    "src",
+    "https://example.test/hero.jpg",
+  );
+  await expect(page.locator(".temple-deity-image")).toHaveAttribute(
+    "alt",
+    "भगवान आदिनाथ का नया दर्शन",
+  );
+  await expect(page.locator("#temple-hero-caption")).toHaveText(
+    "प्रथम तीर्थंकर भगवान आदिनाथ का दर्शन",
+  );
+});
