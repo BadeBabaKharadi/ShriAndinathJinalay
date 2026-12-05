@@ -95,8 +95,10 @@ describe("Temple Admin pre-save validation", () => {
   });
 
   it("enforces quote, calendar and schedule field constraints", () => {
-    expect(validateTempleContent("jainQuotes", { text: "अ".repeat(801) }))
-      .toContain("सुविचार");
+    const quoteError = validateTempleContent("jainQuotes", {
+      text: "अ".repeat(801),
+    });
+    expect(quoteError).toContain("सुविचार");
     expect(
       validateTempleContent("jainCalendar", {
         ...validRecords.jainCalendar,
