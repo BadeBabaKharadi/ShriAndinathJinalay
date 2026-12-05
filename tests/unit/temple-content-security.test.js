@@ -63,7 +63,7 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain('["imageAlt","तस्वीर का वैकल्पिक विवरण"]');
     expect(script).toContain("sortGalleryByDate");
     expect(script).toContain(
-      '["title","शीर्षक"],["subtitle","उपशीर्षक"],["date","तारीख","date"]',
+      '["title","शीर्षक"],["subtitle","उपशीर्षक"],["date","तस्वीर की तारीख","date"]',
     );
     expect(script).toContain('const files = [...$("media-file").files]');
     expect(script).toContain(
@@ -71,6 +71,7 @@ describe("temple content platform security boundaries", () => {
     );
     expect(script).toContain('collection: "templeGallery", id, content');
     expect(script).toContain("status: statusValue");
+    expect(script).toContain('$("media-file").multiple = galleryMode');
     expect(page).toContain(
       'id="media-file" type="file" accept="image/jpeg,image/png,image/webp" multiple',
     );
