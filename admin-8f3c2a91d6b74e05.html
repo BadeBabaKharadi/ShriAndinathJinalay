@@ -87,7 +87,7 @@
         <label for="media-file">वैकल्पिक तस्वीर अपलोड करें</label>
         <input id="media-file" type="file" accept="image/jpeg,image/png,image/webp">
         <button id="upload-media" type="button" class="secondary">तस्वीर अपलोड करें और URL जोड़ें</button>
-        <div id="upload-progress" class="upload-progress" hidden aria-live="polite">
+        <div id="upload-progress" class="upload-progress" hidden aria-live="polite" aria-busy="false">
           <div class="progress-heading"><strong>तस्वीर अपलोड</strong><span id="upload-progress-label">तैयार</span></div>
           <progress id="upload-progress-bar" max="100" value="0"></progress>
           <button id="cancel-upload" type="button" class="secondary" hidden>अपलोड रद्द करें</button>
