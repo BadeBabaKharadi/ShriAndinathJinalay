@@ -20,6 +20,20 @@
       <p>मंदिर और जिनालय से जुड़ी तस्वीरें। यह चित्रदीर्घा चातुर्मास २०२६ की गैलरी से अलग है।</p>
     </header>
     <section class="gallery-container" aria-label="मंदिर के चित्र">
+      <div class="gallery-filters" aria-label="तस्वीरों को तारीख से छाँटें">
+        <label>वर्ष
+          <select id="gallery-filter-year"><option value="">सभी वर्ष</option></select>
+        </label>
+        <label>महीना
+          <select id="gallery-filter-month">
+            <option value="">सभी महीने</option><option value="01">जनवरी</option><option value="02">फ़रवरी</option>
+            <option value="03">मार्च</option><option value="04">अप्रैल</option><option value="05">मई</option><option value="06">जून</option>
+            <option value="07">जुलाई</option><option value="08">अगस्त</option><option value="09">सितंबर</option><option value="10">अक्टूबर</option>
+            <option value="11">नवंबर</option><option value="12">दिसंबर</option>
+          </select>
+        </label>
+        <label>तारीख<input id="gallery-filter-date" type="date"></label>
+      </div>
       <div id="gallery-grid" class="gallery-grid"></div>
       <div id="gallery-loader" class="gallery-loader" role="status">चित्र लोड हो रहे हैं…</div>
       <div id="gallery-empty" class="gallery-empty" hidden>
