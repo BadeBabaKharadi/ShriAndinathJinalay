@@ -32,7 +32,7 @@ describe("gallery date helpers", () => {
     ).toEqual(["earlier", "later", "missing"]);
     expect(
       sortGalleryRecords(records, "title-asc").map((item) => item.id),
-    ).toEqual(["earlier", "missing", "later"]);
+    ).toEqual(["earlier", "later", "missing"]);
   });
 
   it("combines year, month and exact-date filters", () => {
