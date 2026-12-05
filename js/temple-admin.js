@@ -138,7 +138,7 @@ const EDITOR_SCHEMAS = {
   },
   templeSchedules: {
     fields: [["date","तारीख","date"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["scheduleType","कार्यक्रम प्रकार"],["priority","प्राथमिकता","number"],["status","स्थिति","status"]],
-    lists: [["items","कार्यक्रम सूची", [["title","कार्यक्रम"],["startTime","समय","time"],["description","विवरण"]]]],
+    lists: [["items","कार्यक्रम सूची", [["title","कार्यक्रम"],["startTime","समय","time"],["order","प्रदर्शन क्रम","number"],["description","विवरण"]]]],
   },
   templeAnnouncements: {
     fields: [["title","घोषणा शीर्षक"],["description","घोषणा विवरण","textarea"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["priority","प्राथमिकता","number"],["order","क्रम","number"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का वैकल्पिक विवरण"],["status","स्थिति","status"]],
