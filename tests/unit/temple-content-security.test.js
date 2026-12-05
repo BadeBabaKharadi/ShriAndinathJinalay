@@ -46,6 +46,7 @@ describe("temple content platform security boundaries", () => {
 
   it("provides collection-specific structured fields and repeatable nested content", async () => {
     const script = await read("js/temple-admin.js");
+    const page = await read("admin-8f3c2a91d6b74e05.html");
     for (const collection of [
       "templeMemories",
       "templeSchedules",
