@@ -7,7 +7,10 @@ describe("gallery date helpers", () => {
       { id: "old", date: "2025-01-01", order: 1 },
       { id: "new", date: "2026-01-01", order: 99 },
     ];
-    expect(sortGalleryByDate(records).map((record) => record.id)).toEqual(["new", "old"]);
+    expect(sortGalleryByDate(records).map((record) => record.id)).toEqual([
+      "new",
+      "old",
+    ]);
   });
 
   it("combines year, month and exact-date filters", () => {
@@ -17,7 +20,13 @@ describe("gallery date helpers", () => {
       { date: "2025-12-05" },
     ];
     expect(filterGalleryRecords(records, { year: "2026", month: "12" })).toHaveLength(2);
-    expect(filterGalleryRecords(records, { year: "2026", month: "12", date: "2026-12-05" })).toEqual([records[0]]);
+    expect(
+      filterGalleryRecords(records, {
+        year: "2026",
+        month: "12",
+        date: "2026-12-05",
+      }),
+    ).toEqual([records[0]]);
     expect(filterGalleryRecords(records)).toEqual(records);
   });
 });
