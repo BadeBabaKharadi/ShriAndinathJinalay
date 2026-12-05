@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         console.log(
             "Gallery JSON records:",
-            filteredGalleryData.length
+            galleryData.length
         );
 
 
@@ -547,7 +547,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             "Gallery: displayed",
             currentIndex,
             "/",
-            galleryData.length
+            filteredGalleryData.length
         );
 
 
@@ -557,7 +557,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (
             currentIndex >=
-            galleryData.length
+            filteredGalleryData.length
         ) {
 
             finishGallery();
@@ -596,7 +596,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         console.log(
             "Total:",
-            galleryData.length
+            filteredGalleryData.length
         );
 
         console.log(
