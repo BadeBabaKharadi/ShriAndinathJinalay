@@ -1,7 +1,7 @@
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 
 function isIsoDate(value) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
   const [year, month, day] = value.split("-").map(Number);
@@ -32,7 +32,7 @@ function validateRows(rows, label, requireDescription = false) {
     if (requireDescription && !isText(row.description)) {
       return label + " की पंक्ति " + (index + 1) + " का विवरण भरें।";
     }
-    if (!requireDescription && !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(row.startTime || "")) {
+    if (!requireDescription && !/^([01]\d|2[0-3]):[0-5]\d$/.test(row.startTime || "")) {
       return label + " की पंक्ति " + (index + 1) + " का समय HH:mm में भरें।";
     }
   }
@@ -40,8 +40,8 @@ function validateRows(rows, label, requireDescription = false) {
 }
 
 function validateImageUrl(value, label) {
-  if (value != null && value !== "" &&
-      (typeof value !== "string" || !/^https:\\/\\//i.test(value))) {
+  if (value != null &&
+      (typeof value !== "string" || !/^https:\/\//i.test(value))) {
     return label + " के लिए HTTPS तस्वीर URL दें।";
   }
   return null;
