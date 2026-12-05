@@ -107,8 +107,10 @@ export function validateTempleContent(collection, record = {}) {
       }
       return null;
     case "templeGallery": {
+      if (!isText(record.title, 180)) return "तस्वीर का शीर्षक सही भरें।";
+      if (!isIsoDate(record.date)) return "तस्वीर की तारीख चुनें।";
       if (!isText(record.fileName) && !isText(record.imageUrl)) {
-        return "गैलरी के लिए तस्वीर अपलोड करें या तस्वीर URL दें।";
+        return "गैलरी के लिए तस्वीर अपलोड करें।";
       }
       return validateImageUrl(record.imageUrl, "गैलरी");
     }
