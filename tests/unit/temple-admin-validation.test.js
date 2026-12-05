@@ -117,7 +117,7 @@ describe("Temple Admin pre-save validation", () => {
     const validation = script.indexOf(
       "validateTempleContent(currentCollection(), content)",
     );
-    const save = script.indexOf('invoke("saveTempleContent"');
+    const save = script.indexOf('invoke("saveTempleContent"', validation);
     expect(script).toContain(
       'import { validateTempleContent } from "./temple-admin-validation.mjs";',
     );
