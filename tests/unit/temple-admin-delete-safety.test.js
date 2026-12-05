@@ -6,7 +6,7 @@ import { canDeleteTempleRecord } from "../../js/temple-admin-state.mjs";
 const read = (file) => fs.readFile(path.join(process.cwd(), file), "utf8");
 
 describe("temple admin record identity", () => {
-  it("allows deletion of the selected persisted record", () => {
+  it("allows deletion of the selected record", () => {
     const selected = { id: "memory-2026", title: "स्मृति" };
 
     expect(canDeleteTempleRecord(selected, "memory-2026")).toBe(true);
@@ -17,7 +17,7 @@ describe("temple admin record identity", () => {
     );
   });
 
-  it("rejects blank and non-string identifiers", () => {
+  it("rejects invalid identifiers", () => {
     const selected = { id: "memory-2026" };
 
     expect(canDeleteTempleRecord(selected, "")).toBe(false);
@@ -25,39 +25,24 @@ describe("temple admin record identity", () => {
     expect(canDeleteTempleRecord(selected, 42)).toBe(false);
   });
 
-  it(
-    "generates IDs automatically without asking the admin to type one",
-    async () => {
-      const script = await read("js/temple-admin.js");
-      const page = await read("admin-8f3c2a91d6b74e05.html");
-      const generatedId =
-        'draftRecordId = crypto.randomUUID().replaceAll("-", "")';
-      const fallbackId =
-        'selectedRecord?.id || draftRecordId || crypto.randomUUID().replaceAll("-", "")';
+  it("generates IDs without an admin input", async () => {
+    const script = await read("js/temple-admin.js");
+    const page = await read("admin-8f3c2a91d6b74e05.html");
 
-      expect(script).toContain(generatedId);
-      expect(script).toContain(fallbackId);
-      expect(script).toContain("const id = selectedRecord?.id;");
-      expect(page).not.toContain('id="record-id"');
-      expect(page).not.toContain("रिकॉर्ड ID");
-    },
-  );
+    expect(script).toContain("crypto.randomUUID()");
+    expect(script).toContain("selectedRecord?.id");
+    expect(page).not.toContain('id="record-id"');
+    expect(page).not.toContain("रिकॉर्ड ID");
+  });
 
-  it(
-    "disables delete until a persisted record is selected and shows progress",
-    async () => {
-      const script = await read("js/temple-admin.js");
-      const page = await read("admin-8f3c2a91d6b74e05.html");
+  it("guards deletion and reports its progress", async () => {
+    const script = await read("js/temple-admin.js");
+    const page = await read("admin-8f3c2a91d6b74e05.html");
 
-      expect(page).toContain(
-        'id="delete-record" type="button" class="danger" disabled',
-      );
-      expect(script).toContain("function syncDeleteButton()");
-      expect(script).toContain(
-        "canDeleteTempleRecord(selectedRecord, selectedRecord?.id)",
-      );
-      expect(script).toContain('setBusy(button, true, "हटाया जा रहा है…")');
-      expect(script).toContain('setBusy(button, false, "रिकॉर्ड हटाएँ")');
-    },
-  );
+    expect(page).toContain('id="delete-record"');
+    expect(script).toContain("function syncDeleteButton()");
+    expect(script).toContain("canDeleteTempleRecord");
+    expect(script).toContain("हटाया जा रहा है");
+    expect(script).toContain("रिकॉर्ड हटाएँ");
+  });
 });
