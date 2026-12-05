@@ -113,10 +113,30 @@ test("date filters narrow the newest-first gallery and reset pagination", async 
   page,
 }) => {
   const datedItems = [
-    { fileName: "jan-1.jpg", title: "जनवरी", date: "2025-01-12", order: 99 },
-    { fileName: "dec-1.jpg", title: "दिसंबर", date: "2025-12-02", order: 1 },
-    { fileName: "dec-2.jpg", title: "दिसंबर दूसरा", date: "2025-12-01", order: 2 },
-    { fileName: "jan-2.jpg", title: "जनवरी दूसरा", date: "2026-01-03", order: 0 },
+    {
+      fileName: "jan-1.jpg",
+      title: "जनवरी",
+      date: "2025-01-12",
+      order: 99,
+    },
+    {
+      fileName: "dec-1.jpg",
+      title: "दिसंबर",
+      date: "2025-12-02",
+      order: 1,
+    },
+    {
+      fileName: "dec-2.jpg",
+      title: "दिसंबर दूसरा",
+      date: "2025-12-01",
+      order: 2,
+    },
+    {
+      fileName: "jan-2.jpg",
+      title: "जनवरी दूसरा",
+      date: "2026-01-03",
+      order: 0,
+    },
   ];
   await mockTempleGalleryFunction(page, datedItems);
   await page.route("**/images/temple/**", (route) =>
