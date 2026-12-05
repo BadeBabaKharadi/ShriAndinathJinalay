@@ -74,17 +74,28 @@ function updateUploadProgress(percent, message) {
   const panel = $("upload-progress");
   if (!panel) return;
   panel.hidden = false;
+  panel.dataset.state = "uploading";
+  panel.setAttribute("aria-busy", "true");
   $("upload-progress-bar").value = Math.max(0, Math.min(100, percent));
   $("upload-progress-label").textContent = message;
-  panel.dataset.state = percent >= 100 ? "complete" : "uploading";
 }
 
-function finishUploadProgress(message, isError = false) {
+function setUploadProcessing(message) {
   const panel = $("upload-progress");
   if (!panel) return;
   panel.hidden = false;
-  panel.dataset.state = isError ? "error" : "complete";
-  $("upload-progress-bar").value = isError ? 0 : 100;
+  panel.dataset.state = "processing";
+  panel.setAttribute("aria-busy", "true");
+  $("upload-progress-label").textContent = message;
+}
+
+function finishUploadProgress(message, state = "complete") {
+  const panel = $("upload-progress");
+  if (!panel) return;
+  panel.hidden = false;
+  panel.dataset.state = state;
+  panel.setAttribute("aria-busy", "false");
+  $("upload-progress-bar").value = ["error", "cancelled"].includes(state) ? 0 : 100;
   $("upload-progress-label").textContent = message;
 }
 
@@ -472,6 +483,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
   });
   $("save-record").addEventListener("click", async () => {
     const button = $("save-record");
+    if (button.disabled) return;
     setBusy(button, true, "सहेजा जा रहा है…");
     setStatus("रिकॉर्ड सर्वर पर सुरक्षित किया जा रहा है…");
     try {
@@ -526,6 +538,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     let uploadStarted = false;
     try {
       const file = $("media-file").files[0];
+      if (activeUploadTask) throw new Error("एक तस्वीर पहले से अपलोड हो रही है।");
       if (!file) throw new Error("पहले तस्वीर चुनें।");
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
         throw new Error("केवल JPG, PNG या WebP तस्वीर 10 MB से कम आकार में अपलोड करें।");
@@ -534,15 +547,23 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
       const fileRef = ref(storage, "temple-content/" + category + "/" + crypto.randomUUID() + "." + extension);
       const uploadButton = $("upload-media");
+      const saveButton = $("save-record");
       setBusy(uploadButton, true, "तस्वीर अपलोड हो रही है…");
+      $("media-file").disabled = true;
+      saveButton.disabled = true;
       uploadStarted = true;
       updateUploadProgress(0, "अपलोड शुरू हो रहा है…");
       let uploaded;
       try {
         uploaded = await uploadWithProgress(fileRef, file);
-        updateUploadProgress(100, "अपलोड पूरा हुआ। सर्वर से तस्वीर URL प्राप्त हो रहा है…");
+        setUploadProcessing("अपलोड पूरा हुआ। अब सर्वर से तस्वीर URL प्राप्त किया जा रहा है…");
       } catch (uploadError) {
-        finishUploadProgress("तस्वीर अपलोड नहीं हो सकी: " + (uploadError.message || "अज्ञात त्रुटि"), true);
+        const cancelled = uploadError.code === "storage/canceled";
+        finishUploadProgress(
+          cancelled ? "अपलोड रद्द कर दिया गया। आप फिर से कोशिश कर सकते हैं।" :
+            "तस्वीर अपलोड नहीं हो सकी: " + (uploadError.message || "अज्ञात त्रुटि"),
+          cancelled ? "cancelled" : "error",
+        );
         throw uploadError;
       }
       const imageUrl = await getDownloadURL(uploaded.ref);
@@ -568,11 +589,13 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       finishUploadProgress("तस्वीर अपलोड और प्रोसेस हो गई। URL रिकॉर्ड में जोड़ दिया गया है। अब रिकॉर्ड सहेजें।");
       setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
     } catch (error) {
-      if (uploadStarted) {
-        finishUploadProgress("तस्वीर की प्रोसेसिंग पूरी नहीं हो सकी: " + (error.message || "अज्ञात त्रुटि"), true);
+      if (uploadStarted && !["error", "cancelled"].includes($("upload-progress").dataset.state)) {
+        finishUploadProgress("तस्वीर की प्रोसेसिंग पूरी नहीं हो सकी: " + (error.message || "अज्ञात त्रुटि"), "error");
       }
       setStatus(error.message || "तस्वीर अपलोड नहीं हो सकी।", true);
     } finally {
+      $("media-file").disabled = false;
+      $("save-record").disabled = false;
       setBusy($("upload-media"), false, "तस्वीर अपलोड करें और URL जोड़ें");
     }
   });
