@@ -22,20 +22,20 @@ describe("gallery date helpers", () => {
     "supports visitor-selected ascending, descending and title sorting",
     () => {
       const records = [
-      { id: "later", title: "ग", date: "2026-12-06" },
-      { id: "earlier", title: "अ", date: "2026-12-01" },
-      { id: "missing", title: "ब" },
+        { id: "later", title: "ग", date: "2026-12-06" },
+        { id: "earlier", title: "अ", date: "2026-12-01" },
+        { id: "missing", title: "ब" },
       ];
       expect(
-      sortGalleryRecords(records, "date-desc").map((item) => item.id),
-    ).toEqual(["later", "earlier", "missing"]);
+        sortGalleryRecords(records, "date-desc").map((item) => item.id),
+      ).toEqual(["later", "earlier", "missing"]);
       expect(
-      sortGalleryRecords(records, "date-asc").map((item) => item.id),
-    ).toEqual(["earlier", "later", "missing"]);
+        sortGalleryRecords(records, "date-asc").map((item) => item.id),
+      ).toEqual(["earlier", "later", "missing"]);
       expect(
-      sortGalleryRecords(records, "title-asc").map((item) => item.id),
-    ).toEqual(["earlier", "missing", "later"]);
-      },
+        sortGalleryRecords(records, "title-asc").map((item) => item.id),
+      ).toEqual(["earlier", "missing", "later"]);
+    },
   );
 
   it("combines year, month and exact-date filters", () => {
