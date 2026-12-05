@@ -108,7 +108,7 @@ function finishUploadProgress(message, state = "complete") {
   $("upload-progress-label").textContent = message;
 }
 
-function uploadWithProgress(fileRef, file) {
+function uploadWithProgress(fileRef, file, label = 'तस्वीर अपलोड हो रही है') {
   const task = uploadBytesResumable(fileRef, file, { contentType: file.type });
   activeUploadTask = task;
   $("cancel-upload").hidden = false;
@@ -117,7 +117,7 @@ function uploadWithProgress(fileRef, file) {
       const percent = snapshot.totalBytes
         ? Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100)
         : 0;
-      updateUploadProgress(percent, "तस्वीर अपलोड हो रही है… " + percent + "% (" +
+      updateUploadProgress(percent, label + "… " + percent + "% (" +
         snapshot.bytesTransferred.toLocaleString("en-IN") + " / " +
         snapshot.totalBytes.toLocaleString("en-IN") + " bytes)");
     }, reject, () => resolve(task.snapshot));
@@ -512,12 +512,75 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
   $("upload-media").addEventListener("click", async () => {
     let uploadStarted = false;
     try {
-      const file = $("media-file").files[0];
+      const files = [...$("media-file").files];
+      const file = files[0];
       if (activeUploadTask) throw new Error("एक तस्वीर पहले से अपलोड हो रही है।");
-      if (!file) throw new Error("पहले तस्वीर चुनें।");
-      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
-        throw new Error("केवल JPG, PNG या WebP तस्वीर 10 MB से कम आकार में अपलोड करें।");
+      if (!files.length) throw new Error("पहले एक या अधिक तस्वीरें चुनें।");
+      const invalidFile = files.find((item) =>
+        !["image/jpeg", "image/png", "image/webp"].includes(item.type) ||
+        item.size > 10 * 1024 * 1024
+      );
+      if (invalidFile) {
+        throw new Error(invalidFile.name + ": केवल JPG, PNG या WebP तस्वीर 10 MB से कम आकार में अपलोड करें।");
       }
+      if (currentCollection() === "templeGallery") {
+        const metadata = collectStructuredContent(selectedRecord || {});
+        const validationMessage = validateTempleContent("templeGallery", {
+          ...metadata,
+          fileName: "pending-upload.jpg",
+          imageUrl: "https://pending-upload.invalid/image.jpg",
+        });
+        if (validationMessage) throw new Error(validationMessage);
+        const uploadButton = $("upload-media");
+        const saveButton = $("save-record");
+        setBusy(uploadButton, true, "तस्वीरें जोड़ी जा रही हैं…");
+        $("media-file").disabled = true;
+        saveButton.disabled = true;
+        uploadStarted = true;
+        let savedCount = 0;
+        const statusValue = selectedRecord?.status || "published";
+        updateUploadProgress(0, files.length + " तस्वीरें तैयार हैं…");
+        for (let index = 0; index < files.length; index += 1) {
+          const currentFile = files[index];
+          const extension = currentFile.type === "image/jpeg" ? "jpg" : currentFile.type.split("/")[1];
+          const fileRef = ref(storage, "temple-content/templeGallery/" + crypto.randomUUID() + "." + extension);
+          setUploadProcessing("तस्वीर " + (index + 1) + " / " + files.length + " अपलोड हो रही है…");
+          const uploaded = await uploadWithProgress(
+            fileRef,
+            currentFile,
+            "तस्वीर " + (index + 1) + " / " + files.length + " अपलोड हो रही है",
+          );
+          const imageUrl = await getDownloadURL(uploaded.ref);
+          setUploadProcessing("तस्वीर " + (index + 1) + " / " + files.length + " सुरक्षित की जा रही है…");
+          const content = {
+            title: metadata.title.trim(),
+            subtitle: typeof metadata.subtitle === "string" ? metadata.subtitle.trim() : "",
+            date: metadata.date,
+            fileName: currentFile.name,
+            imageUrl,
+            imageStoragePath: uploaded.ref.fullPath,
+            status: statusValue,
+          };
+          const id = crypto.randomUUID().replaceAll("-", "");
+          await invoke("saveTempleContent", { collection: "templeGallery", id, content });
+          savedCount += 1;
+          updateUploadProgress(
+            Math.round((savedCount / files.length) * 100),
+            savedCount + " / " + files.length + " तस्वीरें गैलरी में सुरक्षित हुईं",
+          );
+        }
+        $("media-file").value = "";
+        selectedRecord = null;
+        draftRecordId = null;
+        $("record-json").value = JSON.stringify({ status: "published" }, null, 2);
+        renderStructuredEditor({ status: "published" });
+        syncDeleteButton();
+        await refreshRecords();
+        finishUploadProgress(savedCount + " तस्वीरें सफलतापूर्वक गैलरी में जोड़ दी गईं।");
+        setStatus(savedCount + " तस्वीरें समान शीर्षक, उपशीर्षक और तारीख के साथ गैलरी में प्रकाशित हुईं।");
+        return;
+      }
+      if (files.length > 1) throw new Error("एक साथ कई तस्वीरें केवल गैलरी में जोड़ी जा सकती हैं।");
       const category = currentCollection().replace(/[^a-zA-Z0-9_-]/g, "");
       const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
       const fileRef = ref(storage, "temple-content/" + category + "/" + crypto.randomUUID() + "." + extension);
@@ -571,7 +634,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     } finally {
       $("media-file").disabled = false;
       $("save-record").disabled = false;
-      setBusy($("upload-media"), false, "तस्वीर अपलोड करें और URL जोड़ें");
+      setBusy($("upload-media"), false, currentCollection() === "templeGallery" ? "तस्वीरें अपलोड करें और गैलरी में जोड़ें" : "तस्वीर अपलोड करें और URL जोड़ें");
     }
   });
 }
