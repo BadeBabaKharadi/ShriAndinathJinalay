@@ -46,4 +46,21 @@ describe("Content Studio navigation", () => {
     expect(page).toContain('data-content-module="templeMemories"');
     expect(page).toContain('data-content-module="highlights"');
   });
+  it("keeps legacy Highlights date fields editable", async () => {
+    const script = await read("js/temple-admin.js");
+    const legacyData = await read("data/temple-highlights.json");
+    expect(script).toContain('"dateLabel","दिखाई जाने वाली तारीख"');
+    expect(script).toContain('"subtitle","वैकल्पिक उपशीर्षक"');
+    expect(legacyData).toContain('"dateLabel": "२५ अक्टूबर २०२६"');
+  });
+
+  it("preserves nested memory entry IDs and metadata when editing", async () => {
+    const script = await read("js/temple-admin.js");
+    const legacyData = await read("data/temple-highlights.json");
+    expect(script).toContain("row.dataset.originalIndex");
+    expect(script).toContain("structuredClone(existingItems[originalIndex] || {})");
+    expect(legacyData).toContain('"id": "muni-diksha-vidit-sagar"');
+    expect(legacyData).toContain('"id": "elak-diksha-vijit-sagar"');
+  });
+
 });
