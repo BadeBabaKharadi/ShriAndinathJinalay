@@ -25,26 +25,32 @@ function currentCollection() {
   return $("collection").value;
 }
 
+const CONTENT_MODULE_COLLECTIONS = {
+  highlights: "templeMemories",
+};
+
 const CONTENT_MODULES = {
   templeMemories: "स्मृतियाँ",
+  highlights: "Highlights",
   templeSiteSettings: "मुख्य तस्वीर",
   templeGallery: "गैलरी",
   templeAnnouncements: "घोषणाएँ",
 };
 
-function activateContentModule(collectionName) {
+function activateContentModule(moduleName) {
+  const collectionName = CONTENT_MODULE_COLLECTIONS[moduleName] || moduleName;
   const collection = $("collection");
   if (![...collection.options].some((option) => option.value === collectionName)) {
     return false;
   }
   collection.value = collectionName;
   document.querySelectorAll("[data-content-module]").forEach((button) => {
-    const active = button.dataset.contentModule === collectionName;
+    const active = button.dataset.contentModule === moduleName;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
   $("active-module-title").textContent =
-    CONTENT_MODULES[collectionName] || collection.selectedOptions[0].textContent;
+    CONTENT_MODULES[moduleName] || collection.selectedOptions[0].textContent;
   selectedRecord = null;
   $("record-id").value = "";
   $("record-json").value = JSON.stringify({ status: "draft" }, null, 2);
