@@ -60,7 +60,9 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain("function renderStructuredEditor");
     expect(script).toContain('["description","घोषणा विवरण","textarea"]');
     expect(script).toContain('["imageAlt","तस्वीर का वैकल्पिक विवरण"]');
-    expect(script).toContain('["englishDate","दिखाई जाने वाली अंग्रेज़ी तारीख"]');
+    expect(script).toContain(
+      '["englishDate","दिखाई जाने वाली अंग्रेज़ी तारीख"]',
+    );
     expect(script).toContain('["specialType","पर्व का प्रकार"]');
     expect(script).toContain("function collectStructuredContent(base = {})");
     expect(script).toContain("const content = structuredClone(base)");
