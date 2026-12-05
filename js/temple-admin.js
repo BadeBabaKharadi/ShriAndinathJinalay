@@ -511,6 +511,8 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
   $("cancel-upload").addEventListener("click", () => { if (activeUploadTask) activeUploadTask.cancel(); });
   $("upload-media").addEventListener("click", async () => {
     let uploadStarted = false;
+    let batchSavedCount = 0;
+    let batchTotal = 0;
     try {
       const files = [...$("media-file").files];
       const file = files[0];
@@ -537,7 +539,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         $("media-file").disabled = true;
         saveButton.disabled = true;
         uploadStarted = true;
-        let savedCount = 0;
+        batchTotal = files.length;
         const statusValue = selectedRecord?.status || "published";
         updateUploadProgress(0, files.length + " तस्वीरें तैयार हैं…");
         for (let index = 0; index < files.length; index += 1) {
@@ -563,10 +565,10 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
           };
           const id = crypto.randomUUID().replaceAll("-", "");
           await invoke("saveTempleContent", { collection: "templeGallery", id, content });
-          savedCount += 1;
+          batchSavedCount += 1;
           updateUploadProgress(
-            Math.round((savedCount / files.length) * 100),
-            savedCount + " / " + files.length + " तस्वीरें गैलरी में सुरक्षित हुईं",
+            Math.round((batchSavedCount / files.length) * 100),
+            batchSavedCount + " / " + files.length + " तस्वीरें गैलरी में सुरक्षित हुईं",
           );
         }
         $("media-file").value = "";
@@ -630,7 +632,10 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       if (uploadStarted && !["error", "cancelled"].includes($("upload-progress").dataset.state)) {
         finishUploadProgress("तस्वीर की प्रोसेसिंग पूरी नहीं हो सकी: " + (error.message || "अज्ञात त्रुटि"), "error");
       }
-      setStatus(error.message || "तस्वीर अपलोड नहीं हो सकी।", true);
+      const partialBatch = batchTotal > 0 && batchSavedCount > 0
+        ? batchSavedCount + " / " + batchTotal + " तस्वीरें पहले ही सुरक्षित हो चुकी हैं। "
+        : "";
+      setStatus(partialBatch + (error.message || "तस्वीर अपलोड नहीं हो सकी।"), true);
     } finally {
       $("media-file").disabled = false;
       $("save-record").disabled = false;
