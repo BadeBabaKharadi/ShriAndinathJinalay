@@ -10,9 +10,8 @@ describe("gallery date helpers", () => {
       { id: "old", date: "2025-01-01", order: 1 },
       { id: "new", date: "2026-01-01", order: 99 },
     ];
-    expect(
-      sortGalleryByDate(records).map((record) => record.id),
-    ).toEqual([
+
+    expect(sortGalleryByDate(records).map((record) => record.id)).toEqual([
       "new",
       "old",
     ]);
@@ -24,6 +23,7 @@ describe("gallery date helpers", () => {
       { date: "2026-12-04" },
       { date: "2025-12-05" },
     ];
+
     expect(
       filterGalleryRecords(records, { year: "2026", month: "12" }),
     ).toHaveLength(2);
