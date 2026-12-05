@@ -12,7 +12,10 @@ describe("gallery date helpers", () => {
     ];
     expect(
       sortGalleryByDate(records).map((record) => record.id),
-    ).toEqual(["new", "old"]);
+    ).toEqual([
+      "new",
+      "old",
+    ]);
   });
 
   it("combines year, month and exact-date filters", () => {
