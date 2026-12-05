@@ -1,3 +1,5 @@
+import { filterGalleryRecords, sortGalleryByDate } from "./gallery-filter.mjs";
+
 // ==========================================================
 // GALLERY
 // Gallery JSON is the ONLY source of gallery information.
@@ -28,6 +30,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const sentinel =
         document.getElementById("gallery-sentinel");
+    const yearFilter = document.getElementById("gallery-filter-year");
+    const monthFilter = document.getElementById("gallery-filter-month");
+    const dateFilter = document.getElementById("gallery-filter-date");
 
 
     if (!grid) {
@@ -60,6 +65,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ======================================================
 
     let galleryData = [];
+    let filteredGalleryData = [];
 
     let currentIndex = 0;
 
@@ -136,7 +142,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         console.log(
             "Gallery JSON records:",
-            galleryData.length
+            filteredGalleryData.length
         );
 
 
@@ -172,31 +178,19 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
 
-        // Honor an explicit order only when every record has one.
-        // Legacy gallery JSON keeps its historical newest-first order.
-        const hasManualOrder = galleryData.length > 0 && galleryData.every(
-            item => item.order !== undefined && item.order !== null && item.order !== ""
-        );
-
-        galleryData.sort((a, b) => {
-            if (hasManualOrder) {
-                const order = Number(a.order) - Number(b.order);
-                if (order) return order;
-            }
-            return new Date(b.date || 0) - new Date(a.date || 0);
-        });
-
-
-        if (galleryData.length === 0) {
-            if (loader) loader.style.display = "none";
-            if (emptyState) emptyState.hidden = false;
-            if (endMessage) endMessage.style.display = "none";
-            return;
+        // Legacy order values are ignored; dates always determine display order.
+        galleryData = sortGalleryByDate(galleryData);
+        if (yearFilter) {
+            const years = [...new Set(galleryData.map((item) => String(item.date || "").slice(0, 4)).filter((year) => /^\\d{4}$/.test(year)))].sort().reverse();
+            years.forEach((year) => {
+                const option = document.createElement("option");
+                option.value = year;
+                option.textContent = year;
+                yearFilter.append(option);
+            });
         }
-
-        console.log(
-            "Gallery sorted newest → oldest"
-        );
+        filteredGalleryData = galleryData;
+        console.log("Gallery sorted newest → oldest");
 
 
         console.table(
@@ -474,7 +468,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (
             currentIndex >=
-            galleryData.length
+            filteredGalleryData.length
         ) {
 
             finishGallery();
@@ -494,7 +488,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const end =
             Math.min(
                 currentIndex + BATCH_SIZE,
-                galleryData.length
+                filteredGalleryData.length
             );
 
 
@@ -519,13 +513,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         ) {
 
             const item =
-                galleryData[i];
+                filteredGalleryData[i];
 
 
             if (
                 !item ||
-                typeof item.fileName !== "string" ||
-                item.fileName.trim() === ""
+                !(typeof item.fileName === "string" && item.fileName.trim() !== "") &&
+                !(typeof item.imageUrl === "string" && /^https:\/\//i.test(item.imageUrl))
             ) {
 
                 continue;
@@ -610,15 +604,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
 
-        if (observer) {
-
-            observer.disconnect();
-
-            observer = null;
-
-        }
-
-
         if (loader) {
 
             loader.style.display =
@@ -638,10 +623,37 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
     // ======================================================
-    // INITIAL LOAD
+    // INITIAL LOAD AND DATE FILTERS
     // ======================================================
 
-    loadNextBatch();
+    function applyGalleryFilters() {
+        filteredGalleryData = filterGalleryRecords(galleryData, {
+            year: yearFilter?.value,
+            month: monthFilter?.value,
+            date: dateFilter?.value,
+        });
+        currentIndex = 0;
+        loading = false;
+        finished = false;
+        grid.replaceChildren();
+        if (endMessage) endMessage.style.display = "none";
+        if (loader) loader.style.display = filteredGalleryData.length ? "flex" : "none";
+        if (emptyState) {
+            emptyState.hidden = filteredGalleryData.length > 0;
+            const heading = emptyState.querySelector("strong");
+            if (heading) heading.textContent = galleryData.length && !filteredGalleryData.length
+                ? "इन फ़िल्टर से कोई तस्वीर नहीं मिली।"
+                : "मंदिर की तस्वीरें शीघ्र जोड़ी जाएँगी।";
+        }
+        if (filteredGalleryData.length) loadNextBatch();
+        else finished = true;
+    }
+
+    [yearFilter, monthFilter, dateFilter].filter(Boolean).forEach((control) => {
+        control.addEventListener("change", applyGalleryFilters);
+    });
+
+    applyGalleryFilters();
 
 
     // ======================================================
