@@ -4,6 +4,7 @@ import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
 import { validateTempleContent } from "./temple-admin-validation.mjs";
 import { canDeleteTempleRecord } from "./temple-admin-state.mjs";
+import { sortGalleryByDate } from "./gallery-filter.mjs";
 
 const $ = (id) => document.getElementById(id);
 const config = window.TEMPLE_FIREBASE_CONFIG;
@@ -144,7 +145,7 @@ const EDITOR_SCHEMAS = {
   },
   jainQuotes: { fields: [["text","सुविचार","textarea"],["quote","वैकल्पिक उद्धरण","textarea"],["author","रचयिता"],["order","क्रम","number"],["status","स्थिति","status"]] },
   jainCalendar: { fields: [["date","अंग्रेज़ी तारीख","date"],["englishDate","दिखाई जाने वाली अंग्रेज़ी तारीख"],["hindiDate","हिंदी तिथि"],["special","पर्व / विशेष अवसर"],["specialType","पर्व का प्रकार"],["order","क्रम","number"],["status","स्थिति","status"]] },
-  templeGallery: { fields: [["title","चित्र शीर्षक"],["subtitle","उपशीर्षक"],["date","तारीख","date"],["fileName","फ़ाइल नाम"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का वैकल्पिक विवरण"],["order","प्रदर्शन क्रम","number"],["status","स्थिति","status"]] },
+  templeGallery: { fields: [["title","चित्र शीर्षक"],["subtitle","उपशीर्षक"],["date","तारीख","date"],["fileName","फ़ाइल नाम"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का वैकल्पिक विवरण"],["status","स्थिति","status"]] },
   templeSiteSettings: {
     fields: [["status","स्थिति","status"],["site.title","वेबसाइट शीर्षक"],["site.description","वेबसाइट विवरण","textarea"],["site.heroImageUrl","मुख्य तस्वीर URL"],["site.heroImageAlt","तस्वीर का वैकल्पिक विवरण"],["site.heroImageCaption","तस्वीर का कैप्शन"]],
     lists: [["defaultSchedule","दैनिक डिफ़ॉल्ट कार्यक्रम", [["title","कार्यक्रम"],["startTime","समय","time"],["order","क्रम","number"]]]],
@@ -278,18 +279,7 @@ function collectStructuredContent(base = {}) {
 }
 
 function sortGalleryRecords(records) {
-  const hasManualOrder = records.some((record) =>
-    record.order !== undefined && record.order !== null && record.order !== "",
-  );
-  return [...records].sort((a, b) => {
-    if (hasManualOrder) {
-      const order = Number(a.order ?? Number.MAX_SAFE_INTEGER) -
-        Number(b.order ?? Number.MAX_SAFE_INTEGER);
-      if (order) return order;
-    }
-    return String(b.date || "").localeCompare(String(a.date || "")) ||
-      String(a.id || "").localeCompare(String(b.id || ""));
-  });
+  return sortGalleryByDate(records);
 }
 
 function renderRecords(records) {
@@ -305,7 +295,7 @@ function renderRecords(records) {
     list.append(empty);
     return;
   }
-  visibleRecords.forEach((record, index) => {
+  visibleRecords.forEach((record) => {
     const select = document.createElement("button");
     select.type = "button";
     select.className = "record-item";
@@ -338,59 +328,11 @@ function renderRecords(records) {
     const details = document.createElement("div");
     details.className = "gallery-admin-details";
     details.append(select);
-    const order = document.createElement("small");
-    order.textContent = "क्रम: " + (record.order ?? "तारीख के अनुसार");
-    details.append(order);
-    const controls = document.createElement("div");
-    controls.className = "gallery-order-controls";
-    const up = document.createElement("button");
-    up.type = "button";
-    up.className = "secondary";
-    up.textContent = "ऊपर करें";
-    up.setAttribute("aria-label", (record.title || record.id) + " को ऊपर करें");
-    up.disabled = index === 0;
-    up.addEventListener("click", () => moveGalleryRecord(record.id, -1));
-    const down = document.createElement("button");
-    down.type = "button";
-    down.className = "secondary";
-    down.textContent = "नीचे करें";
-    down.setAttribute("aria-label", (record.title || record.id) + " को नीचे करें");
-    down.disabled = index === visibleRecords.length - 1;
-    down.addEventListener("click", () => moveGalleryRecord(record.id, 1));
-    controls.append(up, down);
-    card.append(details, controls);
+    card.append(details);
     list.append(card);
   });
 }
 
-async function moveGalleryRecord(recordId, direction) {
-  const records = [...currentRecords];
-  const index = records.findIndex((record) => record.id === recordId);
-  const target = index + direction;
-  if (index < 0 || target < 0 || target >= records.length) return;
-
-  [records[index], records[target]] = [records[target], records[index]];
-  const ordered = records.map((record, position) => ({
-    ...record,
-    order: position + 1,
-  }));
-  setStatus("गैलरी का नया क्रम सुरक्षित किया जा रहा है…");
-  try {
-    for (const record of ordered) {
-      const { id, ...content } = record;
-      await invoke("saveTempleContent", {
-        collection: "templeGallery",
-        id,
-        content,
-      });
-    }
-    renderRecords(ordered);
-    setStatus("गैलरी का क्रम सुरक्षित हो गया।");
-  } catch (error) {
-    setStatus(error.message || "गैलरी का क्रम सुरक्षित नहीं हो सका। सूची रीफ़्रेश करें।", true);
-    await refreshRecords();
-  }
-}
 
 async function refreshRecords() {
   setStatus("रिकॉर्ड लोड हो रहे हैं…");
