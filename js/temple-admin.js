@@ -15,6 +15,7 @@ let auth = null;
 let functions = null;
 let storage = null;
 let selectedRecord = null;
+let draftRecordId = null;
 let currentRecords = [];
 let activeUploadTask = null;
 
@@ -28,8 +29,7 @@ function currentCollection() {
 }
 
 function syncDeleteButton() {
-  const id = $("record-id").value.trim();
-  $("delete-record").disabled = !canDeleteTempleRecord(selectedRecord, id);
+  $("delete-record").disabled = !canDeleteTempleRecord(selectedRecord, selectedRecord?.id);
 }
 
 const CONTENT_MODULE_COLLECTIONS = {
@@ -59,7 +59,7 @@ function activateContentModule(moduleName) {
   $("active-module-title").textContent =
     CONTENT_MODULES[moduleName] || collection.selectedOptions[0].textContent;
   selectedRecord = null;
-  $("record-id").value = "";
+  draftRecordId = null;
   syncDeleteButton();
   $("record-json").value = JSON.stringify({ status: "draft" }, null, 2);
   renderStructuredEditor({ status: "draft" });
@@ -312,7 +312,7 @@ function renderRecords(records) {
     select.textContent = (record.title || record.tithi || record.text || record.date || record.id) + " · " + record.id;
     select.addEventListener("click", () => {
       selectedRecord = record;
-      $("record-id").value = record.id;
+      draftRecordId = null;
       syncDeleteButton();
       $("record-json").value = JSON.stringify(record, null, 2);
       renderStructuredEditor(record);
@@ -481,13 +481,13 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
 
   $("new-record").addEventListener("click", () => {
     selectedRecord = null;
-    $("record-id").value = "";
+    draftRecordId = crypto.randomUUID().replaceAll("-", "");
     syncDeleteButton();
     $("record-json").value = JSON.stringify({ status: "draft" }, null, 2);
     renderStructuredEditor({ status: "draft" });
     $("advanced-editor").open = false;
-    setStatus("नया रिकॉर्ड बनाने के लिए ID और विवरण भरें।");
-    $("record-id").focus();
+    setStatus("नया रिकॉर्ड तैयार है। विवरण भरकर सुरक्षित करें।");
+    $("structured-fields").querySelector("input, textarea, select")?.focus();
   });
 
   $("collection").addEventListener("change", () => { selectedRecord = null; syncDeleteButton(); renderStructuredEditor({ status: "draft" }); refreshRecords(); });
@@ -504,8 +504,8 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     setBusy(button, true, "सहेजा जा रहा है…");
     setStatus("रिकॉर्ड सर्वर पर सुरक्षित किया जा रहा है…");
     try {
-      const id = $("record-id").value.trim();
-      if (!id) throw new Error("रिकॉर्ड ID आवश्यक है।");
+      const id = selectedRecord?.id || draftRecordId || crypto.randomUUID().replaceAll("-", "");
+      draftRecordId = id;
       let baseContent = selectedRecord || {};
       if ($("advanced-editor").open && $("record-json").value.trim()) {
         baseContent = JSON.parse($("record-json").value);
@@ -516,7 +516,8 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       delete content.createdAt;
       delete content.updatedAt;
       await invoke("saveTempleContent", { collection: currentCollection(), id, content });
-      selectedRecord = null;
+      selectedRecord = { ...content, id };
+      draftRecordId = null;
       syncDeleteButton();
       const refreshed = await refreshRecords();
       if (refreshed) setStatus("रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।");
@@ -531,7 +532,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         code: error.code || "unknown",
         message: error.message || "No message",
         collection: currentCollection(),
-        recordId: $("record-id").value.trim(),
+        recordId: selectedRecord?.id || draftRecordId || "new-record",
       });
     } finally {
       setBusy(button, false, "ड्राफ़्ट / प्रकाशित रिकॉर्ड सहेजें");
@@ -540,7 +541,7 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
   $("delete-record").addEventListener("click", async () => {
     const button = $("delete-record");
     if (button.disabled) return;
-    const id = $("record-id").value.trim();
+    const id = selectedRecord?.id;
     if (!canDeleteTempleRecord(selectedRecord, id)) {
       setStatus("हटाने के लिए सूची से मौजूदा रिकॉर्ड चुनें।", true);
       syncDeleteButton();
@@ -551,10 +552,10 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     setStatus("रिकॉर्ड निष्क्रिय किया जा रहा है…");
     try {
       await invoke("deleteTempleContent", { collection: currentCollection(), id });
-      $("record-id").value = "";
       $("record-json").value = "";
       renderStructuredEditor({ status: "draft" });
       selectedRecord = null;
+      draftRecordId = null;
       syncDeleteButton();
       await refreshRecords();
       setStatus("रिकॉर्ड संग्रह से निष्क्रिय कर दिया गया।");
