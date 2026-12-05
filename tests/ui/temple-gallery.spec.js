@@ -108,7 +108,9 @@ test("temple gallery shows a clear empty state when no temple photos are present
 });
 
 
-test("date filters narrow the newest-first gallery and reset pagination", async ({ page }) => {
+test("date filters narrow the newest-first gallery and reset pagination", async ({
+  page,
+}) => {
   const datedItems = [
     { fileName: "jan-1.jpg", title: "जनवरी", date: "2025-01-12", order: 99 },
     { fileName: "dec-1.jpg", title: "दिसंबर", date: "2025-12-02", order: 1 },
