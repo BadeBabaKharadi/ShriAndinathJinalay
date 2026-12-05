@@ -21,14 +21,15 @@ The platform shall support:
 
 The repository is a static HTML/CSS/JavaScript site with JSON data files. The current public domain is `badebabakharadi.com` and the registration flow submits to a Google Apps Script endpoint.
 
-Existing public pages include:
+Current public route families are:
 
-- `/index.html`
-- `/dainik-karyakram.html`
-- `/kalash.html`
-- `/gallery.html`
-- `/team.html`
-- `/chowka.html`
+- Temple home: `/index.html` (also the root entry)
+- Chaturmas 2026: `/2026.html`, `/dainik-karyakram.html`, `/kalash.html`, `/gallery.html`, and `/team.html`
+- Temple gallery: `/temple-gallery.html` (separate from the Chaturmas gallery)
+- Event routes: `/pratibha-samman.html`, `/october-event-registration.html`, and `/booth-registration.html`
+- Error route: `/404.html`
+
+Admin-only routes are listed separately in `docs/website-asset-audit.md`. The former `/chowka.html` route is not present in the current build or navigation; the Chowka Playwright test checks that retired Chowka content stays absent from the home pages.
 
 ## 3. Non-negotiable compatibility contract
 
