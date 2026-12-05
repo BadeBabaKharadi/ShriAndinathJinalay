@@ -1,0 +1,25 @@
+export function galleryDateParts(value) {
+  const match = typeof value === "string" ? value.match(/^(\d{4})-(\d{2})-(\d{2})/) : null;
+  return match ? { year: match[1], month: match[2], date: match[0].slice(0, 10) } : null;
+}
+
+export function sortGalleryByDate(records) {
+  return [...records].sort((a, b) => {
+    const left = galleryDateParts(a?.date)?.date || "";
+    const right = galleryDateParts(b?.date)?.date || "";
+    return right.localeCompare(left) || String(a?.id || "").localeCompare(String(b?.id || ""));
+  });
+}
+
+export function filterGalleryRecords(records, filters = {}) {
+  const year = String(filters.year || "");
+  const month = String(filters.month || "").padStart(2, "0");
+  const date = String(filters.date || "");
+  return records.filter((record) => {
+    const parts = galleryDateParts(record?.date);
+    if (date && parts?.date !== date) return false;
+    if (year && parts?.year !== year) return false;
+    if (month && parts?.month !== month) return false;
+    return true;
+  });
+}
