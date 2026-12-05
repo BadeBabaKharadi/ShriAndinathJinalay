@@ -169,7 +169,9 @@ describe("temple content platform security boundaries", () => {
 
   it("keeps CRUD restricted to supported collections and stable record IDs", async () => {
     const functions = await read("functions/temple-content-functions.cjs");
-    expect(functions).toContain("const ADMIN_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS))");
+    expect(functions).toContain(
+      "const ADMIN_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS))",
+    );
     expect(functions).toContain("const ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/");
     expect(functions).toContain("if (!ADMIN_COLLECTIONS.has(collectionName))");
     expect(functions).toContain("Only the public site settings document can be edited.");
