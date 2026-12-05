@@ -70,6 +70,11 @@ The Pages allowlist is maintained in `scripts/build-pages.mjs`. Route and page t
 | `js/gallery.js` | Used by both gallery experiences with page-specific data URL and image path | Retain |
 | `js/admin-7x9p2.js`, `js/booth-admin.js`, `js/october-event-admin.js`, `js/pratibha-admin-5h8k2.js` | Admin-only workflows | Retain pending full route-to-script trace |
 
+### Confirmed safe cleanup
+
+- `js/navigation.js` was a zero-byte file (`0` bytes) with no references from any HTML, script, test, or build configuration. The current shared navigation is loaded by `js/components.js`, with page-section selection handled there.
+- The empty placeholder is removed in the follow-up cleanup PR. No active navigation behavior or route is changed.
+
 ## JSON and migration inputs that must not be removed as a side effect
 
 - `data/temple-highlights.json` — fallback when Firestore memories are unavailable or empty.
