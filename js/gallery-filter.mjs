@@ -1,5 +1,5 @@
 export function galleryDateParts(value) {
-  const match = typeof value === "string" ? value.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/) : null;
+  const match = typeof value === "string" ? value.match(/^(\d{4})-(\d{2})-(\d{2})$/) : null;
   return match ? { year: match[1], month: match[2], date: value } : null;
 }
 
