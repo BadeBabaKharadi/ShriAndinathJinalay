@@ -28,7 +28,12 @@ const validRecords = {
   },
   jainQuotes: { text: "अहिंसा परमो धर्मः" },
   jainCalendar: { date: "2026-12-05", hindiDate: "एकादशी" },
-  templeGallery: { title: "मंदिर दर्शन", subtitle: "मुख्य मंदिर", date: "2026-12-05", fileName: "mandir.jpg" },
+  templeGallery: {
+    title: "मंदिर दर्शन",
+    subtitle: "मुख्य मंदिर",
+    date: "2026-12-05",
+    fileName: "mandir.jpg",
+  },
   templeSiteSettings: {
     defaultSchedule: [{ title: "अभिषेक", startTime: "07:20" }],
     site: { title: "श्री आदिनाथ जिनालय" },
@@ -91,10 +96,15 @@ describe("Temple Admin pre-save validation", () => {
   });
 
   it("requires gallery title and event date before upload", () => {
-    expect(validateTempleContent("templeGallery", { fileName: "photo.jpg" }))
-      .toContain("शीर्षक");
-    expect(validateTempleContent("templeGallery", { title: "दर्शन", fileName: "photo.jpg" }))
-      .toContain("तारीख");
+    expect(
+      validateTempleContent("templeGallery", { fileName: "photo.jpg" }),
+    ).toContain("शीर्षक");
+    expect(
+      validateTempleContent("templeGallery", {
+        title: "दर्शन",
+        fileName: "photo.jpg",
+      }),
+    ).toContain("तारीख");
     expect(validateTempleContent("templeGallery", {
       title: "दर्शन", date: "2026-12-05", fileName: "photo.jpg",
     })).toBeNull();
