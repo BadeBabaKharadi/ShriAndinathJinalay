@@ -578,8 +578,8 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         renderStructuredEditor({ status: "published" });
         syncDeleteButton();
         await refreshRecords();
-        finishUploadProgress(savedCount + " तस्वीरें सफलतापूर्वक गैलरी में जोड़ दी गईं।");
-        setStatus(savedCount + " तस्वीरें समान शीर्षक, उपशीर्षक और तारीख के साथ गैलरी में प्रकाशित हुईं।");
+        finishUploadProgress(batchSavedCount + " तस्वीरें सफलतापूर्वक गैलरी में जोड़ दी गईं।");
+        setStatus(batchSavedCount + " तस्वीरें समान शीर्षक, उपशीर्षक और तारीख के साथ गैलरी में प्रकाशित हुईं।");
         return;
       }
       if (files.length > 1) throw new Error("एक साथ कई तस्वीरें केवल गैलरी में जोड़ी जा सकती हैं।");
