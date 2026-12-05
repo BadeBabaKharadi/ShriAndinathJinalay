@@ -244,3 +244,10 @@
     }
 
 }   
+
+/* Date filters for the temple gallery */
+.gallery-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; padding: 16px; border: 1px solid rgba(200, 155, 60, 0.35); border-radius: 14px; background: #fffaf1; }
+.gallery-filters label { display: grid; gap: 6px; color: #6E1A14; font-size: 14px; font-weight: 700; }
+.gallery-filters select, .gallery-filters input { min-width: 0; width: 100%; padding: 10px; border: 1px solid #d8c6a8; border-radius: 8px; background: #fff; color: #38271c; font: inherit; }
+.gallery-filters :focus-visible { outline: 3px solid #b17a2a; outline-offset: 2px; }
+@media (max-width: 600px) { .gallery-filters { grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; padding: 12px; } }
