@@ -113,7 +113,7 @@ async function invoke(name, data = {}) {
 
 const EDITOR_SCHEMAS = {
   templeMemories: {
-    fields: [["date","तिथि / तारीख","date"],["tithi","हिंदी तिथि"],["title","शीर्षक"],["status","स्थिति","status"],["order","क्रम","number"]],
+    fields: [["date","तिथि / तारीख","date"],["dateLabel","दिखाई जाने वाली तारीख"],["tithi","हिंदी तिथि"],["subtitle","वैकल्पिक उपशीर्षक"],["title","शीर्षक"],["status","स्थिति","status"],["order","क्रम","number"]],
     lists: [["entries","स्मृति विवरण", [["title","शीर्षक"],["description","विवरण"]]]],
   },
   templeSchedules: {
@@ -197,8 +197,9 @@ function renderStructuredEditor(record = {}) {
     const section = document.createElement("section"); section.className = "repeatable-section";
     const title = document.createElement("h4"); title.textContent = label; section.append(title);
     const rows = document.createElement("div"); rows.dataset.list = name;
-    const addRow = (item = {}) => {
+    const addRow = (item = {}, originalIndex = null) => {
       const row = document.createElement("div"); row.className = "repeatable-row";
+      row.dataset.originalIndex = originalIndex == null ? "" : String(originalIndex);
       for (const [key, captionText, type = "text"] of columns) {
         const wrap = document.createElement("div"); const caption = document.createElement("label");
         caption.textContent = captionText;
@@ -211,7 +212,7 @@ function renderStructuredEditor(record = {}) {
       remove.textContent = "यह पंक्ति हटाएँ"; remove.addEventListener("click", () => { rows.dataset.touched = "true"; row.remove(); }); row.append(remove);
       rows.append(row);
     };
-    (Array.isArray(record[name]) ? record[name] : []).forEach(addRow);
+    (Array.isArray(record[name]) ? record[name] : []).forEach((item, index) => addRow(item, index));
     const add = document.createElement("button"); add.type = "button"; add.className = "secondary";
     add.textContent = "+ पंक्ति जोड़ें"; add.addEventListener("click", () => { rows.dataset.touched = "true"; addRow(); });
     section.append(rows, add); root.append(section);
@@ -229,12 +230,21 @@ function collectStructuredContent(base = {}) {
   $("structured-fields").querySelectorAll("[data-list]").forEach((list) => {
     if (list.dataset.touched !== "true") return;
     const rows = [...list.querySelectorAll(".repeatable-row")];
+    const existingItems = Array.isArray(content[list.dataset.list])
+      ? content[list.dataset.list]
+      : [];
     content[list.dataset.list] = rows.map((row) => {
-      const item = {};
+      const originalIndex = row.dataset.originalIndex === ""
+        ? -1
+        : Number(row.dataset.originalIndex);
+      const item = originalIndex >= 0
+        ? structuredClone(existingItems[originalIndex] || {})
+        : {};
       row.querySelectorAll("[data-key]").forEach((input) => {
         let value = input.value;
         if (input.type === "number" && value !== "") value = Number(value);
-        if (value !== "") item[input.dataset.key] = value;
+        if (value === "") delete item[input.dataset.key];
+        else item[input.dataset.key] = value;
       });
       return item;
     });
