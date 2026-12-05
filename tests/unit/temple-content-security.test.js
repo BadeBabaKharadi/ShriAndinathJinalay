@@ -62,12 +62,16 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain('["description","घोषणा विवरण","textarea"]');
     expect(script).toContain('["imageAlt","तस्वीर का वैकल्पिक विवरण"]');
     expect(script).toContain("sortGalleryByDate");
-    expect(script).toContain('["title","शीर्षक"],["subtitle","उपशीर्षक"],["date","तारीख","date"]');
+    expect(script).toContain(
+      '["title","शीर्षक"],["subtitle","उपशीर्षक"],["date","तारीख","date"]',
+    );
     expect(script).toContain('const files = [...$("media-file").files]');
     expect(script).toContain("for (let index = 0; index < files.length; index += 1)");
     expect(script).toContain('collection: "templeGallery", id, content');
     expect(script).toContain("status: statusValue");
-    expect(page).toContain('id="media-file" type="file" accept="image/jpeg,image/png,image/webp" multiple');
+    expect(page).toContain(
+      'id="media-file" type="file" accept="image/jpeg,image/png,image/webp" multiple',
+    );
     expect(page).toContain("सभी तस्वीरों पर ऊपर भरा शीर्षक, उपशीर्षक और तारीख लागू होगी");
     expect(script).not.toContain('["fileName","फ़ाइल नाम"]');
     expect(script).not.toContain('["imageUrl","तस्वीर URL"]');
