@@ -639,7 +639,13 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       setStatus("तस्वीर अपलोड हुई; URL रिकॉर्ड में जोड़ दिया गया है। रिकॉर्ड सहेजना न भूलें।");
     } catch (error) {
       if (uploadStarted && !["error", "cancelled"].includes($("upload-progress").dataset.state)) {
-        finishUploadProgress("तस्वीर की प्रोसेसिंग पूरी नहीं हो सकी: " + (error.message || "अज्ञात त्रुटि"), "error");
+        const cancelled = error.code === "storage/canceled";
+        finishUploadProgress(
+          cancelled
+            ? "अपलोड रद्द कर दिया गया। आप फिर से कोशिश कर सकते हैं।"
+            : "तस्वीर की प्रोसेसिंग पूरी नहीं हो सकी: " + (error.message || "अज्ञात त्रुटि"),
+          cancelled ? "cancelled" : "error",
+        );
       }
       const partialBatch = batchTotal > 0 && batchSavedCount > 0
         ? batchSavedCount + " / " + batchTotal + " तस्वीरें पहले ही सुरक्षित हो चुकी हैं। "
