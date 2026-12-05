@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Legacy order values are ignored; dates always determine display order.
         galleryData = sortGalleryByDate(galleryData);
         if (yearFilter) {
-            const years = [...new Set(galleryData.map((item) => String(item.date || "").slice(0, 4)).filter((year) => /^\\d{4}$/.test(year)))].sort().reverse();
+            const years = [...new Set(galleryData.map((item) => String(item.date || "").slice(0, 4)).filter((year) => /^\d{4}$/.test(year)))].sort().reverse();
             years.forEach((year) => {
                 const option = document.createElement("option");
                 option.value = year;
