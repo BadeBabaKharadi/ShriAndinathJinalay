@@ -158,6 +158,37 @@ test("validates schedule times and inclusive date ranges", () => {
   );
 });
 
+test("validates and respects explicit schedule item ordering", () => {
+  const ordered = resolveDailySchedule({
+    date: "2026-12-03",
+    defaultSchedule: [
+      { id: "second", title: "शांतिधारा", startTime: "07:20", order: 2 },
+      { id: "first", title: "अभिषेक", startTime: "07:40", order: 1 },
+    ],
+  });
+  assert.deepEqual(
+    ordered.items.map((item) => item.id),
+    ["first", "second"],
+  );
+  assert.throws(
+    () =>
+      validateSchedule({
+        id: "bad-order",
+        date: "2026-12-03",
+        items: [{ title: "अभिषेक", startTime: "07:20", order: -1 }],
+      }),
+    /order must be a non-negative number/,
+  );
+  const domain = require("../temple-content-domain.cjs");
+  assert.throws(
+    () =>
+      domain.validateSiteSettings({
+        defaultSchedule: [{ title: "अभिषेक", startTime: "07:20", order: -1 }],
+      }),
+    /order must be a non-negative number/,
+  );
+});
+
 test("validates optional announcement image URL field", () => {
   assert.equal(
     validateAnnouncement({
