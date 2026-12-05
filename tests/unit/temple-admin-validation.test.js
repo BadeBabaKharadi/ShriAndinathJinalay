@@ -148,6 +148,26 @@ describe("Temple Admin pre-save validation", () => {
     ).toContain("HH:mm");
   });
 
+  it("enforces server-side text limits and calendar field types", () => {
+    expect(
+      validateTempleContent("templeMemories", {
+        date: "2026-12-05",
+        tithi: "अ".repeat(181),
+        entries: [{ title: "पूजा", description: "विवरण" }],
+      }),
+    ).toContain("हिंदी तिथि");
+    expect(
+      validateTempleContent("jainQuotes", { text: "अ".repeat(801) }),
+    ).toContain("सुविचार");
+    expect(
+      validateTempleContent("jainCalendar", {
+        date: "2026-12-05",
+        hindiDate: "एकादशी",
+        special: 42,
+      }),
+    ).toContain("पाठ");
+  });
+
   it("runs validation on the final merged payload before calling the save API", async () => {
     const script = await read("js/temple-admin.js");
     const validationIndex = script.indexOf(
