@@ -130,8 +130,12 @@ describe("Temple Admin pre-save validation", () => {
     async () => {
       const script = await read("js/temple-admin.js");
       expect(script).toContain("caption.htmlFor = input.id");
-      expect(script).toContain('"field-" + name + "-" + rowNumber + "-" + key');
-      expect(script).toContain('rows.dataset.nextRowId = String(rowNumber)');
+      expect(script).toContain(
+        '"field-" + name + "-" + rowNumber + "-" + key',
+      );
+      expect(script).toContain(
+        "rows.dataset.nextRowId = String(rowNumber)",
+      );
       expect(script).toContain(
         'remove.setAttribute("aria-label", label + " की पंक्ति " + rowNumber + " हटाएँ")',
       );
