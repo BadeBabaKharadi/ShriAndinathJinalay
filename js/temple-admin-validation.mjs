@@ -44,6 +44,10 @@ function validateRows(
     if (!requireDescription && !/^([01]\d|2[0-3]):[0-5]\d$/.test(row.startTime || "")) {
       return label + " की पंक्ति " + (index + 1) + " का समय HH:mm में भरें।";
     }
+    if (row.order != null && row.order !== "" &&
+        (!Number.isFinite(Number(row.order)) || Number(row.order) < 0)) {
+      return label + " की पंक्ति " + (index + 1) + " का क्रम शून्य या उससे बड़ी संख्या होना चाहिए।";
+    }
   }
   return null;
 }

@@ -122,6 +122,10 @@ function validateSchedule(record) {
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.startTime || "")) {
       throw new TypeError("items[" + index + "].startTime must use HH:mm");
     }
+    if (item.order != null && item.order !== "" &&
+        (!Number.isFinite(Number(item.order)) || Number(item.order) < 0)) {
+      throw new TypeError("items[" + index + "].order must be a non-negative number");
+    }
   });
   return true;
 }
@@ -200,6 +204,10 @@ function validateSiteSettings(record) {
     requireText(item.title, "defaultSchedule[" + index + "].title", 180);
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.startTime || "")) {
       throw new TypeError("defaultSchedule[" + index + "].startTime must use HH:mm");
+    }
+    if (item.order != null && item.order !== "" &&
+        (!Number.isFinite(Number(item.order)) || Number(item.order) < 0)) {
+      throw new TypeError("defaultSchedule[" + index + "].order must be a non-negative number");
     }
   });
   if (record.site != null && (typeof record.site !== "object" || Array.isArray(record.site))) {

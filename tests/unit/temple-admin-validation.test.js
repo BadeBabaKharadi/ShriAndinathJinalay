@@ -73,6 +73,23 @@ describe("Temple Admin pre-save validation", () => {
     ).toContain("HH:mm");
   });
 
+  it("validates optional non-negative order values on schedule rows", async () => {
+    expect(
+      validateTempleContent("templeSchedules", {
+        ...validRecords.templeSchedules,
+        items: [{ title: "अभिषेक", startTime: "07:20", order: 2 }],
+      }),
+    ).toBeNull();
+    expect(
+      validateTempleContent("templeSchedules", {
+        ...validRecords.templeSchedules,
+        items: [{ title: "अभिषेक", startTime: "07:20", order: -1 }],
+      }),
+    ).toContain("क्रम");
+    const script = await read("js/temple-admin.js");
+    expect(script).toContain('["order","प्रदर्शन क्रम","number"]');
+  });
+
   it("rejects unsafe URLs, excessive text and negative ordering", () => {
     expect(
       validateTempleContent("templeAnnouncements", {
