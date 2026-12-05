@@ -148,4 +148,54 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain("TEMPLE_ID");
     expect(script).toContain("disabled");
   });
+
+  it("guards every callable CRUD operation with tenant-scoped admin authorization", async () => {
+    const functions = await read("functions/temple-content-functions.cjs");
+    const handlers = [
+      "async function getTempleAdminContentHandler(request)",
+      "async function saveTempleContentHandler(request)",
+      "async function deleteTempleContentHandler(request)",
+    ];
+    for (const handler of handlers) {
+      const start = functions.indexOf(handler);
+      expect(start).toBeGreaterThan(-1);
+      const next = functions.indexOf(
+        "\nasync function ",
+        start + handler.length,
+      );
+      const body = functions.slice(
+        start,
+        next === -1 ? functions.length : next,
+      );
+      expect(body).toContain("requireTempleAdmin(request)");
+    }
+    expect(functions).toContain("token.templeAdmin !== true");
+    expect(functions).toContain("token.templeId !== TEMPLE_ID");
+  });
+
+  it("keeps CRUD restricted to supported collections and stable record IDs", async () => {
+    const functions = await read("functions/temple-content-functions.cjs");
+    expect(functions).toContain(
+      "const ADMIN_COLLECTIONS = new Set(Object.values(domain.COLLECTIONS))",
+    );
+    expect(functions).toContain(
+      "const ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/",
+    );
+    expect(functions).toContain("if (!ADMIN_COLLECTIONS.has(collectionName))");
+    expect(functions).toContain(
+      "Only the public site settings document can be edited.",
+    );
+    expect(functions).toContain('if (id !== "public")');
+  });
+
+  it("preserves existing nested content on edits and uses soft deletion", async () => {
+    const functions = await read("functions/temple-content-functions.cjs");
+    expect(functions).toContain("const safeContent = { ...content }");
+    expect(functions).toContain("transaction.set(ref, {");
+    expect(functions).toContain("}, { merge: true })");
+    expect(functions).toContain('status: "deleted"');
+    expect(functions).toContain("deletedAt: FieldValue.serverTimestamp()");
+    expect(functions).toContain("deletedBy: actorUid");
+    expect(functions).not.toContain("await ref.delete(");
+  });
 });
