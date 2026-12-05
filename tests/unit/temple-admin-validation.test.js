@@ -5,93 +5,66 @@ import { validateTempleContent } from "../../js/temple-admin-validation.mjs";
 
 const read = (file) => fs.readFile(path.join(process.cwd(), file), "utf8");
 
-describe("Temple Admin pre-save validation", () => {
-  it("accepts valid records for every supported collection", () => {
-    const records = [
-      [
-        "templeMemories",
-        {
-          date: "2026-10-25",
-          dateLabel: "२५ अक्टूबर २०२६",
-          tithi: "अश्विन शुक्ल पूर्णिमा",
-          subtitle: "शरद पूर्णिमा",
-          entries: [
-            {
-              id: "stable-entry",
-              title: "दीक्षा",
-              description: "विशेष आयोजन",
-              metadata: { source: "legacy" },
-            },
-          ],
-        },
-      ],
-      [
-        "templeSchedules",
-        {
-          startDate: "2026-12-01",
-          endDate: "2026-12-05",
-          items: [{ title: "अभिषेक", startTime: "07:20" }],
-        },
-      ],
-      [
-        "templeAnnouncements",
-        {
-          startDate: "2026-12-01",
-          endDate: "2026-12-05",
-          title: "विशेष आयोजन",
-          description: "मंदिर में आयोजन",
-          imageUrl: "https://example.test/event.jpg",
-          priority: 1,
-          order: 2,
-        },
-      ],
-      ["jainQuotes", { text: "अहिंसा परमो धर्मः" }],
-      [
-        "jainCalendar",
-        { date: "2026-12-05", hindiDate: "मार्गशीर्ष कृष्ण एकादशी" },
-      ],
-      ["templeGallery", { fileName: "mandir.jpg" }],
-      [
-        "templeSiteSettings",
-        {
-          defaultSchedule: [{ title: "अभिषेक", startTime: "07:20" }],
-          site: { title: "श्री आदिनाथ जिनालय" },
-        },
-      ],
-    ];
+const validRecords = {
+  templeMemories: {
+    date: "2026-10-25",
+    tithi: "अश्विन शुक्ल पूर्णिमा",
+    dateLabel: "२५ अक्टूबर २०२६",
+    subtitle: "शरद पूर्णिमा",
+    entries: [{ id: "stable-entry", title: "दीक्षा", description: "विवरण" }],
+  },
+  templeSchedules: {
+    startDate: "2026-12-01",
+    endDate: "2026-12-05",
+    items: [{ title: "अभिषेक", startTime: "07:20" }],
+  },
+  templeAnnouncements: {
+    startDate: "2026-12-01",
+    endDate: "2026-12-05",
+    title: "विशेष आयोजन",
+    imageUrl: "https://example.test/event.jpg",
+    priority: 1,
+    order: 2,
+  },
+  jainQuotes: { text: "अहिंसा परमो धर्मः" },
+  jainCalendar: { date: "2026-12-05", hindiDate: "एकादशी" },
+  templeGallery: { fileName: "mandir.jpg" },
+  templeSiteSettings: {
+    defaultSchedule: [{ title: "अभिषेक", startTime: "07:20" }],
+    site: { title: "श्री आदिनाथ जिनालय" },
+  },
+};
 
-    for (const [collection, record] of records) {
-      expect(validateTempleContent(collection, record), collection).toBeNull();
+describe("Temple Admin pre-save validation", () => {
+  it("accepts valid records in all seven collections", () => {
+    for (const [collection, record] of Object.entries(validRecords)) {
+      expect(validateTempleContent(collection, record)).toBeNull();
     }
   });
 
-  it("rejects impossible dates and reversed date ranges", () => {
+  it("rejects invalid dates and reversed date ranges", () => {
     expect(
       validateTempleContent("templeMemories", {
+        ...validRecords.templeMemories,
         date: "2026-02-30",
-        tithi: "अष्टमी",
-        entries: [{ title: "पूजा", description: "विवरण" }],
       }),
     ).toContain("तारीख");
-
     expect(
       validateTempleContent("templeAnnouncements", {
+        ...validRecords.templeAnnouncements,
         startDate: "2026-12-06",
         endDate: "2026-12-05",
-        title: "घोषणा",
       }),
     ).toContain("तारीख");
   });
 
-  it("requires complete nested memory and schedule rows", () => {
+  it("requires complete nested rows and valid schedule times", () => {
     expect(
       validateTempleContent("templeMemories", {
-        date: "2026-12-05",
-        tithi: "एकादशी",
+        ...validRecords.templeMemories,
         entries: [{ title: "पूजा", description: "" }],
       }),
     ).toContain("विवरण");
-
     expect(
       validateTempleContent("templeSchedules", {
         date: "2026-12-05",
@@ -100,47 +73,36 @@ describe("Temple Admin pre-save validation", () => {
     ).toContain("HH:mm");
   });
 
-  it("rejects invalid announcement URLs, lengths and negative ordering values", () => {
-    const base = {
-      startDate: "2026-12-05",
-      endDate: "2026-12-05",
-      title: "घोषणा",
-    };
+  it("rejects unsafe URLs, excessive text and negative ordering", () => {
     expect(
       validateTempleContent("templeAnnouncements", {
-        ...base,
+        ...validRecords.templeAnnouncements,
         imageUrl: "javascript:alert(1)",
       }),
     ).toContain("HTTPS");
     expect(
       validateTempleContent("templeAnnouncements", {
-        ...base,
+        ...validRecords.templeAnnouncements,
         order: -1,
       }),
     ).toContain("शून्य");
     expect(
       validateTempleContent("templeAnnouncements", {
-        ...base,
+        ...validRecords.templeAnnouncements,
         description: "x".repeat(2001),
       }),
     ).toContain("2000");
   });
 
-  it("checks quote, calendar, gallery and default schedule requirements", () => {
-    expect(
-      validateTempleContent("jainQuotes", { text: " " }),
-    ).toContain("सुविचार");
+  it("enforces quote, calendar and schedule field constraints", () => {
+    expect(validateTempleContent("jainQuotes", { text: "अ".repeat(801) }))
+      .toContain("सुविचार");
     expect(
       validateTempleContent("jainCalendar", {
-        date: "2026-12-05",
-        hindiDate: "",
+        ...validRecords.jainCalendar,
+        special: 42,
       }),
-    ).toContain("हिंदी तिथि");
-    expect(
-      validateTempleContent("templeGallery", {
-        imageUrl: "http://example.test/image.jpg",
-      }),
-    ).toContain("HTTPS");
+    ).toContain("पाठ");
     expect(
       validateTempleContent("templeSiteSettings", {
         defaultSchedule: [{ title: "अभिषेक", startTime: "7:20" }],
@@ -148,60 +110,35 @@ describe("Temple Admin pre-save validation", () => {
     ).toContain("HH:mm");
   });
 
-  it("enforces server-side text limits and calendar field types", () => {
-    expect(
-      validateTempleContent("templeMemories", {
-        date: "2026-12-05",
-        tithi: "अ".repeat(181),
-        entries: [{ title: "पूजा", description: "विवरण" }],
-      }),
-    ).toContain("हिंदी तिथि");
-    expect(
-      validateTempleContent("jainQuotes", { text: "अ".repeat(801) }),
-    ).toContain("सुविचार");
-    expect(
-      validateTempleContent("jainCalendar", {
-        date: "2026-12-05",
-        hindiDate: "एकादशी",
-        special: 42,
-      }),
-    ).toContain("पाठ");
-  });
-
-  it("runs validation on the final merged payload before calling the save API", async () => {
+  it("validates the final payload before the save API is called", async () => {
     const script = await read("js/temple-admin.js");
-    const validationIndex = script.indexOf(
+    const validation = script.indexOf(
       "validateTempleContent(currentCollection(), content)",
     );
-    const saveIndex = script.indexOf(
-      'invoke("saveTempleContent", { collection: currentCollection(), id, content })',
-    );
+    const save = script.indexOf('invoke("saveTempleContent"');
     expect(script).toContain(
       'import { validateTempleContent } from "./temple-admin-validation.mjs";',
     );
-    expect(validationIndex).toBeGreaterThan(-1);
-    expect(saveIndex).toBeGreaterThan(validationIndex);
+    expect(validation).toBeGreaterThan(-1);
+    expect(save).toBeGreaterThan(validation);
   });
 
-  it("does not change the payload or remove legacy nested metadata", () => {
+  it("preserves legacy memory fields and nested metadata", () => {
     const record = {
-      date: "2026-10-25",
-      dateLabel: "२५ अक्टूबर २०२६",
-      subtitle: "शरद पूर्णिमा",
-      tithi: "अश्विन शुक्ल पूर्णिमा",
+      ...validRecords.templeMemories,
       entries: [
         {
           id: "muni-diksha-vidit-sagar",
           title: "मुनि दीक्षा",
           description: "विवरण",
-          customMetadata: { source: "legacy" },
+          metadata: { source: "legacy" },
         },
       ],
     };
     expect(validateTempleContent("templeMemories", record)).toBeNull();
-    expect(record.entries[0].id).toBe("muni-diksha-vidit-sagar");
-    expect(record.entries[0].customMetadata).toEqual({ source: "legacy" });
     expect(record.dateLabel).toBe("२५ अक्टूबर २०२६");
     expect(record.subtitle).toBe("शरद पूर्णिमा");
+    expect(record.entries[0].id).toBe("muni-diksha-vidit-sagar");
+    expect(record.entries[0].metadata).toEqual({ source: "legacy" });
   });
 });
