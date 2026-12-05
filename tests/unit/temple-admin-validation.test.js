@@ -125,7 +125,9 @@ describe("Temple Admin pre-save validation", () => {
     expect(save).toBeGreaterThan(validation);
   });
 
-  it("associates repeatable row labels and accessible remove actions", async () => {
+  it(
+    "associates repeatable row labels and accessible remove actions",
+    async () => {
     const script = await read("js/temple-admin.js");
     expect(script).toContain("caption.htmlFor = input.id");
     expect(script).toContain('"field-" + name + "-" + rowNumber + "-" + key');
