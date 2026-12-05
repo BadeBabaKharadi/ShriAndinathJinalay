@@ -98,7 +98,7 @@ export function validateTempleContent(collection, record = {}) {
           (typeof record.site !== "object" || Array.isArray(record.site))) {
         return "वेबसाइट सेटिंग का प्रारूप सही नहीं है।";
       }
-      return validateImageUrl(record.site?.heroImageUrl, "मुख्य तस्वीर");
+      return null;
     }
     default:
       return null;
