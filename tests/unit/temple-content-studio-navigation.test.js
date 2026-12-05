@@ -62,5 +62,4 @@ describe("Content Studio navigation", () => {
     expect(legacyData).toContain('"id": "muni-diksha-vidit-sagar"');
     expect(legacyData).toContain('"id": "elak-diksha-vijit-sagar"');
   });
-
 });
