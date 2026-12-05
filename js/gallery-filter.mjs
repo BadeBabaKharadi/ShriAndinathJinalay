@@ -13,7 +13,8 @@ export function sortGalleryByDate(records) {
 
 export function filterGalleryRecords(records, filters = {}) {
   const year = String(filters.year || "");
-  const month = String(filters.month || "").padStart(2, "0");
+  const rawMonth = String(filters.month || "");
+  const month = rawMonth ? rawMonth.padStart(2, "0") : "";
   const date = String(filters.date || "");
   return records.filter((record) => {
     const parts = galleryDateParts(record?.date);
