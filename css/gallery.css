@@ -254,7 +254,7 @@
 .gallery-filter-toggle[aria-expanded="true"] { border-color: #9b6b28; background: #f7ead1; }
 .gallery-filter-count { display: inline-grid; min-width: 19px; height: 19px; place-items: center; border-radius: 50%; background: #6E1A14; color: #fff; font-size: 11px; }
 .gallery-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 0 0 20px; padding: 14px; border: 1px solid rgba(200, 155, 60, .35); border-radius: 14px; background: #fffaf1; }
-.gallery-filters[hidden] { display: none; }
+.gallery-filters[hidden], .gallery-filter-clear[hidden] { display: none; }
 .gallery-filters label { display: grid; gap: 5px; min-width: 145px; color: #6E1A14; font-size: 13px; font-weight: 700; }
 .gallery-filters :focus-visible, .gallery-toolbar :focus-visible { outline: 3px solid #b17a2a; outline-offset: 2px; }
 @media (max-width: 600px) {
