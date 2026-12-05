@@ -73,7 +73,7 @@ describe("Temple Admin pre-save validation", () => {
     ).toContain("HH:mm");
   });
 
-  it("validates optional non-negative order values on schedule rows", () => {
+  it("validates optional non-negative order values on schedule rows", async () => {
     expect(
       validateTempleContent("templeSchedules", {
         ...validRecords.templeSchedules,
