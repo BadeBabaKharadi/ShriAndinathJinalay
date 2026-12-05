@@ -28,7 +28,7 @@ describe("temple admin upload feedback", () => {
     expect(script).toContain("if (activeUploadTask)");
     expect(script).toContain("if (button.disabled) return;");
     expect(script).toContain("saveButton.disabled = true");
-    expect(script).toContain("saveButton.disabled = false");
+    expect(script).toContain('$("save-record").disabled = false;');
   });
 
   it("announces upload activity accessibly", async () => {
