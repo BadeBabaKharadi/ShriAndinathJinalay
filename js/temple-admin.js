@@ -244,6 +244,15 @@ function renderStructuredEditor(record = {}) {
     section.append(rows, add); root.append(section);
   }
   updateHeroPreview(record);
+  const galleryMode = currentCollection() === "templeGallery";
+  $("media-file").multiple = galleryMode;
+  $("media-file").value = "";
+  const mediaLabel = document.querySelector('label[for="media-file"]');
+  mediaLabel.textContent = galleryMode ? "तस्वीरें चुनें (एक या कई)" : "तस्वीर अपलोड करें";
+  $("gallery-upload-hint").hidden = !galleryMode;
+  $("upload-media").textContent = galleryMode
+    ? "तस्वीरें अपलोड करें और गैलरी में जोड़ें"
+    : "तस्वीर अपलोड करें और URL जोड़ें";
 }
 function collectStructuredContent(base = {}) {
   const content = structuredClone(base);
