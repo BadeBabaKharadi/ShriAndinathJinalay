@@ -20,7 +20,22 @@
       <p>मंदिर और जिनालय से जुड़ी तस्वीरें। यह चित्रदीर्घा चातुर्मास २०२६ की गैलरी से अलग है।</p>
     </header>
     <section class="gallery-container" aria-label="मंदिर के चित्र">
-      <div class="gallery-filters" aria-label="तस्वीरों को तारीख से छाँटें">
+      <div class="gallery-toolbar" aria-label="गैलरी विकल्प">
+        <label class="gallery-sort-control" for="gallery-sort">
+          <span>क्रम</span>
+          <select id="gallery-sort">
+            <option value="date-desc">नई तारीख पहले</option>
+            <option value="date-asc">पुरानी तारीख पहले</option>
+            <option value="title-asc">शीर्षक (अ–ह)</option>
+          </select>
+        </label>
+        <button id="gallery-filter-toggle" class="gallery-filter-toggle" type="button"
+          aria-expanded="false" aria-controls="gallery-filter-panel">
+          <span aria-hidden="true">☷</span> फ़िल्टर
+          <span id="gallery-active-filter-count" class="gallery-filter-count" aria-live="polite"></span>
+        </button>
+      </div>
+      <div id="gallery-filter-panel" class="gallery-filters" aria-label="तस्वीरों को तारीख से छाँटें" hidden>
         <label>वर्ष
           <select id="gallery-filter-year"><option value="">सभी वर्ष</option></select>
         </label>
@@ -33,6 +48,7 @@
           </select>
         </label>
         <label>तारीख<input id="gallery-filter-date" type="date"></label>
+        <button id="gallery-filter-clear" class="gallery-filter-clear" type="button" hidden>फ़िल्टर हटाएँ</button>
       </div>
       <div id="gallery-grid" class="gallery-grid"></div>
       <div id="gallery-loader" class="gallery-loader" role="status">चित्र लोड हो रहे हैं…</div>
