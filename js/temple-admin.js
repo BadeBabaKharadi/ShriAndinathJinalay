@@ -2,6 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebas
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-functions.js";
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
+import { validateTempleContent } from "./temple-admin-validation.mjs";
 
 const $ = (id) => document.getElementById(id);
 const config = window.TEMPLE_FIREBASE_CONFIG;
@@ -494,6 +495,8 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
         baseContent = JSON.parse($("record-json").value);
       }
       const content = collectStructuredContent(baseContent);
+      const validationMessage = validateTempleContent(currentCollection(), content);
+      if (validationMessage) throw new Error(validationMessage);
       delete content.createdAt;
       delete content.updatedAt;
       await invoke("saveTempleContent", { collection: currentCollection(), id, content });
