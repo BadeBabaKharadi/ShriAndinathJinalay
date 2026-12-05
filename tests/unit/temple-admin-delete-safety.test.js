@@ -24,7 +24,9 @@ describe("temple admin delete selection safety", () => {
   it("keeps the delete action disabled until an existing record is selected", async () => {
     const script = await read("js/temple-admin.js");
     const page = await read("admin-8f3c2a91d6b74e05.html");
-    expect(page).toContain('id="delete-record" type="button" class="danger" disabled');
+    expect(page).toContain(
+      'id="delete-record" type="button" class="danger" disabled',
+    );
     expect(script).toContain("function syncDeleteButton()");
     expect(script).toContain("canDeleteTempleRecord(selectedRecord, id)");
     expect(script).toContain('setBusy(button, true, "हटाया जा रहा है…")');
