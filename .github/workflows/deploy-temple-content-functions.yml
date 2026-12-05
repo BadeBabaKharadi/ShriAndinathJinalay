@@ -1,0 +1,70 @@
+name: Deploy Temple Content Functions
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "functions/temple-content-functions.cjs"
+      - "functions/temple-content-domain.cjs"
+      - "functions/config.js"
+      - "functions/index.js"
+      - "functions/package.json"
+      - "functions/package-lock.json"
+      - ".github/workflows/deploy-temple-content-functions.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-functions-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test temple content functions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      - name: Install Functions dependencies
+        working-directory: functions
+        run: npm ci
+      - name: Run Functions tests
+        working-directory: functions
+        run: npm test
+
+  deploy:
+    name: Deploy temple content callables
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Verify Firebase CI token
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: test -n "$FIREBASE_TOKEN"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Functions dependencies
+        working-directory: functions
+        run: npm ci
+      - name: Deploy only temple content callables
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          FIRESTORE_DATABASE_ID: jcp-firestore-db-001
+          FUNCTIONS_REGION: asia-south1
+          TEMPLE_ID: badebaba-kharadi
+        run: |
+          npx --yes firebase-tools@latest deploy \
+            --project jain-community-platform \
+            --only functions:getTempleHomeContent,functions:getTempleAdminContent,functions:saveTempleContent,functions:deleteTempleContent
