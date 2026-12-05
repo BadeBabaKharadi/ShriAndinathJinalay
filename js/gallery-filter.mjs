@@ -1,6 +1,6 @@
 export function galleryDateParts(value) {
   const match = typeof value === "string" ? value.match(/^(\d{4})-(\d{2})-(\d{2})$/) : null;
-  return match ? { year: match[1], month: match[2], date: value } : null;
+  return match ? { year: match[1], month: match[2], date: match[0].slice(0, 10) } : null;
 }
 
 export function sortGalleryRecords(records, sortMode = "date-desc") {
