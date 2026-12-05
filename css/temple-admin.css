@@ -37,9 +37,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .advanced-editor summary { cursor: pointer; color: var(--brown); font-weight: 700; }
 .upload-progress { margin-top: .9rem; padding: .9rem; border: 1px solid #ead9bd; border-radius: .75rem; background: #fff8ec; }
 .upload-progress progress { display: block; width: 100%; height: 1rem; margin-top: .7rem; accent-color: #70401e; }
-.upload-progress[data-state="uploading"] progress { animation: progress-pulse 1.2s ease-in-out infinite; }
+.upload-progress[data-state="uploading"] progress,
+.upload-progress[data-state="processing"] progress { animation: progress-pulse 1.2s ease-in-out infinite; }
+.upload-progress[data-state="processing"] .progress-heading span::after {
+  content: " ⏳";
+  display: inline-block;
+  animation: progress-pulse 1.2s ease-in-out infinite;
+}
 .upload-progress[data-state="complete"] { border-color: #83b58a; background: #f1faf1; }
-.upload-progress[data-state="error"] { border-color: #d99a91; background: #fff2f0; color: #9b2c20; }
+.upload-progress[data-state="error"],
+.upload-progress[data-state="cancelled"] { border-color: #d99a91; background: #fff2f0; color: #9b2c20; }
 @keyframes progress-pulse { 50% { opacity: .55; } }
 @media (max-width: 600px) {
   .section-heading, .progress-heading { align-items: stretch; flex-direction: column; }
