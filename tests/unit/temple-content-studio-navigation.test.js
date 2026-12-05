@@ -46,6 +46,7 @@ describe("Content Studio navigation", () => {
     expect(page).toContain('data-content-module="templeMemories"');
     expect(page).toContain('data-content-module="highlights"');
   });
+
   it("keeps legacy Highlights date fields editable", async () => {
     const script = await read("js/temple-admin.js");
     const legacyData = await read("data/temple-highlights.json");
