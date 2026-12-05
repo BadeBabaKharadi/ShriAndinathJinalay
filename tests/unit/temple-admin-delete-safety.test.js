@@ -21,15 +21,22 @@ describe("temple admin record identity", () => {
     expect(canDeleteTempleRecord(selected, 42)).toBe(false);
   });
 
-  it("generates a new opaque identifier automatically and never asks the admin to type one", async () => {
-    const script = await read("js/temple-admin.js");
-    const page = await read("admin-8f3c2a91d6b74e05.html");
-    expect(script).toContain('draftRecordId = crypto.randomUUID().replaceAll("-", "")');
-    expect(script).toContain('selectedRecord?.id || draftRecordId || crypto.randomUUID().replaceAll("-", "")');
-    expect(script).toContain('const id = selectedRecord?.id;');
-    expect(page).not.toContain('id="record-id"');
-    expect(page).not.toContain("रिकॉर्ड ID");
-  });
+  it(
+    "generates a new opaque identifier automatically and never asks the admin to type one",
+    async () => {
+      const script = await read("js/temple-admin.js");
+      const page = await read("admin-8f3c2a91d6b74e05.html");
+      expect(script).toContain(
+        'draftRecordId = crypto.randomUUID().replaceAll("-", "")',
+      );
+      expect(script).toContain(
+        'selectedRecord?.id || draftRecordId || crypto.randomUUID().replaceAll("-", "")',
+      );
+      expect(script).toContain('const id = selectedRecord?.id;');
+      expect(page).not.toContain('id="record-id"');
+      expect(page).not.toContain("रिकॉर्ड ID");
+    },
+  );
 
   it("keeps delete disabled until an existing record is selected and shows progress", async () => {
     const script = await read("js/temple-admin.js");
