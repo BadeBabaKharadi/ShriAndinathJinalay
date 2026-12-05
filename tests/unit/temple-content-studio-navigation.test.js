@@ -59,7 +59,9 @@ describe("Content Studio navigation", () => {
     const script = await read("js/temple-admin.js");
     const legacyData = await read("data/temple-highlights.json");
     expect(script).toContain("row.dataset.originalIndex");
-    expect(script).toContain("structuredClone(existingItems[originalIndex] || {})");
+    expect(script).toContain(
+      "structuredClone(existingItems[originalIndex] || {})",
+    );
     expect(legacyData).toContain('"id": "muni-diksha-vidit-sagar"');
     expect(legacyData).toContain('"id": "elak-diksha-vijit-sagar"');
   });
