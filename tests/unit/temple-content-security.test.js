@@ -163,7 +163,10 @@ describe("temple content platform security boundaries", () => {
         "\nasync function ",
         start + handler.length,
       );
-      const body = functions.slice(start, next === -1 ? functions.length : next);
+      const body = functions.slice(
+        start,
+        next === -1 ? functions.length : next,
+      );
       expect(body).toContain("requireTempleAdmin(request)");
     }
     expect(functions).toContain("token.templeAdmin !== true");
@@ -179,7 +182,9 @@ describe("temple content platform security boundaries", () => {
       "const ID_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/",
     );
     expect(functions).toContain("if (!ADMIN_COLLECTIONS.has(collectionName))");
-    expect(functions).toContain("Only the public site settings document can be edited.");
+    expect(functions).toContain(
+      "Only the public site settings document can be edited.",
+    );
     expect(functions).toContain('if (id !== "public")');
   });
 
