@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
+import fs from "node:fs/promises";
+import path from "node:path";
 import { validateTempleContent } from "../../js/temple-admin-validation.mjs";
+
+const read = (file) => fs.readFile(path.join(process.cwd(), file), "utf8");
 
 describe("Temple Admin pre-save validation", () => {
   it("accepts valid records for every supported collection", () => {
@@ -98,6 +102,21 @@ describe("Temple Admin pre-save validation", () => {
     expect(validateTempleContent("templeSiteSettings", {
       defaultSchedule: [{ title: "अभिषेक", startTime: "7:20" }],
     })).toContain("HH:mm");
+  });
+
+  it("runs validation on the final merged payload before calling the save API", async () => {
+    const script = await read("js/temple-admin.js");
+    const validationIndex = script.indexOf(
+      "validateTempleContent(currentCollection(), content)",
+    );
+    const saveIndex = script.indexOf(
+      'invoke("saveTempleContent", { collection: currentCollection(), id, content })',
+    );
+    expect(script).toContain(
+      'import { validateTempleContent } from "./temple-admin-validation.mjs";',
+    );
+    expect(validationIndex).toBeGreaterThan(-1);
+    expect(saveIndex).toBeGreaterThan(validationIndex);
   });
 
   it("does not change the payload or remove legacy nested metadata", () => {
