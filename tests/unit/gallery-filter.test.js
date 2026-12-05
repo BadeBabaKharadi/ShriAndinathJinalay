@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   filterGalleryRecords,
   sortGalleryByDate,
+  sortGalleryRecords,
 } from "../../js/gallery-filter.mjs";
 
 describe("gallery date helpers", () => {
@@ -15,6 +16,20 @@ describe("gallery date helpers", () => {
       "new",
       "old",
     ]);
+  });
+
+  it("supports visitor-selected ascending, descending and title sorting", () => {
+    const records = [
+      { id: "later", title: "ग", date: "2026-12-06" },
+      { id: "earlier", title: "अ", date: "2026-12-01" },
+      { id: "missing", title: "ब" },
+    ];
+    expect(sortGalleryRecords(records, "date-desc").map((item) => item.id))
+      .toEqual(["later", "earlier", "missing"]);
+    expect(sortGalleryRecords(records, "date-asc").map((item) => item.id))
+      .toEqual(["earlier", "later", "missing"]);
+    expect(sortGalleryRecords(records, "title-asc").map((item) => item.id))
+      .toEqual(["earlier", "missing", "later"]);
   });
 
   it("combines year, month and exact-date filters", () => {
