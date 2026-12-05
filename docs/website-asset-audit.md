@@ -41,9 +41,17 @@ The Pages allowlist is maintained in `scripts/build-pages.mjs`. Route and page t
 - `tests/unit/kshamawani-data.test.js`, `tests/unit/kshamawani-firebase.test.js`, and `tests/integration/pages.integration.test.js` explicitly assert these routes remain retired.
 - The protected `admin-7x9p2.html` route and registration records remain in use by admin tooling. Do not remove them as part of public-route retirement.
 
+### Orphaned Chowka page assets — candidate for retirement
+
+- `chowka.html` is absent from the repository and Pages allowlist.
+- No current HTML route references `js/chowka.js` or `css/chowka.css`; code search finds only the script's own dependency on `js/chowka-logic.js` and CSS selectors scoped to the retired Chowka page.
+- The Pages build currently copies the complete `js/` and `css/` directories, so these two files are shipped even though no current page loads them.
+- `js/chowka-logic.js` is imported by `tests/unit/chowka-logic.test.js`; keep it until the test-only domain logic is intentionally retired or moved to a non-runtime test helper.
+- These are strong orphan candidates, but this inventory-only PR does not delete them until external references and saved links have been checked.
+
 ### Stale specification reference
 
-- `SPEC.md` still lists `/chowka.html` as an existing public page.
+- `SPEC.md` previously listed `/chowka.html` as an existing public page.
 - No `chowka.html` route is present in the Pages build allowlist or current navigation; `tests/ui/chowka.spec.js` checks that Chowka content is absent from the two home pages.
 - This audit updates the current-route list in `SPEC.md`; it does not delete any page or data.
 
