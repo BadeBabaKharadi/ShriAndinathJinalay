@@ -143,7 +143,7 @@ const EDITOR_SCHEMAS = {
     fields: [["title","घोषणा शीर्षक"],["description","घोषणा विवरण","textarea"],["startDate","प्रारंभ तारीख","date"],["endDate","अंतिम तारीख","date"],["priority","प्राथमिकता","number"],["order","क्रम","number"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का वैकल्पिक विवरण"],["status","स्थिति","status"]],
   },
   jainQuotes: { fields: [["text","सुविचार","textarea"],["quote","वैकल्पिक उद्धरण","textarea"],["author","रचयिता"],["order","क्रम","number"],["status","स्थिति","status"]] },
-  jainCalendar: { fields: [["date","अंग्रेज़ी तारीख","date"],["hindiDate","हिंदी तिथि"],["special","पर्व / विशेष अवसर"],["order","क्रम","number"],["status","स्थिति","status"]] },
+  jainCalendar: { fields: [["date","अंग्रेज़ी तारीख","date"],["englishDate","दिखाई जाने वाली अंग्रेज़ी तारीख"],["hindiDate","हिंदी तिथि"],["special","पर्व / विशेष अवसर"],["specialType","पर्व का प्रकार"],["order","क्रम","number"],["status","स्थिति","status"]] },
   templeGallery: { fields: [["title","चित्र शीर्षक"],["subtitle","उपशीर्षक"],["date","तारीख","date"],["fileName","फ़ाइल नाम"],["imageUrl","तस्वीर URL"],["imageAlt","तस्वीर का वैकल्पिक विवरण"],["order","प्रदर्शन क्रम","number"],["status","स्थिति","status"]] },
   templeSiteSettings: {
     fields: [["status","स्थिति","status"],["site.title","वेबसाइट शीर्षक"],["site.description","वेबसाइट विवरण","textarea"],["site.heroImageUrl","मुख्य तस्वीर URL"],["site.heroImageAlt","तस्वीर का वैकल्पिक विवरण"],["site.heroImageCaption","तस्वीर का कैप्शन"]],
