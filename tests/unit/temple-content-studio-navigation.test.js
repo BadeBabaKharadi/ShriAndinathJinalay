@@ -19,12 +19,14 @@ describe("Content Studio navigation", () => {
     }
   });
 
-  it("labels module navigation and exposes Highlights as a compatible memories view", async () => {
+  it("labels modules and exposes the Highlights view", async () => {
     const page = await read("admin-8f3c2a91d6b74e05.html");
     expect(page).toContain('aria-label="सामग्री प्रबंधन मॉड्यूल"');
     expect(page).toContain('id="active-module-title"');
     expect(page).toContain('data-content-module="highlights"');
-    expect(page).not.toContain('data-content-module="highlights" aria-disabled="true"');
+    expect(page).not.toContain(
+      'data-content-module="highlights" aria-disabled="true"',
+    );
   });
 
   it("activates the selected module accessibly", async () => {
@@ -34,11 +36,13 @@ describe("Content Studio navigation", () => {
     expect(script).toContain('button.addEventListener("click"');
   });
 
-  it("routes Highlights to the existing memories collection without adding a parallel collection", async () => {
+  it("routes Highlights to the existing memories collection", async () => {
     const script = await read("js/temple-admin.js");
     const page = await read("admin-8f3c2a91d6b74e05.html");
     expect(script).toContain('highlights: "templeMemories"');
-    expect(script).toContain("CONTENT_MODULE_COLLECTIONS[moduleName] || moduleName");
+    expect(script).toContain(
+      "CONTENT_MODULE_COLLECTIONS[moduleName] || moduleName",
+    );
     expect(page).toContain('data-content-module="templeMemories"');
     expect(page).toContain('data-content-module="highlights"');
   });
