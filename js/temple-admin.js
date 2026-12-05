@@ -212,16 +212,21 @@ function renderStructuredEditor(record = {}) {
     const addRow = (item = {}, originalIndex = null) => {
       const row = document.createElement("div"); row.className = "repeatable-row";
       row.dataset.originalIndex = originalIndex == null ? "" : String(originalIndex);
+      const rowNumber = rows.children.length + 1;
       for (const [key, captionText, type = "text"] of columns) {
         const wrap = document.createElement("div"); const caption = document.createElement("label");
-        caption.textContent = captionText;
         const input = document.createElement(type === "textarea" ? "textarea" : "input");
+        input.id = "field-" + name + "-" + rowNumber + "-" + key;
+        caption.htmlFor = input.id;
+        caption.textContent = captionText;
         if (type !== "textarea") input.type = type;
         input.dataset.key = key; input.value = item[key] == null ? "" : String(item[key]);
         wrap.append(caption,input); row.append(wrap);
       }
       const remove = document.createElement("button"); remove.type = "button"; remove.className = "secondary";
-      remove.textContent = "यह पंक्ति हटाएँ"; remove.addEventListener("click", () => { rows.dataset.touched = "true"; row.remove(); }); row.append(remove);
+      remove.textContent = "यह पंक्ति हटाएँ";
+      remove.setAttribute("aria-label", label + " की पंक्ति " + rowNumber + " हटाएँ");
+      remove.addEventListener("click", () => { rows.dataset.touched = "true"; row.remove(); }); row.append(remove);
       rows.append(row);
     };
     (Array.isArray(record[name]) ? record[name] : []).forEach((item, index) => addRow(item, index));
