@@ -1,4 +1,7 @@
-const isText = (value) => typeof value === "string" && value.trim().length > 0;
+const isText = (value, maxLength = Infinity) =>
+  typeof value === "string" &&
+  value.trim().length > 0 &&
+  value.trim().length <= maxLength;
 
 function isIsoDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -20,17 +23,23 @@ function validateDateRange(record, label) {
   return null;
 }
 
-function validateRows(rows, label, requireDescription = false) {
+function validateRows(
+  rows,
+  label,
+  requireDescription = false,
+  titleMaxLength = 180,
+  descriptionMaxLength = 300,
+) {
   if (!Array.isArray(rows) || rows.length === 0) {
     return label + " में कम-से-कम एक पंक्ति जोड़ें।";
   }
   for (let index = 0; index < rows.length; index += 1) {
     const row = rows[index] || {};
-    if (!isText(row.title)) {
-      return label + " की पंक्ति " + (index + 1) + " का शीर्षक भरें।";
+    if (!isText(row.title, titleMaxLength)) {
+      return label + " की पंक्ति " + (index + 1) + " का शीर्षक सही भरें।";
     }
-    if (requireDescription && !isText(row.description)) {
-      return label + " की पंक्ति " + (index + 1) + " का विवरण भरें।";
+    if (requireDescription && !isText(row.description, descriptionMaxLength)) {
+      return label + " की पंक्ति " + (index + 1) + " का विवरण सही भरें।";
     }
     if (!requireDescription && !/^([01]\d|2[0-3]):[0-5]\d$/.test(row.startTime || "")) {
       return label + " की पंक्ति " + (index + 1) + " का समय HH:mm में भरें।";
@@ -51,8 +60,10 @@ export function validateTempleContent(collection, record = {}) {
   switch (collection) {
     case "templeMemories": {
       if (!isIsoDate(record.date)) return "सही तारीख चुनें।";
-      if (!isText(record.tithi || record.title)) return "हिंदी तिथि या शीर्षक भरें।";
-      return validateRows(record.entries, "स्मृति विवरण", true);
+      if (!isText(record.tithi || record.title, 180)) {
+        return "हिंदी तिथि या शीर्षक सही भरें।";
+      }
+      return validateRows(record.entries, "स्मृति विवरण", true, 120, 300);
     }
     case "templeSchedules": {
       const dateError = validateDateRange(record, "कार्यक्रम");
@@ -61,7 +72,7 @@ export function validateTempleContent(collection, record = {}) {
     case "templeAnnouncements": {
       const dateError = validateDateRange(record, "घोषणा");
       if (dateError) return dateError;
-      if (!isText(record.title)) return "घोषणा का शीर्षक भरें।";
+      if (!isText(record.title, 180)) return "घोषणा का शीर्षक सही भरें।";
       const imageError = validateImageUrl(record.imageUrl, "घोषणा");
       if (imageError) return imageError;
       for (const field of ["priority", "order"]) {
@@ -81,10 +92,16 @@ export function validateTempleContent(collection, record = {}) {
       return null;
     }
     case "jainQuotes":
-      return isText(record.text || record.quote) ? null : "सुविचार का पाठ भरें।";
+      return isText(record.text || record.quote, 800)
+        ? null
+        : "सुविचार का पाठ सही भरें।";
     case "jainCalendar":
       if (!isIsoDate(record.date)) return "पंचांग की सही अंग्रेज़ी तारीख चुनें।";
-      return isText(record.hindiDate) ? null : "हिंदी तिथि भरें।";
+      if (!isText(record.hindiDate, 120)) return "हिंदी तिथि सही भरें।";
+      if (record.special != null && typeof record.special !== "string") {
+        return "पर्व / विशेष अवसर का विवरण पाठ होना चाहिए।";
+      }
+      return null;
     case "templeGallery": {
       if (!isText(record.fileName) && !isText(record.imageUrl)) {
         return "गैलरी के लिए तस्वीर अपलोड करें या तस्वीर URL दें।";
