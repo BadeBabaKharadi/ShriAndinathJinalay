@@ -55,7 +55,9 @@ test("temple gallery uses its own dataset and lazy-loaded image batches", async 
   await page.goto("/temple-gallery.html");
 
   await expect(page.locator(".gallery-tile")).toHaveCount(8);
-  await expect(page.locator(".gallery-tile").first()).toContainText("मंदिर चित्र 10");
+  await expect(page.locator(".gallery-tile").first()).toContainText(
+    "मंदिर चित्र 10",
+  );
   expect(requestedUrls).toHaveLength(1);
   expect(requestedUrls[0]).toContain("getTempleHomeContent");
   await expect(page.locator(".gallery-tile img").first()).toHaveAttribute(
@@ -106,7 +108,6 @@ test("temple gallery shows a clear empty state when no temple photos are present
   await expect(page.locator(".gallery-tile")).toHaveCount(0);
   await expect(page.locator("#gallery-loader")).toBeHidden();
 });
-
 
 test("date filters narrow the newest-first gallery and reset pagination", async ({
   page,
