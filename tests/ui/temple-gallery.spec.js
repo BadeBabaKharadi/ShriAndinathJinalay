@@ -148,6 +148,7 @@ test("date filters narrow the newest-first gallery and reset pagination", async 
 
   await page.goto("/temple-gallery.html");
   await expect(page.locator("#gallery-filter-panel")).toBeHidden();
+  await expect(page.locator("#gallery-filter-clear")).toBeHidden();
   const tiles = page.locator(".gallery-tile");
   await expect(tiles).toHaveCount(4);
   await expect(tiles.nth(0)).toContainText("जनवरी दूसरा");
