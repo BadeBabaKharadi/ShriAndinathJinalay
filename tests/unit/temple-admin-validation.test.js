@@ -105,9 +105,13 @@ describe("Temple Admin pre-save validation", () => {
         fileName: "photo.jpg",
       }),
     ).toContain("तारीख");
-    expect(validateTempleContent("templeGallery", {
-      title: "दर्शन", date: "2026-12-05", fileName: "photo.jpg",
-    })).toBeNull();
+    expect(
+      validateTempleContent("templeGallery", {
+        title: "दर्शन",
+        date: "2026-12-05",
+        fileName: "photo.jpg",
+      }),
+    ).toBeNull();
   });
 
   it("rejects unsafe URLs, excessive text and negative ordering", () => {
