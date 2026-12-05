@@ -212,7 +212,8 @@ function renderStructuredEditor(record = {}) {
     const addRow = (item = {}, originalIndex = null) => {
       const row = document.createElement("div"); row.className = "repeatable-row";
       row.dataset.originalIndex = originalIndex == null ? "" : String(originalIndex);
-      const rowNumber = rows.children.length + 1;
+      const rowNumber = Number(rows.dataset.nextRowId || 0) + 1;
+      rows.dataset.nextRowId = String(rowNumber);
       for (const [key, captionText, type = "text"] of columns) {
         const wrap = document.createElement("div"); const caption = document.createElement("label");
         const input = document.createElement(type === "textarea" ? "textarea" : "input");
