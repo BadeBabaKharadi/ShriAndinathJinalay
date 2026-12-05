@@ -79,6 +79,12 @@ describe("temple content platform security boundaries", () => {
     expect(page).toContain('id="cancel-upload"');
     expect(script).toContain("activeUploadTask.cancel()");
     expect(script).toContain("renderStructuredEditor(current)");
+    expect(script).toContain("function setUploadProcessing(message)");
+    expect(script).toContain('panel.dataset.state = "processing"');
+    expect(script).toContain('uploadError.code === "storage/canceled"');
+    expect(script).toContain('panel.setAttribute("aria-busy", "true")');
+    expect(script).toContain('if (button.disabled) return;');
+    expect(page).toContain('aria-busy="false"');
   });
 
   it("labels the Chaturmas team destination as team details", async () => {
