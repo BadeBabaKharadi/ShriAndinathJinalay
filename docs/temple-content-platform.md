@@ -18,10 +18,10 @@
 | `templeAnnouncements` | Stable announcement id | startDate, endDate, title, description, imageUrl, priority, status |
 | `jainQuotes` | Stable quote id | text, order, status |
 | `jainCalendar` | YYYY-MM-DD | date, englishDate, hindiDate, special, specialType, status |
-| `templeGallery` | Stable image id | imageUrl/fileName, title, subtitle, order, status |
+| `templeGallery` | Stable image id | title, subtitle, event date, imageUrl/fileName, status |
 | `templeSiteSettings` | `public` | defaultSchedule[], site.heroImageUrl, site.heroImageAlt |
 
-All date ranges are inclusive and interpreted in `Asia/Kolkata`. Draft and archived records are never returned by the public endpoint. Memories are sorted newest date first. Gallery and list records use explicit order fields for stable ordering.
+All date ranges are inclusive and interpreted in `Asia/Kolkata`. Draft and archived records are never returned by the public endpoint. Memories are sorted newest date first. Gallery records default to newest event date first; visitors can switch to oldest date or title order and optionally filter by year, month or exact date. Legacy gallery order fields are ignored.
 
 ## Schedule precedence
 

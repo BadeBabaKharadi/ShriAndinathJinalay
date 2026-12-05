@@ -46,6 +46,7 @@ describe("temple content platform security boundaries", () => {
 
   it("provides collection-specific structured fields and repeatable nested content", async () => {
     const script = await read("js/temple-admin.js");
+    const page = await read("admin-8f3c2a91d6b74e05.html");
     for (const collection of [
       "templeMemories",
       "templeSchedules",
@@ -61,6 +62,28 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain('["description","घोषणा विवरण","textarea"]');
     expect(script).toContain('["imageAlt","तस्वीर का वैकल्पिक विवरण"]');
     expect(script).toContain("sortGalleryByDate");
+    expect(script).toContain(
+      '["title","शीर्षक"],["subtitle","उपशीर्षक"],["date","तस्वीर की तारीख","date"]',
+    );
+    expect(script).toContain('const files = [...$("media-file").files]');
+    expect(script).toContain(
+      "for (let index = 0; index < files.length; index += 1)",
+    );
+    expect(script).toContain('collection: "templeGallery", id, content');
+    expect(script).toContain("status: statusValue");
+    expect(script).toContain('$("media-file").multiple = galleryMode');
+    const gallerySchema = script.slice(
+      script.indexOf("templeGallery:"),
+      script.indexOf("templeSiteSettings:"),
+    );
+    expect(gallerySchema).not.toContain('["fileName","फ़ाइल नाम"]');
+    expect(gallerySchema).not.toContain('["imageUrl","तस्वीर URL"]');
+    expect(page).toContain(
+      'id="media-file" type="file" accept="image/jpeg,image/png,image/webp" multiple',
+    );
+    expect(page).toContain(
+      "सभी तस्वीरों पर ऊपर भरा शीर्षक, उपशीर्षक और तारीख लागू होगी",
+    );
     expect(script).toContain('["order","प्रदर्शन क्रम","number"]');
     expect(script).not.toContain("moveGalleryRecord");
     expect(script).toContain(

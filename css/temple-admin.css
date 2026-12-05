@@ -91,3 +91,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .gallery-admin-details { min-width: 0; }
 .gallery-admin-details .record-item { width: 100%; }
 @media (max-width: 600px) { .gallery-admin-card { grid-template-columns: 4.5rem minmax(0, 1fr); } .gallery-admin-card > img { width: 4.5rem; height: 4.5rem; } }
+
+.field-help { margin: -.35rem 0 .75rem; color: #715f4d; font-size: .85rem; line-height: 1.45; }
+#media-file[multiple] { max-width: 100%; }

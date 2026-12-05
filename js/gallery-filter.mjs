@@ -3,12 +3,29 @@ export function galleryDateParts(value) {
   return match ? { year: match[1], month: match[2], date: match[0].slice(0, 10) } : null;
 }
 
-export function sortGalleryByDate(records) {
+export function sortGalleryRecords(records, sortMode = "date-desc") {
   return [...records].sort((a, b) => {
+    if (sortMode === "title-asc") {
+      return String(a?.title || "").localeCompare(String(b?.title || ""), "hi") ||
+        String(a?.id || "").localeCompare(String(b?.id || ""));
+    }
+
     const left = galleryDateParts(a?.date)?.date || "";
     const right = galleryDateParts(b?.date)?.date || "";
-    return right.localeCompare(left) || String(a?.id || "").localeCompare(String(b?.id || ""));
+    if (!left || !right) {
+      if (left !== right) return left ? -1 : 1;
+      return String(a?.id || "").localeCompare(String(b?.id || ""));
+    }
+
+    const dateOrder = left.localeCompare(right);
+    if (dateOrder) return sortMode === "date-asc" ? dateOrder : -dateOrder;
+    return String(a?.title || "").localeCompare(String(b?.title || ""), "hi") ||
+      String(a?.id || "").localeCompare(String(b?.id || ""));
   });
+}
+
+export function sortGalleryByDate(records) {
+  return sortGalleryRecords(records, "date-desc");
 }
 
 export function filterGalleryRecords(records, filters = {}) {

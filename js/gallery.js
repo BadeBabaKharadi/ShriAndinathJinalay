@@ -1,4 +1,4 @@
-import { filterGalleryRecords, sortGalleryByDate } from "./gallery-filter.mjs";
+import { filterGalleryRecords, sortGalleryRecords } from "./gallery-filter.mjs";
 
 // ==========================================================
 // GALLERY
@@ -33,6 +33,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     const yearFilter = document.getElementById("gallery-filter-year");
     const monthFilter = document.getElementById("gallery-filter-month");
     const dateFilter = document.getElementById("gallery-filter-date");
+    const sortControl = document.getElementById("gallery-sort");
+    const filterToggle = document.getElementById("gallery-filter-toggle");
+    const filterPanel = document.getElementById("gallery-filter-panel");
+    const filterClear = document.getElementById("gallery-filter-clear");
+    const filterCount = document.getElementById("gallery-active-filter-count");
 
 
     if (!grid) {
@@ -74,6 +79,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let finished = false;
 
     let observer = null;
+    let sortMode = sortControl?.value || "date-desc";
 
 
     // ======================================================
@@ -179,7 +185,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
         // Legacy order values are ignored; dates always determine display order.
-        galleryData = sortGalleryByDate(galleryData);
+        galleryData = sortGalleryRecords(galleryData, sortMode);
         if (yearFilter) {
             const years = [...new Set(galleryData.map((item) => String(item.date || "").slice(0, 4)).filter((year) => /^\d{4}$/.test(year)))].sort().reverse();
             years.forEach((year) => {
@@ -627,11 +633,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ======================================================
 
     function applyGalleryFilters() {
-        filteredGalleryData = filterGalleryRecords(galleryData, {
+        const filters = {
             year: yearFilter?.value,
             month: monthFilter?.value,
             date: dateFilter?.value,
-        });
+        };
+        const activeCount = Object.values(filters).filter(Boolean).length;
+        if (filterCount) filterCount.textContent = activeCount ? String(activeCount) : "";
+        if (filterClear) filterClear.hidden = activeCount === 0;
+        filteredGalleryData = sortGalleryRecords(filterGalleryRecords(galleryData, filters), sortMode);
         currentIndex = 0;
         loading = false;
         finished = false;
@@ -651,6 +661,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     [yearFilter, monthFilter, dateFilter].filter(Boolean).forEach((control) => {
         control.addEventListener("change", applyGalleryFilters);
+    });
+    sortControl?.addEventListener("change", () => {
+        sortMode = sortControl.value;
+        applyGalleryFilters();
+    });
+    filterToggle?.addEventListener("click", () => {
+        const expanded = filterToggle.getAttribute("aria-expanded") === "true";
+        filterToggle.setAttribute("aria-expanded", String(!expanded));
+        if (filterPanel) filterPanel.hidden = expanded;
+    });
+    filterClear?.addEventListener("click", () => {
+        if (yearFilter) yearFilter.value = "";
+        if (monthFilter) monthFilter.value = "";
+        if (dateFilter) dateFilter.value = "";
+        applyGalleryFilters();
     });
 
     applyGalleryFilters();

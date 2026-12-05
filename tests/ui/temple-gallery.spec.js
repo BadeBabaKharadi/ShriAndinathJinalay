@@ -147,6 +147,8 @@ test("date filters narrow the newest-first gallery and reset pagination", async 
   );
 
   await page.goto("/temple-gallery.html");
+  await expect(page.locator("#gallery-filter-panel")).toBeHidden();
+  await expect(page.locator("#gallery-filter-clear")).toBeHidden();
   const tiles = page.locator(".gallery-tile");
   await expect(tiles).toHaveCount(4);
   await expect(tiles.nth(0)).toContainText("जनवरी दूसरा");
@@ -154,6 +156,12 @@ test("date filters narrow the newest-first gallery and reset pagination", async 
   await expect(tiles.nth(2)).toContainText("दिसंबर दूसरा");
   await expect(tiles.nth(3)).toContainText("जनवरी");
 
+  await page.locator("#gallery-sort").selectOption("date-asc");
+  await expect(tiles.first()).toContainText("जनवरी");
+  await page.locator("#gallery-sort").selectOption("date-desc");
+  await expect(tiles.first()).toContainText("जनवरी दूसरा");
+  await page.locator("#gallery-filter-toggle").click();
+  await expect(page.locator("#gallery-filter-panel")).toBeVisible();
   await page.locator("#gallery-filter-year").selectOption("2025");
   await expect(tiles).toHaveCount(3);
   await page.locator("#gallery-filter-month").selectOption("12");
@@ -161,4 +169,6 @@ test("date filters narrow the newest-first gallery and reset pagination", async 
   await page.locator("#gallery-filter-date").fill("2025-12-01");
   await expect(tiles).toHaveCount(1);
   await expect(tiles.first()).toContainText("दिसंबर दूसरा");
+  await page.locator("#gallery-filter-clear").click();
+  await expect(tiles).toHaveCount(4);
 });
