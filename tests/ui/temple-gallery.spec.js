@@ -76,27 +76,27 @@ test("temple gallery uses its own dataset and lazy-loaded image batches", async 
 test(
   "renders the original temple photographs from its independent lazy-loaded dataset",
   async ({ page }) => {
-  const originalItems = galleryItems.slice(0, 3);
-  await mockTempleGalleryFunction(page, originalItems);
-  await page.route("**/images/temple/**", (route) =>
-    route.fulfill({
-      contentType: "image/svg+xml",
-      body: '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"></svg>',
-    }),
-  );
+    const originalItems = galleryItems.slice(0, 3);
+    await mockTempleGalleryFunction(page, originalItems);
+    await page.route("**/images/temple/**", (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"></svg>',
+      }),
+    );
 
-  await page.goto("/temple-gallery.html");
+    await page.goto("/temple-gallery.html");
 
-  const tiles = page.locator(".gallery-tile");
-  await expect(tiles).toHaveCount(3);
+    const tiles = page.locator(".gallery-tile");
+    await expect(tiles).toHaveCount(3);
 
-  const firstImage = tiles.first().locator("img");
-  await expect(firstImage).toHaveAttribute("loading", "lazy");
-  await expect(firstImage).toHaveAttribute("src", /images\/temple\//);
-  await firstImage.scrollIntoViewIfNeeded();
-  await expect(firstImage).toHaveJSProperty("naturalWidth", 240);
-});
-
+    const firstImage = tiles.first().locator("img");
+    await expect(firstImage).toHaveAttribute("loading", "lazy");
+    await expect(firstImage).toHaveAttribute("src", /images\/temple\//);
+    await firstImage.scrollIntoViewIfNeeded();
+    await expect(firstImage).toHaveJSProperty("naturalWidth", 240);
+  },
+);
 test("temple gallery shows a clear empty state when no temple photos are present", async ({
   page,
 }) => {
