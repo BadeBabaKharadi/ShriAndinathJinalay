@@ -166,6 +166,18 @@ describe("Temple Admin pre-save validation", () => {
     expect(save).toBeGreaterThan(validation);
   });
 
+
+  it("refreshes saved gallery records after a partial batch upload failure", async () => {
+    const script = await read("js/temple-admin.js");
+    const partialFailure = script.indexOf("const partialBatch =");
+    expect(partialFailure).toBeGreaterThan(-1);
+    const recovery = script.slice(partialFailure, partialFailure + 700);
+    expect(recovery).toContain("if (batchSavedCount > 0)");
+    expect(recovery).toContain("await refreshRecords()");
+    expect(recovery).toContain('finishUploadProgress(');
+    expect(recovery).toContain('"error"');
+  });
+
   it("preserves legacy memory fields and nested metadata", () => {
     const record = {
       ...validRecords.templeMemories,
