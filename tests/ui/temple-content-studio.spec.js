@@ -346,25 +346,17 @@ for (const scenario of CRUD_CASES) {
     );
     expect(edited).toBeTruthy();
     const expectedEditedValue = {
-      templeMemories: edited.tithi,
-      templeSchedules: edited.items[0].title,
-      templeAnnouncements: edited.title,
-      jainQuotes: edited.text,
-      jainCalendar: edited.hindiDate,
-      templeGallery: edited.title,
+      templeMemories: ["tithi", "मार्गशीर्ष कृष्ण तृतीया"],
+      templeSchedules: ["items.0.title", "विशेष अभिषेक"],
+      templeAnnouncements: ["title", "अद्यतन विशेष सूचना"],
+      jainQuotes: ["text", "अहिंसा और संयम जीवन का आधार हैं।"],
+      jainCalendar: ["hindiDate", "मार्गशीर्ष कृष्ण तृतीया"],
+      templeGallery: ["title", "श्री जिनालय दर्शन"],
     }[scenario.collection];
-    expect(expectedEditedValue).not.toBeUndefined();
-    expect(expectedEditedValue).not.toBe(
-      scenario.collection === "templeMemories" || scenario.collection === "jainCalendar"
-        ? "मार्गशीर्ष कृष्ण द्वितीया"
-        : scenario.collection === "templeSchedules"
-          ? "प्रातः अभिषेक"
-          : scenario.collection === "templeAnnouncements"
-            ? "विशेष सूचना"
-            : scenario.collection === "jainQuotes"
-              ? "अहिंसा परमोधर्मः"
-              : "मंदिर दर्शन",
-    );
+    const actualEditedValue = expectedEditedValue[0].startsWith("items.")
+      ? edited.items[0].title
+      : edited[expectedEditedValue[0]];
+    expect(actualEditedValue).toBe(expectedEditedValue[1]);
 
     page.once("dialog", (dialog) => dialog.accept());
     await page.locator("#delete-record").click();
