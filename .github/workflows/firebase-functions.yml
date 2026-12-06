@@ -8,6 +8,13 @@ on:
       - "firebase.json"
       - ".firebaserc"
       - ".github/workflows/firebase-functions.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - "functions/**"
+      - "firebase.json"
+      - ".firebaserc"
+      - ".github/workflows/firebase-functions.yml"
   workflow_dispatch:
 
 permissions:
@@ -40,6 +47,7 @@ jobs:
 
   deploy:
     name: Deploy Registration Functions
+    if: github.event_name == 'workflow_dispatch'
     needs: test
     runs-on: ubuntu-latest
     environment: production
