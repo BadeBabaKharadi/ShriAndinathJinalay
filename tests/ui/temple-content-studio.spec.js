@@ -450,13 +450,17 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
     .locator(".content-studio-nav")
     .evaluate(
       (element) =>
-        element.ownerDocument.defaultView.getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        element.ownerDocument.defaultView
+          .getComputedStyle(element)
+          .gridTemplateColumns.split(" ").length,
     );
   const mobileFieldColumns = await page
     .locator("#structured-fields")
     .evaluate(
       (element) =>
-        element.ownerDocument.defaultView.getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        element.ownerDocument.defaultView
+          .getComputedStyle(element)
+          .gridTemplateColumns.split(" ").length,
     );
 
   expect(mobileNavigationColumns).toBe(2);
@@ -473,7 +477,9 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
     await page
       .locator(".admin-shell")
       .evaluate(
-        (element) => element.getBoundingClientRect().width <= element.ownerDocument.defaultView.innerWidth,
+        (element) =>
+          element.getBoundingClientRect().width <=
+          element.ownerDocument.defaultView.innerWidth,
       ),
   ).toBe(true);
 
@@ -483,13 +489,17 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
     .locator(".content-studio-nav")
     .evaluate(
       (element) =>
-        element.ownerDocument.defaultView.getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        element.ownerDocument.defaultView
+          .getComputedStyle(element)
+          .gridTemplateColumns.split(" ").length,
     );
   const desktopFieldColumns = await page
     .locator("#structured-fields")
     .evaluate(
       (element) =>
-        element.ownerDocument.defaultView.getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        element.ownerDocument.defaultView
+          .getComputedStyle(element)
+          .gridTemplateColumns.split(" ").length,
     );
 
   expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
