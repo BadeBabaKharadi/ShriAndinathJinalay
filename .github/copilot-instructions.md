@@ -140,6 +140,18 @@ Do not claim that tests passed unless they were actually run.
 
 The repository already defines formatting, linting, unit, integration, link and UI test commands, so these existing checks should be reused rather than replaced.
 
+## 12A. Mandatory Pre-Commit Prettier Formatting
+
+Formatting is mandatory for every human and AI/GitHub Copilot change. Do not create a commit until formatting has been run and verified.
+
+1. Before committing, run the repository formatter: `npm run format`.
+2. Review the resulting diff to ensure formatting did not introduce unrelated changes.
+3. Run the read-only formatting gate: `npm run format:check`.
+4. If the check fails, fix the formatting and repeat steps 1–3. Never bypass, weaken or remove the check.
+5. Stage the formatted files and only then commit. Re-run `npm run format:check` after any subsequent edits.
+6. Before opening/updating a PR, run `npm run check` (or document any environment limitation and run all applicable checks).
+
+The repository's installed `.githooks/pre-commit` hook also formats staged files automatically. It is a safety net, not a replacement for explicitly running `npm run format` and `npm run format:check`. AI agents that create commits through GitHub APIs, web interfaces or other paths that do not execute local Git hooks MUST run the formatter and check explicitly before creating each commit.
 ## 13. CI Discipline
 
 * CI failures must be investigated from the actual failing job output.
@@ -186,6 +198,8 @@ Before opening a PR, verify:
 * [ ] Relevant tests are added or updated.
 * [ ] Existing automated tests still pass.
 * [ ] Link checks pass.
+* [ ] Prettier formatter run with `npm run format` before every commit.
+* [ ] Read-only formatting validation passes with `npm run format:check`.
 * [ ] Static analysis/lint passes.
 * [ ] CI logs have been checked.
 * [ ] Documentation impact has been reviewed.
