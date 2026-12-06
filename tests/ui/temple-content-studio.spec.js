@@ -438,3 +438,56 @@ test("pre-save validation prevents an invalid callable request", async ({
   );
   expect(saveCalls).toBe(0);
 });
+
+test("Content Studio remains usable on mobile and desktop viewports", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openWorkspace(page);
+  await selectCollection(page, "templeMemories");
+
+  const mobileLayout = await page.evaluate(() => {
+    const nav = document.querySelector(".content-studio-nav");
+    const fields = document.querySelector("#structured-fields");
+    const shell = document.querySelector(".admin-shell");
+    return {
+      navigationColumns: getComputedStyle(nav).gridTemplateColumns
+        .split(" ")
+        .filter(Boolean).length,
+      fieldColumns: getComputedStyle(fields).gridTemplateColumns
+        .split(" ")
+        .filter(Boolean).length,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+      shellWidth: shell.getBoundingClientRect().width,
+    };
+  });
+
+  expect(mobileLayout.navigationColumns).toBe(2);
+  expect(mobileLayout.fieldColumns).toBe(1);
+  expect(mobileLayout.documentWidth).toBeLessThanOrEqual(
+    mobileLayout.viewportWidth,
+  );
+  expect(mobileLayout.shellWidth).toBeLessThanOrEqual(
+    mobileLayout.viewportWidth,
+  );
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const desktopLayout = await page.evaluate(() => ({
+    navigationColumns: getComputedStyle(
+      document.querySelector(".content-studio-nav"),
+    ).gridTemplateColumns.split(" ").filter(Boolean).length,
+    fieldColumns: getComputedStyle(
+      document.querySelector("#structured-fields"),
+    ).gridTemplateColumns.split(" ").filter(Boolean).length,
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: window.innerWidth,
+  }));
+
+  expect(desktopLayout.navigationColumns).toBeGreaterThanOrEqual(4);
+  expect(desktopLayout.fieldColumns).toBe(2);
+  expect(desktopLayout.documentWidth).toBeLessThanOrEqual(
+    desktopLayout.viewportWidth,
+  );
+});
+
