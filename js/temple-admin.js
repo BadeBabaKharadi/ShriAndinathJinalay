@@ -242,6 +242,10 @@ function renderStructuredEditor(record = {}) {
       rows.append(row);
     };
     (Array.isArray(record[name]) ? record[name] : []).forEach((item, index) => addRow(item, index));
+    // Editing an existing repeatable row must mark the list as changed so its
+    // values are collected and persisted when the record is saved.
+    rows.addEventListener("input", () => { rows.dataset.touched = "true"; });
+    rows.addEventListener("change", () => { rows.dataset.touched = "true"; });
     const add = document.createElement("button"); add.type = "button"; add.className = "secondary";
     add.textContent = "+ पंक्ति जोड़ें"; add.addEventListener("click", () => { rows.dataset.touched = "true"; addRow(); });
     section.append(rows, add); root.append(section);
