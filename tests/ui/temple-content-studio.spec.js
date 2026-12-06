@@ -136,10 +136,10 @@ async function openWorkspace(page) {
   await expect(page.locator("#workspace")).toBeVisible();
 }
 
-async function selectCollection(page, collection) {
+async function selectCollection(page, collection, createNew = true) {
   await page.locator("#collection").selectOption(collection);
   await expect(page.locator("#structured-fields")).toBeVisible();
-  await page.locator("#new-record").click();
+  if (createNew) await page.locator("#new-record").click();
 }
 
 async function addRepeatableRow(page, listName, values) {
@@ -233,12 +233,11 @@ const CRUD_CASES = [
   },
   {
     collection: "templeSiteSettings",
-    async create(page) {
-      await page.locator("#field-site-title").fill("श्री आदिनाथ जिनालय");
-      await addRepeatableRow(page, "defaultSchedule", {
-        title: "अभिषेक प्रारंभ",
-        startTime: "07:30",
-      });
+    seedRecord: {
+      id: "public",
+      status: "published",
+      site: { title: "श्री आदिनाथ जिनालय" },
+      defaultSchedule: [{ title: "अभिषेक प्रारंभ", startTime: "07:30" }],
     },
     async edit(page) {
       await page.locator("#field-site-title").fill("श्री १००८ आदिनाथ जिनालय");
@@ -251,7 +250,32 @@ for (const scenario of CRUD_CASES) {
     page,
   }) => {
     await openWorkspace(page);
-    await selectCollection(page, scenario.collection);
+    if (scenario.seedRecord) {
+      await page.evaluate(
+        ({ collection, record }) => {
+          globalThis.__TEMPLE_TEST_STATE__.records[collection] = [record];
+        },
+        { collection: scenario.collection, record: scenario.seedRecord },
+      );
+    }
+    await selectCollection(page, scenario.collection, !scenario.seedRecord);
+
+    if (scenario.seedRecord) {
+      await page.locator("#record-list .record-item").click();
+      await scenario.edit(page);
+      await page.locator("#save-record").click();
+      await expect(page.locator("#admin-status")).toContainText(
+        "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
+      );
+      await expect(page.locator("#delete-record")).toBeDisabled();
+      const singleton = await page.evaluate(
+        () => globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings[0],
+      );
+      expect(singleton.id).toBe("public");
+      expect(singleton.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
+      return;
+    }
+
     await scenario.create(page);
 
     if (!scenario.savedDuringCreate) {
