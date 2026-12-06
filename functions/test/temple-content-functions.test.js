@@ -4,7 +4,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const Module = require("node:module");
 
-test("public site settings deletion is rejected before Firestore or Storage access", async () => {
+test(
+  "public site settings deletion is rejected before Firestore or Storage access",
+  async () => {
   const originalLoad = Module._load;
   let firestoreCalls = 0;
   let storageCalls = 0;
@@ -21,7 +23,9 @@ test("public site settings deletion is rejected before Firestore or Storage acce
       return {
         getFirestore() {
           firestoreCalls += 1;
-          throw new Error("Firestore must not be reached for public settings deletion");
+          throw new Error(
+            "Firestore must not be reached for public settings deletion",
+          );
         },
         FieldValue: {
           serverTimestamp() {
@@ -51,7 +55,8 @@ test("public site settings deletion is rejected before Firestore or Storage acce
 
   let deleteTempleContent;
   try {
-    deleteTempleContent = require("../temple-content-functions.cjs").deleteTempleContent;
+    deleteTempleContent =
+      require("../temple-content-functions.cjs").deleteTempleContent;
   } finally {
     Module._load = originalLoad;
   }
@@ -72,11 +77,15 @@ test("public site settings deletion is rejected before Firestore or Storage acce
     }),
     (error) => {
       assert.equal(error.code, "failed-precondition");
-      assert.match(error.message, /public site settings document cannot be deleted/i);
+      assert.match(
+        error.message,
+        /public site settings document cannot be deleted/i,
+      );
       return true;
     },
   );
 
   assert.equal(firestoreCalls, 0, "Firestore must not be accessed");
   assert.equal(storageCalls, 0, "Storage must not be accessed");
-});
+  },
+);
