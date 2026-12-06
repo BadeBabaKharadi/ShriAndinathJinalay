@@ -476,10 +476,14 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
   const desktopLayout = await page.evaluate(() => ({
     navigationColumns: getComputedStyle(
       document.querySelector(".content-studio-nav"),
-    ).gridTemplateColumns.split(" ").filter(Boolean).length,
+    ).gridTemplateColumns
+      .split(" ")
+      .filter(Boolean).length,
     fieldColumns: getComputedStyle(
       document.querySelector("#structured-fields"),
-    ).gridTemplateColumns.split(" ").filter(Boolean).length,
+    ).gridTemplateColumns
+      .split(" ")
+      .filter(Boolean).length,
     documentWidth: document.documentElement.scrollWidth,
     viewportWidth: window.innerWidth,
   }));
