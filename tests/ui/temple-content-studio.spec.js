@@ -446,49 +446,48 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
   await openWorkspace(page);
   await selectCollection(page, "templeMemories");
 
-  const mobileLayout = await page.evaluate(() => {
-    const nav = document.querySelector(".content-studio-nav");
-    const fields = document.querySelector("#structured-fields");
-    const shell = document.querySelector(".admin-shell");
-    const countColumns = (element) =>
-      getComputedStyle(element).gridTemplateColumns.split(" ").length;
-    return {
-      navigationColumns: countColumns(nav),
-      fieldColumns: countColumns(fields),
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: window.innerWidth,
-      shellWidth: shell.getBoundingClientRect().width,
-    };
-  });
+  const mobileNavigationColumns = await page
+    .locator(".content-studio-nav")
+    .evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
+  const mobileFieldColumns = await page
+    .locator("#structured-fields")
+    .evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
 
-  expect(mobileLayout.navigationColumns).toBe(2);
-  expect(mobileLayout.fieldColumns).toBe(1);
-  expect(mobileLayout.documentWidth).toBeLessThanOrEqual(
-    mobileLayout.viewportWidth,
-  );
-  expect(mobileLayout.shellWidth).toBeLessThanOrEqual(
-    mobileLayout.viewportWidth,
-  );
+  expect(mobileNavigationColumns).toBe(2);
+  expect(mobileFieldColumns).toBe(1);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect(
+    await page.locator(".admin-shell").evaluate(
+      (element) => element.getBoundingClientRect().width <= window.innerWidth,
+    ),
+  ).toBe(true);
 
   await page.setViewportSize({ width: 1280, height: 900 });
-  const desktopLayout = await page.evaluate(() => {
-    const countColumns = (element) =>
-      getComputedStyle(element).gridTemplateColumns.split(" ").length;
-    return {
-      navigationColumns: countColumns(
-        document.querySelector(".content-studio-nav"),
-      ),
-      fieldColumns: countColumns(
-        document.querySelector("#structured-fields"),
-      ),
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: window.innerWidth,
-    };
-  });
 
-  expect(desktopLayout.navigationColumns).toBeGreaterThanOrEqual(4);
-  expect(desktopLayout.fieldColumns).toBe(2);
-  expect(desktopLayout.documentWidth).toBeLessThanOrEqual(
-    desktopLayout.viewportWidth,
-  );
+  const desktopNavigationColumns = await page
+    .locator(".content-studio-nav")
+    .evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
+  const desktopFieldColumns = await page
+    .locator("#structured-fields")
+    .evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
+
+  expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
+  expect(desktopFieldColumns).toBe(2);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });
