@@ -20,10 +20,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: firebase-functions-production
-  cancel-in-progress: false
-
 jobs:
   test:
     name: Test Firebase Functions
@@ -51,6 +47,9 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     environment: production
+    concurrency:
+      group: firebase-functions-production
+      cancel-in-progress: false
     steps:
       - name: Check out source
         uses: actions/checkout@v4
