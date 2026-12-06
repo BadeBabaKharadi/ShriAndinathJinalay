@@ -485,10 +485,10 @@ test(
 
     expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
     expect(desktopFieldColumns).toBe(2);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
   },
 );
