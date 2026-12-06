@@ -177,32 +177,32 @@ test("date filters narrow the newest-first gallery and reset pagination", async 
 test(
   "temple gallery uses a compact mobile layout with consistent photo cards",
   async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await mockTempleGalleryFunction(page, galleryItems.slice(0, 2));
-  await page.route("**/images/temple/**", (route) =>
-    route.fulfill({
-      contentType: "image/svg+xml",
-      body: '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180"></svg>',
-    }),
-  );
+    await page.setViewportSize({ width: 390, height: 844 });
+    await mockTempleGalleryFunction(page, galleryItems.slice(0, 2));
+    await page.route("**/images/temple/**", (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180"></svg>',
+      }),
+    );
 
-  await page.goto("/temple-gallery.html");
+    await page.goto("/temple-gallery.html");
 
-  const hero = page.locator(".gallery-hero");
-  const imageFrame = page.locator(".gallery-image-wrapper").first();
-  const nav = page.locator(".mobile-bottom-nav");
+    const hero = page.locator(".gallery-hero");
+    const imageFrame = page.locator(".gallery-image-wrapper").first();
+    const nav = page.locator(".mobile-bottom-nav");
 
-  await expect(hero.locator("h1")).toBeVisible();
-  await expect(page.locator(".gallery-toolbar")).toBeVisible();
-  await expect(page.locator(".gallery-tile")).toHaveCount(2);
-  await expect(nav).toBeVisible();
+    await expect(hero.locator("h1")).toBeVisible();
+    await expect(page.locator(".gallery-toolbar")).toBeVisible();
+    await expect(page.locator(".gallery-tile")).toHaveCount(2);
+    await expect(nav).toBeVisible();
 
-  const heroBox = await hero.boundingBox();
-  const imageBox = await imageFrame.boundingBox();
-  const navBox = await nav.boundingBox();
-  expect(heroBox.height).toBeLessThan(210);
-  expect(imageBox.width / imageBox.height).toBeCloseTo(1, 1);
-  expect(navBox.width).toBeLessThan(390);
-    expect(navBox.x).toBeGreaterThan(0);
+    const heroBox = await hero.boundingBox();
+    const imageBox = await imageFrame.boundingBox();
+    const navBox = await nav.boundingBox();
+    expect(heroBox.height).toBeLessThan(210);
+    expect(imageBox.width / imageBox.height).toBeCloseTo(1, 1);
+    expect(navBox.width).toBeLessThan(390);
+      expect(navBox.x).toBeGreaterThan(0);
   },
 );
