@@ -650,6 +650,13 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
       const partialBatch = batchTotal > 0 && batchSavedCount > 0
         ? batchSavedCount + " / " + batchTotal + " तस्वीरें पहले ही सुरक्षित हो चुकी हैं। "
         : "";
+      if (batchSavedCount > 0) {
+        await refreshRecords();
+        finishUploadProgress(
+          partialBatch + "शेष अपलोड विफल रहा। सुरक्षित तस्वीरें सूची में दिखाई गई हैं।",
+          "error",
+        );
+      }
       setStatus(partialBatch + (error.message || "तस्वीर अपलोड नहीं हो सकी।"), true);
     } finally {
       $("media-file").disabled = false;
