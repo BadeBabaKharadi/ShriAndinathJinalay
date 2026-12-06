@@ -450,27 +450,27 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
     .locator(".content-studio-nav")
     .evaluate(
       (element) =>
-        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        element.ownerDocument.defaultView.getComputedStyle(element).gridTemplateColumns.split(" ").length,
     );
   const mobileFieldColumns = await page
     .locator("#structured-fields")
     .evaluate(
       (element) =>
-        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        element.ownerDocument.defaultView.getComputedStyle(element).gridTemplateColumns.split(" ").length,
     );
 
   expect(mobileNavigationColumns).toBe(2);
   expect(mobileFieldColumns).toBe(1);
   expect(
     await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
+      (element) => element.scrollWidth <= element.ownerDocument.defaultView.innerWidth,
     ),
   ).toBe(true);
   expect(
     await page
       .locator(".admin-shell")
       .evaluate(
-        (element) => element.getBoundingClientRect().width <= window.innerWidth,
+        (element) => element.getBoundingClientRect().width <= element.ownerDocument.defaultView.innerWidth,
       ),
   ).toBe(true);
 
@@ -480,20 +480,20 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
     .locator(".content-studio-nav")
     .evaluate(
       (element) =>
-        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        element.ownerDocument.defaultView.getComputedStyle(element).gridTemplateColumns.split(" ").length,
     );
   const desktopFieldColumns = await page
     .locator("#structured-fields")
     .evaluate(
       (element) =>
-        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+        element.ownerDocument.defaultView.getComputedStyle(element).gridTemplateColumns.split(" ").length,
     );
 
   expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
   expect(desktopFieldColumns).toBe(2);
   expect(
     await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
+      (element) => element.scrollWidth <= element.ownerDocument.defaultView.innerWidth,
     ),
   ).toBe(true);
 });
