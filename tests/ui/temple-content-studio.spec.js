@@ -254,18 +254,7 @@ const CRUD_CASES = [
       await page.locator("#field-title").fill("श्री जिनालय दर्शन");
     },
   },
-  {
-    collection: "templeSiteSettings",
-    seedRecord: {
-      id: "public",
-      status: "published",
-      site: { title: "श्री आदिनाथ जिनालय" },
-      defaultSchedule: [{ title: "अभिषेक प्रारंभ", startTime: "07:30" }],
-    },
-    async edit(page) {
-      await page.locator("#field-site-title").fill("श्री १००८ आदिनाथ जिनालय");
-    },
-  },
+
 ];
 
 for (const scenario of CRUD_CASES) {
@@ -373,6 +362,37 @@ for (const scenario of CRUD_CASES) {
     expect(deleted.status).toBe("deleted");
   });
 }
+
+test("edits public site settings without exposing a delete action", async ({
+  page,
+}) => {
+  await openWorkspace(page);
+  await page.evaluate(() => {
+    globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings = [
+      {
+        id: "public",
+        status: "draft",
+        site: { title: "पुराना जिनालय शीर्षक" },
+        defaultSchedule: [
+          { title: "अभिषेक प्रारंभ", startTime: "07:30", order: 1 },
+        ],
+      },
+    ];
+  });
+  await page.locator("#collection").selectOption("templeSiteSettings");
+  await page.locator("#record-list .record-item").click();
+  await expect(page.locator("#delete-record")).toBeDisabled();
+  await page.locator("#field-site-title").fill("श्री १००८ आदिनाथ जिनालय");
+  await page.locator("#save-record").click();
+  await expect(page.locator("#admin-status")).toContainText(
+    "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
+  );
+  const saved = await page.evaluate(
+    () => globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings[0],
+  );
+  expect(saved.id).toBe("public");
+  expect(saved.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
+});
 
 test("shows a safe, explicit INTERNAL save failure and leaves the record unsaved", async ({
   page,
