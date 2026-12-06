@@ -32,7 +32,10 @@ const FIREBASE_MODULES = {
     export function getFunctions(app, region) { return { app, region }; }
     export function httpsCallable(_functions, name) {
       return async (payload) => {
-        const result = await globalThis.__TEMPLE_TEST_STATE__.call(name, payload);
+        const result = await globalThis.__TEMPLE_TEST_STATE__.call(
+          name,
+          payload,
+        );
         if (result && result.__error) {
           const error = new Error(result.message);
           error.code = result.code;
@@ -197,7 +200,9 @@ const CRUD_CASES = [
       await page.locator("#field-text").fill("अहिंसा परमोधर्मः");
     },
     async edit(page) {
-      await page.locator("#field-text").fill("अहिंसा और संयम जीवन का आधार हैं।");
+      await page
+        .locator("#field-text")
+        .fill("अहिंसा और संयम जीवन का आधार हैं।");
     },
   },
   {
@@ -246,9 +251,9 @@ const CRUD_CASES = [
 ];
 
 for (const scenario of CRUD_CASES) {
-  test(`${scenario.collection}: exercises safe editing and CRUD boundaries`, async ({
-    page,
-  }) => {
+  test(
+    `${scenario.collection}: exercises safe editing and CRUD boundaries`,
+    async ({ page }) => {
     await openWorkspace(page);
     if (scenario.seedRecord) {
       await page.evaluate(
@@ -320,8 +325,9 @@ for (const scenario of CRUD_CASES) {
         ),
       { collection: scenario.collection, recordId },
     );
-    expect(deleted.status).toBe("deleted");
-  });
+      expect(deleted.status).toBe("deleted");
+    },
+  );
 }
 
 test(
