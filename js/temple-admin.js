@@ -30,7 +30,10 @@ function currentCollection() {
 }
 
 function syncDeleteButton() {
-  $("delete-record").disabled = !canDeleteTempleRecord(selectedRecord, selectedRecord?.id);
+  const isPublicSettings =
+    currentCollection() === "templeSiteSettings" && selectedRecord?.id === "public";
+  $("delete-record").disabled =
+    isPublicSettings || !canDeleteTempleRecord(selectedRecord, selectedRecord?.id);
 }
 
 const CONTENT_MODULE_COLLECTIONS = {
@@ -493,6 +496,11 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     const button = $("delete-record");
     if (button.disabled) return;
     const id = selectedRecord?.id;
+    if (currentCollection() === "templeSiteSettings" && id === "public") {
+      setStatus("वेबसाइट की सार्वजनिक सेटिंग हटाई नहीं जा सकती।", true);
+      syncDeleteButton();
+      return;
+    }
     if (!canDeleteTempleRecord(selectedRecord, id)) {
       setStatus("हटाने के लिए सूची से मौजूदा रिकॉर्ड चुनें।", true);
       syncDeleteButton();
