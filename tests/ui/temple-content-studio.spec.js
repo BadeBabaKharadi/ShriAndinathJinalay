@@ -254,13 +254,12 @@ const CRUD_CASES = [
       await page.locator("#field-title").fill("श्री जिनालय दर्शन");
     },
   },
-
 ];
 
 for (const scenario of CRUD_CASES) {
-  test(`${scenario.collection}: exercises safe editing and CRUD boundaries`, async ({
-    page,
-  }) => {
+  test(
+    `${scenario.collection}: exercises safe editing and CRUD boundaries`,
+    async ({ page }) => {
     await openWorkspace(page);
     if (scenario.seedRecord) {
       await page.evaluate(
@@ -360,12 +359,13 @@ for (const scenario of CRUD_CASES) {
       { collection: scenario.collection, recordId },
     );
     expect(deleted.status).toBe("deleted");
-  });
+    },
+  );
 }
 
-test("edits public site settings without exposing a delete action", async ({
-  page,
-}) => {
+test(
+  "edits public site settings without exposing a delete action",
+  async ({ page }) => {
   await openWorkspace(page);
   await page.evaluate(() => {
     globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings = [
@@ -392,11 +392,12 @@ test("edits public site settings without exposing a delete action", async ({
   );
   expect(saved.id).toBe("public");
   expect(saved.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
-});
+  },
+);
 
-test("shows a safe, explicit INTERNAL save failure and leaves the record unsaved", async ({
-  page,
-}) => {
+test(
+  "shows a safe, explicit INTERNAL save failure and leaves the record unsaved",
+  async ({ page }) => {
   await openWorkspace(page);
   await selectCollection(page, "jainQuotes");
   await page.locator("#field-text").fill("अहिंसा परमोधर्मः");
@@ -416,11 +417,12 @@ test("shows a safe, explicit INTERNAL save failure and leaves the record unsaved
     () => globalThis.__TEMPLE_TEST_STATE__.records.jainQuotes || [],
   );
   expect(saved).toHaveLength(0);
-});
+  },
+);
 
-test("pre-save validation prevents an invalid callable request", async ({
-  page,
-}) => {
+test(
+  "pre-save validation prevents an invalid callable request",
+  async ({ page }) => {
   await openWorkspace(page);
   await selectCollection(page, "jainCalendar");
   await page.locator("#field-hindiDate").fill("मार्गशीर्ष कृष्ण द्वितीया");
@@ -436,4 +438,5 @@ test("pre-save validation prevents an invalid callable request", async ({
       ).length,
   );
   expect(saveCalls).toBe(0);
-});
+  },
+);
