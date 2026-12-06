@@ -379,7 +379,7 @@ test("edits public site settings without exposing a delete action", async ({
       },
     ];
   });
-  await page.locator("#collection").selectOption("templeSiteSettings");
+  await selectCollection(page, "templeSiteSettings", false);
   await page.locator("#record-list .record-item").click();
   await expect(page.locator("#delete-record")).toBeDisabled();
   await page.locator("#field-site-title").fill("श्री १००८ आदिनाथ जिनालय");
