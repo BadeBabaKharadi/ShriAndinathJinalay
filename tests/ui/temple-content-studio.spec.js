@@ -212,6 +212,7 @@ const CRUD_CASES = [
   },
   {
     collection: "templeGallery",
+    savedDuringCreate: true,
     async create(page) {
       await page.locator("#field-title").fill("मंदिर दर्शन");
       await page.locator("#field-subtitle").fill("प्रातःकालीन दृश्य");
@@ -253,10 +254,12 @@ for (const scenario of CRUD_CASES) {
     await selectCollection(page, scenario.collection);
     await scenario.create(page);
 
-    await page.locator("#save-record").click();
-    await expect(page.locator("#admin-status")).toContainText(
-      "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
-    );
+    if (!scenario.savedDuringCreate) {
+      await page.locator("#save-record").click();
+      await expect(page.locator("#admin-status")).toContainText(
+        "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
+      );
+    }
     const created = await page.evaluate(
       (collection) => globalThis.__TEMPLE_TEST_STATE__.records[collection],
       scenario.collection,
