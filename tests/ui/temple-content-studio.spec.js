@@ -296,6 +296,21 @@ for (const scenario of CRUD_CASES) {
       );
       expect(singleton.id).toBe("public");
       expect(singleton.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
+      expect(singleton.defaultSchedule).toEqual([
+        { title: "अभिषेक प्रारंभ", startTime: "07:30" },
+      ]);
+      const deleteCallsBefore = await page.evaluate(
+        () => globalThis.__TEMPLE_TEST_STATE__.calls.filter(
+          (call) => call.name === "deleteTempleContent",
+        ).length,
+      );
+      await page.locator("#delete-record").click({ force: true });
+      const deleteCallsAfter = await page.evaluate(
+        () => globalThis.__TEMPLE_TEST_STATE__.calls.filter(
+          (call) => call.name === "deleteTempleContent",
+        ).length,
+      );
+      expect(deleteCallsAfter).toBe(deleteCallsBefore);
       return;
     }
 
@@ -330,6 +345,26 @@ for (const scenario of CRUD_CASES) {
       { collection: scenario.collection, recordId },
     );
     expect(edited).toBeTruthy();
+    const expectedEditedValue = {
+      templeMemories: edited.tithi,
+      templeSchedules: edited.items[0].title,
+      templeAnnouncements: edited.title,
+      jainQuotes: edited.text,
+      jainCalendar: edited.hindiDate,
+      templeGallery: edited.title,
+    }[scenario.collection];
+    expect(expectedEditedValue).not.toBeUndefined();
+    expect(expectedEditedValue).not.toBe(
+      scenario.collection === "templeMemories" || scenario.collection === "jainCalendar"
+        ? "मार्गशीर्ष कृष्ण द्वितीया"
+        : scenario.collection === "templeSchedules"
+          ? "प्रातः अभिषेक"
+          : scenario.collection === "templeAnnouncements"
+            ? "विशेष सूचना"
+            : scenario.collection === "jainQuotes"
+              ? "अहिंसा परमोधर्मः"
+              : "मंदिर दर्शन",
+    );
 
     page.once("dialog", (dialog) => dialog.accept());
     await page.locator("#delete-record").click();
