@@ -481,7 +481,7 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
       fieldColumns: countColumns(
         document.querySelector("#structured-fields"),
       ),
-    documentWidth: document.documentElement.scrollWidth,
+      documentWidth: document.documentElement.scrollWidth,
       viewportWidth: window.innerWidth,
     };
   });
