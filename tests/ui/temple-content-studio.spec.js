@@ -439,9 +439,9 @@ test("pre-save validation prevents an invalid callable request", async ({
   expect(saveCalls).toBe(0);
 });
 
-test("Content Studio remains usable on mobile and desktop viewports", async ({
-  page,
-}) => {
+test(
+  "Content Studio remains usable on mobile and desktop viewports",
+  async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openWorkspace(page);
   await selectCollection(page, "templeMemories");
@@ -485,9 +485,10 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
 
   expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
   expect(desktopFieldColumns).toBe(2);
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true);
-});
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  },
+);
