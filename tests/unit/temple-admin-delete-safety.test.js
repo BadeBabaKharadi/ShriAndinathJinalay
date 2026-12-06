@@ -45,7 +45,9 @@ describe("temple admin record identity", () => {
     expect(script).toContain("हटाया जा रहा है");
     expect(script).toContain("रिकॉर्ड हटाएँ");
   });
-  it("protects the singleton public site settings document in the UI and callable", async () => {
+  it(
+    "protects the singleton public site settings document in the UI and callable",
+    async () => {
     const script = await read("js/temple-admin.js");
     const functions = await read("functions/temple-content-functions.cjs");
 
@@ -59,6 +61,6 @@ describe("temple admin record identity", () => {
     expect(functions).toContain(
       "The public site settings document cannot be deleted.",
     );
-  });
-
+    },
+  );
 });
