@@ -178,9 +178,10 @@ const CRUD_CASES = [
       });
     },
     async edit(page) {
-      await page.locator('[data-list="items"] [data-key="title"]').first().fill(
-        "विशेष अभिषेक",
-      );
+      await page
+        .locator('[data-list="items"] [data-key="title"]')
+        .first()
+        .fill("विशेष अभिषेक");
     },
   },
   {
