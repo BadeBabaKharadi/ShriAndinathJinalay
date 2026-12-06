@@ -256,7 +256,6 @@ test("validates quotes, Jain calendar dates, gallery URLs and default schedule",
   assert.equal(
     domain.validateGalleryItem({
       id: "hero",
-      date: "2026-12-06",
       fileName: "badebaba-hero.jpg",
     }),
     true,
@@ -281,16 +280,7 @@ test("validates quotes, Jain calendar dates, gallery URLs and default schedule",
   assert.throws(
     () =>
       domain.validateGalleryItem({
-        id: "missing-date",
-        fileName: "legacy.jpg",
-      }),
-    /date must use YYYY-MM-DD/,
-  );
-  assert.throws(
-    () =>
-      domain.validateGalleryItem({
         id: "bad",
-        date: "2026-12-06",
         imageUrl: "javascript:alert(1)",
       }),
     /HTTPS/,
@@ -301,15 +291,22 @@ test("validates quotes, Jain calendar dates, gallery URLs and default schedule",
   );
 });
 
-test("gallery always uses newest-first date ordering and ignores legacy manual order", () => {
-  const records = sortGalleryItems([
-    { id: "older", date: "2026-12-03", order: 0 },
-    { id: "newer", date: "2026-12-04", order: 99 },
-    { id: "same-date-b", date: "2026-12-04", order: 1 },
-    { id: "same-date-a", date: "2026-12-04", order: 2 },
+test("gallery honors saved manual order before legacy date order", () => {
+  const manuallyOrdered = sortGalleryItems([
+    { id: "second", date: "2026-12-04", order: 2 },
+    { id: "first", date: "2026-12-03", order: 1 },
   ]);
   assert.deepEqual(
-    records.map((item) => item.id),
-    ["newer", "same-date-a", "same-date-b", "older"],
+    manuallyOrdered.map((item) => item.id),
+    ["first", "second"],
+  );
+
+  const legacy = sortGalleryItems([
+    { id: "older", date: "2026-12-01" },
+    { id: "newer", date: "2026-12-04" },
+  ]);
+  assert.deepEqual(
+    legacy.map((item) => item.id),
+    ["newer", "older"],
   );
 });
