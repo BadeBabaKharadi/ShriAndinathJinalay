@@ -35,6 +35,15 @@ jobs:
         run: PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install --with-deps chromium
       - name: Run required checks (including read-only formatting validation)
         run: npm run check
+      - name: Capture formatter output for diagnosis
+        if: always()
+        run: npx prettier tests/ui/temple-gallery.spec.js > /tmp/temple-gallery.spec.js
+      - name: Upload formatter output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formatter-output
+          path: /tmp/temple-gallery.spec.js
       - name: Run Functions tests
         working-directory: functions
         run: npm test
