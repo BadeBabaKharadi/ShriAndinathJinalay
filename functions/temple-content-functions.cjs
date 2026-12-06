@@ -168,6 +168,12 @@ async function deleteTempleContentHandler(request) {
   if (!ADMIN_COLLECTIONS.has(collectionName) || !ID_PATTERN.test(id || "")) {
     throw new HttpsError("invalid-argument", "A supported collection and valid content id are required.");
   }
+  if (collectionName === domain.COLLECTIONS.settings && id === "public") {
+    throw new HttpsError(
+      "failed-precondition",
+      "The public site settings document cannot be deleted.",
+    );
+  }
   const db = database();
   const ref = db.collection(collectionName).doc(id);
   const existing = await ref.get();
