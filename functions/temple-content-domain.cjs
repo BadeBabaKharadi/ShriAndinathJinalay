@@ -168,15 +168,27 @@ function validateCalendarEntry(record) {
 }
 
 function sortGalleryItems(records) {
-  return [...records].sort((a, b) => {
-    const dateOrder = String(b.date || "").localeCompare(String(a.date || ""));
-    return dateOrder || String(a.id || "").localeCompare(String(b.id || ""));
+  const items = [...records];
+  const hasManualOrder =
+    items.length > 0 &&
+    items.every(
+      (item) =>
+        item.order !== undefined &&
+        item.order !== null &&
+        item.order !== "",
+    );
+  return items.sort((a, b) => {
+    if (hasManualOrder) {
+      const order = Number(a.order) - Number(b.order);
+      if (order) return order;
+    }
+    return String(b.date || "").localeCompare(String(a.date || "")) ||
+      String(a.id || "").localeCompare(String(b.id || ""));
   });
 }
 
 function validateGalleryItem(record) {
   requireText(record.id, "id", 128);
-  if (!normalizeDate(record.date)) throw new TypeError("date must use YYYY-MM-DD");
   if (!record.fileName && !record.imageUrl) throw new TypeError("fileName or imageUrl is required");
   if (record.imageUrl != null && (typeof record.imageUrl !== "string" || !/^https:\/\//i.test(record.imageUrl))) {
     throw new TypeError("imageUrl must be an HTTPS URL when supplied");
