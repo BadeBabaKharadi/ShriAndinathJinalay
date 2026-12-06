@@ -324,9 +324,9 @@ for (const scenario of CRUD_CASES) {
   });
 }
 
-test("shows a safe, explicit INTERNAL save failure and leaves the record unsaved", async ({
-  page,
-}) => {
+test(
+  "shows a safe, explicit INTERNAL save failure and leaves the record unsaved",
+  async ({ page }) => {
   await openWorkspace(page);
   await selectCollection(page, "jainQuotes");
   await page.locator("#field-text").fill("अहिंसा परमोधर्मः");
@@ -345,12 +345,13 @@ test("shows a safe, explicit INTERNAL save failure and leaves the record unsaved
   const saved = await page.evaluate(
     () => globalThis.__TEMPLE_TEST_STATE__.records.jainQuotes || [],
   );
-  expect(saved).toHaveLength(0);
-});
+    expect(saved).toHaveLength(0);
+  },
+);
 
-test("pre-save validation prevents an invalid callable request", async ({
-  page,
-}) => {
+test(
+  "pre-save validation prevents an invalid callable request",
+  async ({ page }) => {
   await openWorkspace(page);
   await selectCollection(page, "jainCalendar");
   await page.locator("#field-hindiDate").fill("मार्गशीर्ष कृष्ण द्वितीया");
@@ -365,5 +366,6 @@ test("pre-save validation prevents an invalid callable request", async ({
         (call) => call.name === "saveTempleContent",
       ).length,
   );
-  expect(saveCalls).toBe(0);
-});
+    expect(saveCalls).toBe(0);
+  },
+);
