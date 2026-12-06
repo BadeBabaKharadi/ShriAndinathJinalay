@@ -75,7 +75,9 @@ async function installFirebaseMocks(page) {
   // Fail closed for every external request; the Firebase SDK route below is fulfilled locally.
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
-    if (["http://127.0.0.1:4173", "http://localhost:4173"].includes(url.origin)) {
+    if (
+      ["http://127.0.0.1:4173", "http://localhost:4173"].includes(url.origin)
+    ) {
       await route.continue();
       return;
     }
