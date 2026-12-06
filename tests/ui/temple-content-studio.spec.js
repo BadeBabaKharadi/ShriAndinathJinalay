@@ -450,13 +450,11 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
     const nav = document.querySelector(".content-studio-nav");
     const fields = document.querySelector("#structured-fields");
     const shell = document.querySelector(".admin-shell");
+    const countColumns = (element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length;
     return {
-      navigationColumns: getComputedStyle(nav).gridTemplateColumns
-        .split(" ")
-        .filter(Boolean).length,
-      fieldColumns: getComputedStyle(fields).gridTemplateColumns
-        .split(" ")
-        .filter(Boolean).length,
+      navigationColumns: countColumns(nav),
+      fieldColumns: countColumns(fields),
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: window.innerWidth,
       shellWidth: shell.getBoundingClientRect().width,
@@ -473,20 +471,20 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
   );
 
   await page.setViewportSize({ width: 1280, height: 900 });
-  const desktopLayout = await page.evaluate(() => ({
-    navigationColumns: getComputedStyle(
-      document.querySelector(".content-studio-nav"),
-    ).gridTemplateColumns
-      .split(" ")
-      .filter(Boolean).length,
-    fieldColumns: getComputedStyle(
-      document.querySelector("#structured-fields"),
-    ).gridTemplateColumns
-      .split(" ")
-      .filter(Boolean).length,
+  const desktopLayout = await page.evaluate(() => {
+    const countColumns = (element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length;
+    return {
+      navigationColumns: countColumns(
+        document.querySelector(".content-studio-nav"),
+      ),
+      fieldColumns: countColumns(
+        document.querySelector("#structured-fields"),
+      ),
     documentWidth: document.documentElement.scrollWidth,
-    viewportWidth: window.innerWidth,
-  }));
+      viewportWidth: window.innerWidth,
+    };
+  });
 
   expect(desktopLayout.navigationColumns).toBeGreaterThanOrEqual(4);
   expect(desktopLayout.fieldColumns).toBe(2);
