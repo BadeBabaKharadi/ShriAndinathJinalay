@@ -45,4 +45,19 @@ describe("temple admin record identity", () => {
     expect(script).toContain("हटाया जा रहा है");
     expect(script).toContain("रिकॉर्ड हटाएँ");
   });
+  it("protects the singleton public site settings document in the UI and callable", async () => {
+    const script = await read("js/temple-admin.js");
+    const functions = await read("functions/temple-content-functions.cjs");
+
+    expect(script).toContain(
+      'currentCollection() === "templeSiteSettings" && selectedRecord?.id === "public"',
+    );
+    expect(script).toContain("वेबसाइट की सार्वजनिक सेटिंग हटाई नहीं जा सकती।");
+    expect(functions).toContain(
+      'collectionName === domain.COLLECTIONS.settings && id === "public"',
+    );
+    expect(functions).toContain(
+      "The public site settings document cannot be deleted.",
+    );
+  });
 });

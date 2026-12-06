@@ -173,6 +173,21 @@ describe("temple content platform security boundaries", () => {
     expect(functions).toContain("token.templeId !== TEMPLE_ID");
   });
 
+  it("protects the singleton public site settings record from deletion", async () => {
+    const functions = await read("functions/temple-content-functions.cjs");
+    const admin = await read("js/temple-admin.js");
+    expect(functions).toContain(
+      'collectionName === domain.COLLECTIONS.settings && id === "public"',
+    );
+    expect(functions).toContain(
+      '"The public site settings document cannot be deleted."',
+    );
+    expect(admin).toContain(
+      'currentCollection() === "templeSiteSettings" && id === "public"',
+    );
+    expect(admin).toContain("isPublicSettings || !canDeleteTempleRecord");
+  });
+
   it("keeps CRUD restricted to supported collections and stable record IDs", async () => {
     const functions = await read("functions/temple-content-functions.cjs");
     expect(functions).toContain(

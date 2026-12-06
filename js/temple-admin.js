@@ -30,7 +30,10 @@ function currentCollection() {
 }
 
 function syncDeleteButton() {
-  $("delete-record").disabled = !canDeleteTempleRecord(selectedRecord, selectedRecord?.id);
+  const isPublicSettings =
+    currentCollection() === "templeSiteSettings" && selectedRecord?.id === "public";
+  $("delete-record").disabled =
+    isPublicSettings || !canDeleteTempleRecord(selectedRecord, selectedRecord?.id);
 }
 
 const CONTENT_MODULE_COLLECTIONS = {
@@ -239,6 +242,10 @@ function renderStructuredEditor(record = {}) {
       rows.append(row);
     };
     (Array.isArray(record[name]) ? record[name] : []).forEach((item, index) => addRow(item, index));
+    // Editing an existing repeatable row must mark the list as changed so its
+    // values are collected and persisted when the record is saved.
+    rows.addEventListener("input", () => { rows.dataset.touched = "true"; });
+    rows.addEventListener("change", () => { rows.dataset.touched = "true"; });
     const add = document.createElement("button"); add.type = "button"; add.className = "secondary";
     add.textContent = "+ पंक्ति जोड़ें"; add.addEventListener("click", () => { rows.dataset.touched = "true"; addRow(); });
     section.append(rows, add); root.append(section);
@@ -493,6 +500,11 @@ if (!config?.apiKey || !config?.projectId || config.projectId !== platform?.proj
     const button = $("delete-record");
     if (button.disabled) return;
     const id = selectedRecord?.id;
+    if (currentCollection() === "templeSiteSettings" && id === "public") {
+      setStatus("वेबसाइट की सार्वजनिक सेटिंग हटाई नहीं जा सकती।", true);
+      syncDeleteButton();
+      return;
+    }
     if (!canDeleteTempleRecord(selectedRecord, id)) {
       setStatus("हटाने के लिए सूची से मौजूदा रिकॉर्ड चुनें।", true);
       syncDeleteButton();

@@ -22,6 +22,17 @@ npm run dev
 
 Open the local address printed by Vite (normally `http://127.0.0.1:5173`).
 
+## Mandatory formatting before every commit
+
+Run Prettier before creating each commit:
+
+```powershell
+npm run format
+npm run format:check
+```
+
+Review the formatted diff, then commit only when `format:check` passes. The repository installs a pre-commit hook through `npm install` / `npm ci` that formats staged files as an additional safeguard. Do not rely on that hook alone: GitHub web/API commits and some AI coding workflows can bypass local hooks, so the explicit commands above are required for every commit.
+
 ## Required checks
 
 Run all checks before requesting review or deployment:
