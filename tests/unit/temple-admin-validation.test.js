@@ -173,7 +173,7 @@ describe("Temple Admin pre-save validation", () => {
     const recovery = script.slice(partialFailure, partialFailure + 700);
     expect(recovery).toContain("if (batchSavedCount > 0)");
     expect(recovery).toContain("await refreshRecords()");
-    expect(recovery).toContain('finishUploadProgress(');
+    expect(recovery).toContain("finishUploadProgress(");
     expect(recovery).toContain('"error"');
   });
 
