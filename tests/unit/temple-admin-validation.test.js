@@ -166,7 +166,6 @@ describe("Temple Admin pre-save validation", () => {
     expect(save).toBeGreaterThan(validation);
   });
 
-
   it("refreshes saved gallery records after a partial batch upload failure", async () => {
     const script = await read("js/temple-admin.js");
     const partialFailure = script.indexOf("const partialBatch =");
