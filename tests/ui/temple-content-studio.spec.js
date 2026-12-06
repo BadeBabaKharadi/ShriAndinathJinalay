@@ -1,3 +1,5 @@
+import { Buffer } from "node:buffer";
+import { URL } from "node:url";
 import { expect, test } from "@playwright/test";
 
 const FIREBASE_MODULES = {
@@ -71,15 +73,16 @@ const FIREBASE_MODULES = {
 
 async function installFirebaseMocks(page) {
   await page.addInitScript(() => {
+    const clone = (value) => JSON.parse(JSON.stringify(value));
     const state = {
       records: {},
       calls: [],
       failNextSave: false,
       async call(name, payload) {
-        this.calls.push({ name, payload: structuredClone(payload) });
+        this.calls.push({ name, payload: clone(payload) });
         const collection = payload.collection;
         if (name === "getTempleAdminContent") {
-          return structuredClone(this.records[collection] || []);
+          return clone(this.records[collection] || []);
         }
         if (name === "saveTempleContent") {
           if (this.failNextSave) {
