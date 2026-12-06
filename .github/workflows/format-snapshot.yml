@@ -19,5 +19,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run format
-      - name: Print formatted diff for the affected files
-        run: git diff -- .github/copilot-instructions.md .ai/repo-profile.md CONTRIBUTING.md functions/test/temple-content-functions.test.js tests/ui/temple-content-studio.spec.js tests/unit/temple-admin-delete-safety.test.js package.json
+      - name: Print canonical formatted files
+        run: |
+          for file in .github/copilot-instructions.md .ai/repo-profile.md CONTRIBUTING.md functions/test/temple-content-functions.test.js tests/ui/temple-content-studio.spec.js tests/unit/temple-admin-delete-safety.test.js; do
+            echo "===FILE:$file"
+            cat "$file"
+          done
