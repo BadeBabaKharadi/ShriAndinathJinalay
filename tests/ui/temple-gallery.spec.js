@@ -73,9 +73,9 @@ test("temple gallery uses its own dataset and lazy-loaded image batches", async 
   await expect(page.locator(".gallery-tile")).toHaveCount(10);
 });
 
-test("renders the original temple photographs from its independent lazy-loaded dataset", async ({
-  page,
-}) => {
+test(
+  "renders the original temple photographs from its independent lazy-loaded dataset",
+  async ({ page }) => {
   const originalItems = galleryItems.slice(0, 3);
   await mockTempleGalleryFunction(page, originalItems);
   await page.route("**/images/temple/**", (route) =>
