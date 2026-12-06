@@ -72,6 +72,15 @@ const FIREBASE_MODULES = {
 };
 
 async function installFirebaseMocks(page) {
+  // Fail closed for every external request; the Firebase SDK route below is fulfilled locally.
+  await page.route("**/*", async (route) => {
+    const url = new URL(route.request().url());
+    if (["http://127.0.0.1:4173", "http://localhost:4173"].includes(url.origin)) {
+      await route.continue();
+      return;
+    }
+    await route.abort("blockedbyclient");
+  });
   await page.addInitScript(() => {
     const clone = (value) => JSON.parse(JSON.stringify(value));
     const state = {
@@ -143,7 +152,10 @@ async function openWorkspace(page) {
 }
 
 async function selectCollection(page, collection, createNew = true) {
-  await page.locator("#collection").selectOption(collection);
+  const selector = page.locator("#collection");
+  await page.locator(".secondary-content-tools > summary").click();
+  await selector.selectOption(collection);
+  await expect(selector).toBeVisible();
   await expect(page.locator("#structured-fields")).toBeVisible();
   if (createNew) await page.locator("#new-record").click();
 }
