@@ -442,53 +442,53 @@ test("pre-save validation prevents an invalid callable request", async ({
 test(
   "Content Studio remains usable on mobile and desktop viewports",
   async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await openWorkspace(page);
-  await selectCollection(page, "templeMemories");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openWorkspace(page);
+    await selectCollection(page, "templeMemories");
 
-  const mobileNavigationColumns = await page
-    .locator(".content-studio-nav")
-    .evaluate((element) =>
-      getComputedStyle(element).gridTemplateColumns.split(" ").length,
-    );
-  const mobileFieldColumns = await page
-    .locator("#structured-fields")
-    .evaluate((element) =>
-      getComputedStyle(element).gridTemplateColumns.split(" ").length,
-    );
+    const mobileNavigationColumns = await page
+      .locator(".content-studio-nav")
+      .evaluate((element) =>
+        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      );
+    const mobileFieldColumns = await page
+      .locator("#structured-fields")
+      .evaluate((element) =>
+        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      );
 
-  expect(mobileNavigationColumns).toBe(2);
-  expect(mobileFieldColumns).toBe(1);
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true);
-  expect(
-    await page.locator(".admin-shell").evaluate(
-      (element) => element.getBoundingClientRect().width <= window.innerWidth,
-    ),
-  ).toBe(true);
-
-  await page.setViewportSize({ width: 1280, height: 900 });
-
-  const desktopNavigationColumns = await page
-    .locator(".content-studio-nav")
-    .evaluate((element) =>
-      getComputedStyle(element).gridTemplateColumns.split(" ").length,
-    );
-  const desktopFieldColumns = await page
-    .locator("#structured-fields")
-    .evaluate((element) =>
-      getComputedStyle(element).gridTemplateColumns.split(" ").length,
-    );
-
-  expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
-  expect(desktopFieldColumns).toBe(2);
+    expect(mobileNavigationColumns).toBe(2);
+    expect(mobileFieldColumns).toBe(1);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBe(true);
+    expect(
+      await page.locator(".admin-shell").evaluate(
+        (element) => element.getBoundingClientRect().width <= window.innerWidth,
+      ),
+    ).toBe(true);
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    const desktopNavigationColumns = await page
+      .locator(".content-studio-nav")
+      .evaluate((element) =>
+        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      );
+    const desktopFieldColumns = await page
+      .locator("#structured-fields")
+      .evaluate((element) =>
+        getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      );
+
+    expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
+    expect(desktopFieldColumns).toBe(2);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      ).toBe(true);
   },
 );
