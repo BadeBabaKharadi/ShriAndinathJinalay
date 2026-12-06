@@ -25,6 +25,7 @@ This file is the repository-local operating profile for AI agents. It complement
 5. Test desktop/mobile behaviour for user-facing changes.
 6. Validate JSON/data and local assets.
 7. Run `npm run check` (or the affected checks while iterating) before push.
+7.5. Before every commit, run `npm run format`, review the diff, then run `npm run format:check`; do not commit or push while formatting fails. This is mandatory even when committing through GitHub APIs or another path that bypasses local Git hooks.
 8. Monitor CI, inspect actual failures, fix root causes and continue until required checks are green.
 9. Review all affected pages for regressions.
 10. Update SPEC/README/CONTRIBUTING or other docs when documented behaviour changes.
