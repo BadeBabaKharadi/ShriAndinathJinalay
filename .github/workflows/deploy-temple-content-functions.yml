@@ -11,13 +11,20 @@ on:
       - "functions/package.json"
       - "functions/package-lock.json"
       - ".github/workflows/deploy-temple-content-functions.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - "functions/temple-content-functions.cjs"
+      - "functions/temple-content-domain.cjs"
+      - "functions/config.js"
+      - "functions/index.js"
+      - "functions/package.json"
+      - "functions/package-lock.json"
+      - ".github/workflows/deploy-temple-content-functions.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: firebase-functions-production
-  cancel-in-progress: false
 
 jobs:
   test:
@@ -41,9 +48,13 @@ jobs:
 
   deploy:
     name: Deploy temple content callables
+    if: github.event_name == 'workflow_dispatch'
     needs: test
     runs-on: ubuntu-latest
     environment: production
+    concurrency:
+      group: firebase-functions-production
+      cancel-in-progress: false
     steps:
       - name: Check out source
         uses: actions/checkout@v4
