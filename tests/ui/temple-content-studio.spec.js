@@ -438,3 +438,78 @@ test("pre-save validation prevents an invalid callable request", async ({
   );
   expect(saveCalls).toBe(0);
 });
+
+test("Content Studio remains usable on mobile and desktop viewports", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openWorkspace(page);
+  await selectCollection(page, "templeMemories");
+
+  const mobileNavigationColumns = await page
+    .locator(".content-studio-nav")
+    .evaluate(
+      (element) =>
+        element.ownerDocument.defaultView
+          .getComputedStyle(element)
+          .gridTemplateColumns.split(" ").length,
+    );
+  const mobileFieldColumns = await page
+    .locator("#structured-fields")
+    .evaluate(
+      (element) =>
+        element.ownerDocument.defaultView
+          .getComputedStyle(element)
+          .gridTemplateColumns.split(" ").length,
+    );
+
+  expect(mobileNavigationColumns).toBe(2);
+  expect(mobileFieldColumns).toBe(1);
+  expect(
+    await page
+      .locator("html")
+      .evaluate(
+        (element) =>
+          element.scrollWidth <= element.ownerDocument.defaultView.innerWidth,
+      ),
+  ).toBe(true);
+  expect(
+    await page
+      .locator(".admin-shell")
+      .evaluate(
+        (element) =>
+          element.getBoundingClientRect().width <=
+          element.ownerDocument.defaultView.innerWidth,
+      ),
+  ).toBe(true);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  const desktopNavigationColumns = await page
+    .locator(".content-studio-nav")
+    .evaluate(
+      (element) =>
+        element.ownerDocument.defaultView
+          .getComputedStyle(element)
+          .gridTemplateColumns.split(" ").length,
+    );
+  const desktopFieldColumns = await page
+    .locator("#structured-fields")
+    .evaluate(
+      (element) =>
+        element.ownerDocument.defaultView
+          .getComputedStyle(element)
+          .gridTemplateColumns.split(" ").length,
+    );
+
+  expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
+  expect(desktopFieldColumns).toBe(2);
+  expect(
+    await page
+      .locator("html")
+      .evaluate(
+        (element) =>
+          element.scrollWidth <= element.ownerDocument.defaultView.innerWidth,
+      ),
+  ).toBe(true);
+});
