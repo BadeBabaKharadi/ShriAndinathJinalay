@@ -1,0 +1,27 @@
+name: Temporary Prettier snapshot
+
+on:
+  push:
+    branches:
+      - feat/137-admin-responsive-layout-coverage
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Format and emit canonical file
+        run: |
+          npx prettier --write tests/ui/temple-content-studio.spec.js
+          echo "FORMATTER_OUTPUT_BEGIN"
+          base64 -w0 tests/ui/temple-content-studio.spec.js
+          echo
+          echo "FORMATTER_OUTPUT_END"
