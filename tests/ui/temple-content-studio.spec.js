@@ -451,11 +451,9 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
     const fields = document.querySelector("#structured-fields");
     const shell = document.querySelector(".admin-shell");
     return {
-      navigationColumns: getComputedStyle(nav).gridTemplateColumns
-        .split(" ")
+      navigationColumns: getComputedStyle(nav).gridTemplateColumns.split(" ")
         .filter(Boolean).length,
-      fieldColumns: getComputedStyle(fields).gridTemplateColumns
-        .split(" ")
+      fieldColumns: getComputedStyle(fields).gridTemplateColumns.split(" ")
         .filter(Boolean).length,
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: window.innerWidth,
