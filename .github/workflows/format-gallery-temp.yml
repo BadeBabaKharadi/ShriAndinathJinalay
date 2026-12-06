@@ -1,10 +1,8 @@
 name: Temporary gallery formatter
 
 on:
-  pull_request:
-    branches: [master]
-    paths:
-      - tests/ui/temple-gallery.spec.js
+  push:
+    branches: [feat/temple-gallery-mobile-polish]
 
 permissions:
   contents: read
