@@ -462,9 +462,12 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
   expect(mobileNavigationColumns).toBe(2);
   expect(mobileFieldColumns).toBe(1);
   expect(
-    await page.evaluate(
-      (element) => element.scrollWidth <= element.ownerDocument.defaultView.innerWidth,
-    ),
+    await page
+      .locator("html")
+      .evaluate(
+        (element) =>
+          element.scrollWidth <= element.ownerDocument.defaultView.innerWidth,
+      ),
   ).toBe(true);
   expect(
     await page
@@ -492,8 +495,11 @@ test("Content Studio remains usable on mobile and desktop viewports", async ({
   expect(desktopNavigationColumns).toBeGreaterThanOrEqual(4);
   expect(desktopFieldColumns).toBe(2);
   expect(
-    await page.evaluate(
-      (element) => element.scrollWidth <= element.ownerDocument.defaultView.innerWidth,
-    ),
+    await page
+      .locator("html")
+      .evaluate(
+        (element) =>
+          element.scrollWidth <= element.ownerDocument.defaultView.innerWidth,
+      ),
   ).toBe(true);
 });
