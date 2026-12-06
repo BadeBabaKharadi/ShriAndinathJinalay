@@ -73,6 +73,7 @@ test(
     await expect(page.locator(".gallery-tile")).toHaveCount(10);
   },
 );
+
 test(
   "renders the original temple photographs from its independent lazy-loaded dataset",
   async ({ page }) => {
@@ -97,6 +98,7 @@ test(
     await expect(firstImage).toHaveJSProperty("naturalWidth", 240);
   },
 );
+
 test(
   "temple gallery shows a clear empty state when no temple photos are present",
   async ({ page }) => {
@@ -109,69 +111,71 @@ test(
     await expect(page.locator("#gallery-loader")).toBeHidden();
   },
 );
-test("date filters narrow the newest-first gallery and reset pagination", async ({
-  page,
-}) => {
-  const datedItems = [
-    {
-      fileName: "jan-1.jpg",
-      title: "जनवरी",
-      date: "2025-01-12",
-      order: 99,
-    },
-    {
-      fileName: "dec-1.jpg",
-      title: "दिसंबर",
-      date: "2025-12-02",
-      order: 1,
-    },
-    {
-      fileName: "dec-2.jpg",
-      title: "दिसंबर दूसरा",
-      date: "2025-12-01",
-      order: 2,
-    },
-    {
-      fileName: "jan-2.jpg",
-      title: "जनवरी दूसरा",
-      date: "2026-01-03",
-      order: 0,
-    },
-  ];
-  await mockTempleGalleryFunction(page, datedItems);
-  await page.route("**/images/temple/**", (route) =>
-    route.fulfill({
-      contentType: "image/svg+xml",
-      body: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"></svg>',
-    }),
-  );
 
-  await page.goto("/temple-gallery.html");
-  await expect(page.locator("#gallery-filter-panel")).toBeHidden();
-  await expect(page.locator("#gallery-filter-clear")).toBeHidden();
-  const tiles = page.locator(".gallery-tile");
-  await expect(tiles).toHaveCount(4);
-  await expect(tiles.nth(0)).toContainText("जनवरी दूसरा");
-  await expect(tiles.nth(1)).toContainText("दिसंबर");
-  await expect(tiles.nth(2)).toContainText("दिसंबर दूसरा");
-  await expect(tiles.nth(3)).toContainText("जनवरी");
+test(
+  "date filters narrow the newest-first gallery and reset pagination",
+  async ({ page }) => {
+    const datedItems = [
+      {
+        fileName: "jan-1.jpg",
+        title: "जनवरी",
+        date: "2025-01-12",
+        order: 99,
+      },
+      {
+        fileName: "dec-1.jpg",
+        title: "दिसंबर",
+        date: "2025-12-02",
+        order: 1,
+      },
+      {
+        fileName: "dec-2.jpg",
+        title: "दिसंबर दूसरा",
+        date: "2025-12-01",
+        order: 2,
+      },
+      {
+        fileName: "jan-2.jpg",
+        title: "जनवरी दूसरा",
+        date: "2026-01-03",
+        order: 0,
+      },
+    ];
+    await mockTempleGalleryFunction(page, datedItems);
+    await page.route("**/images/temple/**", (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"></svg>',
+      }),
+    );
 
-  await page.locator("#gallery-sort").selectOption("date-asc");
-  await expect(tiles.first()).toContainText("जनवरी");
-  await page.locator("#gallery-sort").selectOption("date-desc");
-  await expect(tiles.first()).toContainText("जनवरी दूसरा");
-  await page.locator("#gallery-filter-toggle").click();
-  await expect(page.locator("#gallery-filter-panel")).toBeVisible();
-  await page.locator("#gallery-filter-year").selectOption("2025");
-  await expect(tiles).toHaveCount(3);
-  await page.locator("#gallery-filter-month").selectOption("12");
-  await expect(tiles).toHaveCount(2);
-  await page.locator("#gallery-filter-date").fill("2025-12-01");
-  await expect(tiles).toHaveCount(1);
-  await expect(tiles.first()).toContainText("दिसंबर दूसरा");
-  await page.locator("#gallery-filter-clear").click();
-  await expect(tiles).toHaveCount(4);
-});
+    await page.goto("/temple-gallery.html");
+    await expect(page.locator("#gallery-filter-panel")).toBeHidden();
+    await expect(page.locator("#gallery-filter-clear")).toBeHidden();
+    const tiles = page.locator(".gallery-tile");
+    await expect(tiles).toHaveCount(4);
+    await expect(tiles.nth(0)).toContainText("जनवरी दूसरा");
+    await expect(tiles.nth(1)).toContainText("दिसंबर");
+    await expect(tiles.nth(2)).toContainText("दिसंबर दूसरा");
+    await expect(tiles.nth(3)).toContainText("जनवरी");
+
+    await page.locator("#gallery-sort").selectOption("date-asc");
+    await expect(tiles.first()).toContainText("जनवरी");
+    await page.locator("#gallery-sort").selectOption("date-desc");
+    await expect(tiles.first()).toContainText("जनवरी दूसरा");
+    await page.locator("#gallery-filter-toggle").click();
+    await expect(page.locator("#gallery-filter-panel")).toBeVisible();
+    await page.locator("#gallery-filter-year").selectOption("2025");
+    await expect(tiles).toHaveCount(3);
+    await page.locator("#gallery-filter-month").selectOption("12");
+    await expect(tiles).toHaveCount(2);
+    await page.locator("#gallery-filter-date").fill("2025-12-01");
+    await expect(tiles).toHaveCount(1);
+    await expect(tiles.first()).toContainText("दिसंबर दूसरा");
+    await page.locator("#gallery-filter-clear").click();
+    await expect(tiles).toHaveCount(4);
+  },
+);
 
 test(
   "temple gallery uses a compact mobile layout with consistent photo cards",
