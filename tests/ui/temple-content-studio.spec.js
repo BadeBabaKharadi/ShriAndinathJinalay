@@ -246,7 +246,7 @@ const CRUD_CASES = [
 ];
 
 for (const scenario of CRUD_CASES) {
-  test(`${scenario.collection}: create, edit and safely deactivate records`, async ({
+  test(`${scenario.collection}: exercises safe editing and CRUD boundaries`, async ({
     page,
   }) => {
     await openWorkspace(page);
