@@ -174,9 +174,9 @@ test("date filters narrow the newest-first gallery and reset pagination", async 
 });
 
 
-test("temple gallery uses a compact mobile layout with consistent photo cards", async ({
-  page,
-}) => {
+test(
+  "temple gallery uses a compact mobile layout with consistent photo cards",
+  async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await mockTempleGalleryFunction(page, galleryItems.slice(0, 2));
   await page.route("**/images/temple/**", (route) =>
@@ -203,5 +203,6 @@ test("temple gallery uses a compact mobile layout with consistent photo cards", 
   expect(heroBox.height).toBeLessThan(210);
   expect(imageBox.width / imageBox.height).toBeCloseTo(1, 1);
   expect(navBox.width).toBeLessThan(390);
-  expect(navBox.x).toBeGreaterThan(0);
-});
+    expect(navBox.x).toBeGreaterThan(0);
+  },
+);
