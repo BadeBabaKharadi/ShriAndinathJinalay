@@ -173,7 +173,6 @@ test("date filters narrow the newest-first gallery and reset pagination", async 
   await expect(tiles).toHaveCount(4);
 });
 
-
 test(
   "temple gallery uses a compact mobile layout with consistent photo cards",
   async ({ page }) => {
@@ -203,6 +202,6 @@ test(
     expect(heroBox.height).toBeLessThan(210);
     expect(imageBox.width / imageBox.height).toBeCloseTo(1, 1);
     expect(navBox.width).toBeLessThan(390);
-      expect(navBox.x).toBeGreaterThan(0);
+    expect(navBox.x).toBeGreaterThan(0);
   },
 );
