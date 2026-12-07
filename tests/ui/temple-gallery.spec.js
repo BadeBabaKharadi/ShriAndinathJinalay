@@ -233,6 +233,7 @@ test(
     await expect(firstTile).toBeFocused();
   },
 );
+
 test(
   "gallery lightbox supports mobile swipe and disables navigation at collection boundaries",
   async ({ page }) => {
