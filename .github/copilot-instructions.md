@@ -151,7 +151,7 @@ Formatting is mandatory for every human and AI/GitHub Copilot change. Do not cre
 5. Stage the formatted files and only then commit. Re-run `npm run format:check` after any subsequent edits.
 6. Before opening/updating a PR, run `npm run check` (or document any environment limitation and run all applicable checks).
 
-The repository's installed `.githooks/pre-commit` hook also formats staged files automatically. It is a safety net, not a replacement for explicitly running `npm run format` and `npm run format:check`. AI agents that create commits through GitHub APIs, web interfaces or other paths that do not execute local Git hooks MUST run the formatter and check explicitly before creating each commit.
+The repository's installed `.githooks/pre-commit` hook also formats staged files automatically. It is a safety net, not a replacement for explicitly running `npm run format` and `npm run format:check`. AI agents that create commits through GitHub APIs, web interfaces or other paths that do not execute local Git hooks MUST run `npx prettier --write <every changed supported file>` followed by `npx prettier --check <the same files>` explicitly before creating each commit. Do not rely on `npm run format` alone unless its file patterns include every changed file.
 
 ## 13. CI Discipline
 

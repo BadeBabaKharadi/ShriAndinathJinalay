@@ -27,7 +27,7 @@ This file is the repository-local operating profile for AI agents. It complement
 4. Add/update unit, integration, link and browser/UI coverage as applicable.
 5. Test desktop/mobile behaviour for user-facing changes.
 6. Validate JSON/data and local assets.
-7. Before every commit, run `npm run format`, review the diff, then run `npm run format:check`; do not commit or push while formatting fails. This is mandatory even when committing through GitHub APIs or another path that bypasses local Git hooks.
+7. Before every commit, format every changed supported file with Prettier and run Prettier check against that exact changed-file set; review the diff and do not commit while formatting fails. Local Git hooks format staged files and run the full formatting gate before push. GitHub/API commits bypass local hooks, so agents must explicitly run Prettier on all changed files before each such commit.
 8. Run `npm run check` (or the affected checks while iterating) before push.
 9. Monitor CI, inspect actual failures, fix root causes and continue until required checks are green.
 10. Review all affected pages for regressions.

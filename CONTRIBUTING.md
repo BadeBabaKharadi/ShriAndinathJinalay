@@ -24,6 +24,8 @@ Open the local address printed by Vite (normally `http://127.0.0.1:5173`).
 
 ## Mandatory formatting before every commit
 
+Prettier is enforced at save, commit and push time. Install the recommended `Prettier - Code formatter` VS Code extension when prompted. Save formats the current file automatically. The installed pre-commit hook formats staged supported files; the pre-push hook runs the complete read-only formatting check and blocks a push if anything is unformatted. GitHub/API-based commits bypass local hooks, so AI agents and web-based edits must explicitly run `npm run format` and `npm run format:check` before each commit.
+
 Run Prettier before creating each commit:
 
 ```powershell
