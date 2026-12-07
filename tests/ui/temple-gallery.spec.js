@@ -286,7 +286,6 @@ test("gallery lightbox supports mobile swipe and disables navigation at collecti
   await expect(dialog.locator(".gallery-lightbox__next")).toBeDisabled();
 });
 
-
 test("gallery lightbox fits the full image and provides zoom controls", async ({
   page,
 }) => {
