@@ -657,3 +657,8 @@
   }
 
 }
+
+/* Sentinel used to append the next Kalash card batch near the viewport. */
+.kalash-load-sentinel {
+  min-height: 1px;
+}
