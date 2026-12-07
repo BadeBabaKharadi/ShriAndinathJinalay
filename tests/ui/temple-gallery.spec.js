@@ -285,3 +285,47 @@ test("gallery lightbox supports mobile swipe and disables navigation at collecti
   );
   await expect(dialog.locator(".gallery-lightbox__next")).toBeDisabled();
 });
+
+test("gallery lightbox fits the full image and provides zoom controls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await mockTempleGalleryFunction(page, galleryItems.slice(0, 2));
+  await page.route("**/images/temple/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200"></svg>',
+    }),
+  );
+
+  await page.goto("/temple-gallery.html");
+  await page.locator(".gallery-tile").first().click();
+
+  const dialog = page.locator(".gallery-lightbox");
+  const stage = dialog.locator(".gallery-lightbox__stage");
+  const image = dialog.locator(".gallery-lightbox__image");
+  await expect(dialog).toBeVisible();
+  await expect(image).toBeVisible();
+  await expect(image).toHaveJSProperty("naturalWidth", 1600);
+
+  const stageBox = await stage.boundingBox();
+  const imageBox = await image.boundingBox();
+  expect(imageBox.x).toBeGreaterThanOrEqual(stageBox.x - 1);
+  expect(imageBox.y).toBeGreaterThanOrEqual(stageBox.y - 1);
+  expect(imageBox.x + imageBox.width).toBeLessThanOrEqual(
+    stageBox.x + stageBox.width + 1,
+  );
+  expect(imageBox.y + imageBox.height).toBeLessThanOrEqual(
+    stageBox.y + stageBox.height + 1,
+  );
+
+  await dialog.locator('[data-zoom="in"]').click();
+  await expect(dialog.locator(".gallery-lightbox__zoom-level")).toHaveText(
+    "150%",
+  );
+  await dialog.locator('[data-zoom="reset"]').click();
+  await expect(dialog.locator(".gallery-lightbox__zoom-level")).toHaveText(
+    "100%",
+  );
+  await expect(dialog.locator('[data-zoom="out"]')).toBeEnabled();
+});
