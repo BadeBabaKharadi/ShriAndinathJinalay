@@ -32,10 +32,11 @@ test("Chaturmas gallery loads its ES module and renders poster batches", async (
   await expect(tiles).toHaveCount(8);
   await expect(tiles.first()).toContainText("चातुर्मास चित्र 10");
   await expect(tiles.first().locator("img")).toHaveAttribute("loading", "lazy");
-  await expect(page.locator("#gallery-loader")).toBeHidden();
+  await expect(page.locator("#gallery-loader")).toBeVisible();
 
   await page.locator("#gallery-sentinel").scrollIntoViewIfNeeded();
   await expect(tiles).toHaveCount(10);
+  await expect(page.locator("#gallery-loader")).toBeHidden();
   await expect(page.locator("#gallery-end")).toBeVisible();
   expect(pageErrors).toEqual([]);
 });
