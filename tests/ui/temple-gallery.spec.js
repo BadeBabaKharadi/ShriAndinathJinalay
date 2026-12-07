@@ -250,11 +250,31 @@ test("gallery lightbox supports mobile swipe and disables navigation at collecti
   await expect(dialog).toBeVisible();
   await expect(dialog.locator(".gallery-lightbox__previous")).toBeDisabled();
   const stage = dialog.locator(".gallery-lightbox__stage");
-  await stage.dispatchEvent("touchstart", {
-    changedTouches: [{ clientX: 320 }],
-  });
-  await stage.dispatchEvent("touchend", {
-    changedTouches: [{ clientX: 100 }],
+  await stage.evaluate((element) => {
+    const startTouch = new Touch({
+      identifier: 1,
+      target: element,
+      clientX: 320,
+      clientY: 100,
+    });
+    const endTouch = new Touch({
+      identifier: 1,
+      target: element,
+      clientX: 100,
+      clientY: 100,
+    });
+    element.dispatchEvent(
+      new TouchEvent("touchstart", {
+        changedTouches: [startTouch],
+        bubbles: true,
+      }),
+    );
+    element.dispatchEvent(
+      new TouchEvent("touchend", {
+        changedTouches: [endTouch],
+        bubbles: true,
+      }),
+    );
   });
   await expect(dialog.locator(".gallery-lightbox__counter")).toHaveText(
     "2 / 3",
