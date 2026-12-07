@@ -246,7 +246,9 @@ const CRUD_CASES = [
       await page.locator("#field-title").fill("मंदिर दर्शन");
       await page.locator("#field-subtitle").fill("प्रातःकालीन दृश्य");
       await page.locator("#field-date").fill("2026-12-06");
-      await page.locator("#field-imageAlt").fill("मंदिर में प्रातःकालीन अभिषेक");
+      await page
+        .locator("#field-imageAlt")
+        .fill("मंदिर में प्रातःकालीन अभिषेक");
       await page.locator("#media-file").setInputFiles({
         name: "mandir.jpg",
         mimeType: "image/jpeg",
@@ -259,7 +261,9 @@ const CRUD_CASES = [
     },
     async edit(page) {
       await page.locator("#field-title").fill("श्री जिनालय दर्शन");
-      await page.locator("#field-imageAlt").fill("श्री जिनालय का विस्तृत दृश्य");
+      await page
+        .locator("#field-imageAlt")
+        .fill("श्री जिनालय का विस्तृत दृश्य");
     },
   },
 ];
@@ -360,7 +364,9 @@ for (const scenario of CRUD_CASES) {
     }
     if (scenario.collection === "templeSchedules") {
       expect(edited.items[0].displayTime).toBe("प्रातः ८:००");
-      expect(edited.items[0].description).toBe("मंगल अभिषेक एवं शांतिधारा");
+      expect(edited.items[0].description).toBe(
+        "मंगल अभिषेक एवं शांतिधारा",
+      );
     }
 
     page.once("dialog", (dialog) => dialog.accept());
