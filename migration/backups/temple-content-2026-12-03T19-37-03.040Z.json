@@ -1,0 +1,2168 @@
+{
+  "createdAt": "2026-12-03T19:37:01.613Z",
+  "projectId": "jain-community-platform",
+  "databaseId": "jcp-firestore-db-001",
+  "documents": [],
+  "createdDocuments": [
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0001",
+      "sourceHash": "e7854dfab648f456b293ce68c9d4ce30a836b639782c1227e8db4eeeb303b417"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0002",
+      "sourceHash": "a675d7b77259bf6de1b2522625a8f7b4ca68f84d68bf6839aaeb06b95c18f0f6"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0003",
+      "sourceHash": "bde767401578b252badd1f040d362c5b54710b5f514aa60daf4642c3ed8b4d15"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0004",
+      "sourceHash": "c9f65d2c9e72c6f3ccca93959fa77f2de6750702d62bc17cf8ef0f3bb23ffb97"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0005",
+      "sourceHash": "9733b4e55b87d747ce4c90b53a55f91fede9b13d3e9a1957fbe495cea695511f"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0006",
+      "sourceHash": "de302cb1871d1f39e53ddf0c5b4351321c433d9d2d79ec4891ef14a217816c1e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0007",
+      "sourceHash": "643e66db559a15fff55f0027e9c2276555eb0c386b3e488ba5057465dddd818b"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0008",
+      "sourceHash": "1565a5f625f15682ead52ff291fda3deefff378a79217e1a56506f8f31bc1899"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0009",
+      "sourceHash": "afb7a1b8e6edb3935f24ca183ead3690c954a1634e4ccbb774f05ac5e577a12a"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0010",
+      "sourceHash": "2228736a195979587420b5ae2b2c303d6b507cc89ada797cf0e3c405604248f7"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0011",
+      "sourceHash": "efa4fdc8296d51a72bc49d84316a5aadf3286dce6343c88e7601574df6afeeb9"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0012",
+      "sourceHash": "bed11cddd4909cab2e1f1acfeb1a597b61f635df6f191e1ebafe37f5f64da51d"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0013",
+      "sourceHash": "598c65f30c5fed72230032db034134a42af41801bfb41a17bf07daf1b678f6cc"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0014",
+      "sourceHash": "9932f1d0baacc941dc0e6f9ee8342ba4c393177f7bb47c2d67e297fc31fc1e39"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0015",
+      "sourceHash": "c5570173f55b68d1c4ed39c7def9c6566b096895b6da6d7bd8f80c10fb545311"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0016",
+      "sourceHash": "4c1a13b472012fd67bef43a56b3800dfb38d68e4e2d8d70a52e740c787a1bc7a"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0017",
+      "sourceHash": "cd94eb15d34ef0f0cdb13ad192faf4ad9b58882e3e618e082c08891124599562"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0018",
+      "sourceHash": "aacaff0dbdfb081d4cca211f6193c87eea2260cbde538d15d773a33aa4cdccd5"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0019",
+      "sourceHash": "02acc9ee601507bd86d10affad7e1c99d5cc45620072df99d53775cdb993d0e2"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0020",
+      "sourceHash": "88e4f1cf339dd002763492feeec6afe6d7ab24ed61b2a485168ba948513ec5a7"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0021",
+      "sourceHash": "72df0941d976a0bbb5576ce5ebd948a0d13f5fc19e4795fc1bd53bd947e0f1fa"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0022",
+      "sourceHash": "7fb790718ae9bc4b5bd7d35e01a09781198d05b1fee495e68049a62723a27857"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0023",
+      "sourceHash": "32ae8cc27d3eaaad684d459a1c146e950dc98344ee8613c5a7707e40a62d6dad"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0024",
+      "sourceHash": "375c6c88162540399af7da45df90f718bd3c739aa8b1fc49e904493400e507da"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0025",
+      "sourceHash": "99f590fef32806f1d291ac4ad44d2df79dc99c4b73e973b4b8818e29f3e4b925"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0026",
+      "sourceHash": "e12297610d5aead897c1d8551c70fe330a5de64a943fd0a6f80e7e739238c89e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0027",
+      "sourceHash": "7382cb15cb79fb4da0b0417e4bcd8b24899315ee6739b7b33bc2f23f9d44d55e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0028",
+      "sourceHash": "7c5ebb8b81fd0043d341791678c58666146efe00dcbbc117292bd0223cceb69e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0029",
+      "sourceHash": "ba5d4f561245e96863667baa2be125efd24738a61d598b72cffb7ed0e2f7d64d"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0030",
+      "sourceHash": "5439ecc8d372b2424b74b73aec58a9ef6e04905a9421ac3de352267bf3d3cca2"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0031",
+      "sourceHash": "63c88a97e0ab3e362e11bd322fe98b5bcdd5b14a9c50ac52d79646711bba4951"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0032",
+      "sourceHash": "040d18d8f1d42e8201476518a45d9966e71b6cdc0ae83625248960bed0a15499"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0033",
+      "sourceHash": "38f4348cb5c4159b8d82353226728775da5934e647e15e7efc246ebe43151ef0"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0034",
+      "sourceHash": "6174800f08e21d8ae5ac3fb62dd66c04f724dd0ce2cd75b95e6d282a676293de"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0035",
+      "sourceHash": "ecda50fc9a50ef7628cbd75f0ca4f93072c819ad254afead939d24956084d51f"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0036",
+      "sourceHash": "24f1c23ebbf0ec0fcfffab6fcb19796b9e7b40c6dd508ebe82570ab0d7869e91"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0037",
+      "sourceHash": "2584ddcd4b07cd6a15b94ae8e6acf971e68e20a5e3ee69dfc58690fea7b4fcfc"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0038",
+      "sourceHash": "2a304dad34d1b7d810630fcaba7758c23ec66c11277886d7d9e909494e443584"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0039",
+      "sourceHash": "6dd1980dbc7567473cae38675f2838a8064ab9de88d5a10cdedfa1434cbae234"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0040",
+      "sourceHash": "73fea2fbc6f655b1f966383b9f1763b8cd1573fdd1a02782c521d0b7cc54ef11"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0041",
+      "sourceHash": "0ca1a0605755b5383ead3f8f89dccf6565dc97f5d96b6ad1565ac659fa859648"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0042",
+      "sourceHash": "3f7c8ce55de6dcb0a189242c7baf84b7b4e47edf6ec5924943b705e4a8e56d1f"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0043",
+      "sourceHash": "809e752d4b424ff84942d92eb58772202ef0906a03307abf658fc8aca2bf86ed"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0044",
+      "sourceHash": "63109dffcaed9204c05c00a3e6f76c6ed94541b559490f7a438fcb4796db8598"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0045",
+      "sourceHash": "29c251a787dcad1486e53d62e66e9e68dd024202b3ef3b1929e385bff908d698"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0046",
+      "sourceHash": "2d547b972f3dabdc78dcabe7726431e3bc2ad68db9401ffd8c6048522163b8ff"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0047",
+      "sourceHash": "d7c94f6c310ed8bf7424ba8353fbecc49c9d670e520a1ca739ada91a73e1b56e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0048",
+      "sourceHash": "f69b56e7f0c97504732ab9be53f40fb6378c7692a6bee0dbd39822be7163d38b"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0049",
+      "sourceHash": "352abe8f78123d1f42f3cfc5648b5ece8f58f5057ac6ae3ae6d076d1dc0cfc78"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0050",
+      "sourceHash": "fe43166eed79fa835068394b1856c26dc36b2f6022620e573b1ea4ef47e39f6b"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0051",
+      "sourceHash": "d761c4df275ec965ec83e72639051d943e1bf03a49b80115edcbdacc41136ef3"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0052",
+      "sourceHash": "252a6ae605fb2b0647fbc7e71c88a69cbf9acfa8511e45fbfec2ac3d45d2196e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0053",
+      "sourceHash": "cf2cc58c397942fbae9f529690e413fc9c76f140ea0e83dcefe7d0ecddc26702"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0054",
+      "sourceHash": "ed8d7a569203ec13159c7c604f8270ddf01df642da70dbe07568694207a94f6d"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0055",
+      "sourceHash": "779bffedd7a07c55a587959b284bd40a7389e18e2be435acf27f17e6ecc8b1af"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0056",
+      "sourceHash": "979e60268b95ce7a68443d50e5c2cc17aac5063f60a8944560042de96cf60894"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0057",
+      "sourceHash": "6eb29d956d3cb0724fa8a6effe3203bace913a0882e588616780d2d0aa656b5c"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0058",
+      "sourceHash": "efb151c7497db9e2c1be5e0816bd950f5b55210b95987fc94aa0f2319d98a35b"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0059",
+      "sourceHash": "fb97f8948a0eb05f121a82b1f1bfbc164fb787f95a3a2425b8dddc7f04f96eef"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0060",
+      "sourceHash": "a703ad96ea9a6c178fc28f48855a438f3dc14fe2272dfb75fe573393cbdd48c3"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0061",
+      "sourceHash": "0c012e3d0d06e8184b218c09abf4d03c239f062c5670535007554da31cd73521"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0062",
+      "sourceHash": "cbf1237969df94cc5db3a9dd78ec7f6d5f4e80fc6d10ddcd1edace8c3d5b1bb0"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0063",
+      "sourceHash": "3e9542884ef634b5aed8358e8ce9ecedc26782511ec4563b14f7f58a809f10a0"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0064",
+      "sourceHash": "c281e1c8a5c4e77152b24e475b816f9e2757f1a0a0e8bc2943e4f49924692ef3"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0065",
+      "sourceHash": "61bc19b96cad8695053b09054a926b207c0240eff0c87ed5b3525fa072dffcd9"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0066",
+      "sourceHash": "2fa29c5cfbea8dd501807981b34a634906abf8f0be9351381c0499595d6bdf52"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0067",
+      "sourceHash": "6fa0f401e861782603640242e926f830356a9d08fbf7fa74cea13be3f9a755f3"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0068",
+      "sourceHash": "ccf08f7cc255f1eb1db54382a934bf675173851c1677d1b9ef58e51bf1e17b0a"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0069",
+      "sourceHash": "38885c21f7348fa504c6dbff2e3df77734ed5f9b78e1d2e4558fab971d335539"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0070",
+      "sourceHash": "86db042e457992cfc81974ee5aab2368730b17f5b0d160fbffc36c5ef0c7985d"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0071",
+      "sourceHash": "f3450c5e5a0545c3ca073e6316b08f4078baff74af33183bfb64892c2af09836"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0072",
+      "sourceHash": "5f60e1b53486dbe9b1aefa3ab0b92a60fb545bf4e47ace63239c6bb587430606"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0073",
+      "sourceHash": "beeb4e21712ffadde74ee76c99cadfb4cf39f336bfbddac901cb83176f5097db"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0074",
+      "sourceHash": "f14a8039a855715d27b7aa173c4351d8497161281c261f045e3ea9e044c7da9a"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0075",
+      "sourceHash": "8d2129e6aca87980bab4be4f712021497275d0da65cd5e74e77c1a0c201d4f43"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0076",
+      "sourceHash": "52dc9433c7441a95ee83174a5cd94491911e3b0000a58f65a804bd6e5baa7b55"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0077",
+      "sourceHash": "dbc8d9274d1f069a15d47fa9ab972c7fdfd01240364ab52b19e46a7a7c308070"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0078",
+      "sourceHash": "15fff9e1438e96d166bf205481bbd6709fad961116763bb52e779f8c0e23992a"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0079",
+      "sourceHash": "29f101e603873eda7f1957414d9f1eda23f2188ff6fe9a6500fe2632fdfa9c8a"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0080",
+      "sourceHash": "c3a1ba1ec2dfee41037437d5f666104547eca691d77add365b02b5abd5416d1a"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0081",
+      "sourceHash": "416d6c53028aa5f209cada21a4d0c80ebb84fe97f2d0e16c8a29a85a3991309e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0082",
+      "sourceHash": "9a8ba8db2019259a56fdfd8f4df0654753e3bd7671bb41d10fe1d9f1daa99b64"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0083",
+      "sourceHash": "54cb02af4ce59dfcc362a71e8d9331d0b8fe659d3825ba9fe0d6f2b14804db4e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0084",
+      "sourceHash": "d74894cf35f383a9e242e4a169747de7118ada23580d72b9318b34e901653b31"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0085",
+      "sourceHash": "d309643bb4d358fdeb544656eb3db6c5b190aeccc93d02260b5c6643df2beb12"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0086",
+      "sourceHash": "a05d020cde3412ef7ea1c21576e75ebd02717d49a366858190c0360e84aadd5d"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0087",
+      "sourceHash": "d6164005a448e1a441006053b778180856836865f4bce12c20182519955b5af9"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0088",
+      "sourceHash": "854bcd214b99d8a607ae2e081d66fd71b117d52905216858cb5fe811786d8da4"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0089",
+      "sourceHash": "382071ff75cc0c67888c206c89de3f7c000541238fea75f140cb628b7cf45e9d"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0090",
+      "sourceHash": "24ee0e0e44eb7b436c5a8bfd3c6b02d834fad56c7276dc35be4a9918b5bb203c"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0091",
+      "sourceHash": "cc50bbadd521aad4e46040c95e52956d116ea28395f97e31e1108162dead2a78"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0092",
+      "sourceHash": "0a1d859c1be6fd35c2c14b4af9393b5538cad8649a389e0891492590e7496af0"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0093",
+      "sourceHash": "9a5bceb596c7506f0ae4a59eaea21b87123b3893d202db64acde7a64c6d1ac67"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0094",
+      "sourceHash": "d6c40e0d25b35539474e40332d2d4cd61799fabb76acb668e53eaf8fcb9b1711"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0095",
+      "sourceHash": "0aeaefcd2f2d904a2ce532b8b0df0c2ebc50b8377fbd3ef6a71c08f6081234e7"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0096",
+      "sourceHash": "38a473d464c614c1611d075d49038a8cb9a9efbffc828e131a78b28eda45ee0a"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0097",
+      "sourceHash": "a29b23f92e7184a1c804bf394ee006c5bfa3fe258e714dc859652ff64f75b1a9"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0098",
+      "sourceHash": "8c785d2573093a709b6ad10ee408b755c2315d4e092b9e74bd6a3144bdf5350e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0099",
+      "sourceHash": "ae0a9d3c13d0cd0adf293d3606042e06e1c1274e3577e171bad053652cb82f07"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0100",
+      "sourceHash": "4086ef79a338daaafb87c9b88fb1bf0276dcb2d3f5208a751209ec09218906b9"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0101",
+      "sourceHash": "140a20babb7da4c80fd021be1c6563d80406be9b7193653f64060088fe83462b"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0102",
+      "sourceHash": "f474cb02ae6f3eefd254ca4c212fef2de9492159ad69c74d2c9281ef33c28a16"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0103",
+      "sourceHash": "0904caf23456995c380ac76e7a8961abaa895538c95b354d1cfdcbb41f9aefa1"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0104",
+      "sourceHash": "424c651a83262f1978ad40ca3e521c7847ecd8ff9cbd60f0fafc9b65a9aef228"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0105",
+      "sourceHash": "21cce5c2fca029a2eaf6a303a96d844ceaa27ac797ff22efb1611584397df1f0"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0106",
+      "sourceHash": "61092863a1bc6bc2f494773b3dbe34ce654d99f9a2920b077e73114fe0c61762"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0107",
+      "sourceHash": "05551e30d7ab62e2a4f48c50d984f5cfafd67016d578f51c1a8371b97e43ddd5"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0108",
+      "sourceHash": "aa5a26b1d9c04f70aa6bb69f91c29573a01168fcee7768bc5c5b6aa93e65496e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0109",
+      "sourceHash": "0f92ea8e0252137efb1dc21fdfd67f21b5cb10a14afb497693d657fb07bbf4e4"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0110",
+      "sourceHash": "311f8170015afb19d7ad63d4da6432dc35d7ff873d0f59fc2069985e9b943eeb"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0111",
+      "sourceHash": "91bc790ab9fa3de84e831f694ba6b9d0467c3d51bbed346a2b2d46ddf7f55169"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0112",
+      "sourceHash": "f705c7b05aead77487bfb1fd65c333f4b5f9c496d0794d6e8113d1aadfeb43e8"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0113",
+      "sourceHash": "c171cde5d59cd886faa7942bead12c5ee9e12b83550ec720d23d50dae4f3b000"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0114",
+      "sourceHash": "749329c082145435e59932d951da1f2ab07c815474ecab33b9d313e7514773b9"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0115",
+      "sourceHash": "f8f202d0f98317d3b1b5dc289242dffe7ca26786e58290bbc05601aede4ea233"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0116",
+      "sourceHash": "064b5887be933ba674176ad54e9b042b93c23a5375a1de7b1157d0e02480a290"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0117",
+      "sourceHash": "58cfebf9d9670e140907684cf11b0de6b0d2b31d2cb6e57b5a51c7a9f6ee2e01"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0118",
+      "sourceHash": "9d4614df3514fe66c0557a3756ed19ace9de4660e687245c6ceb9b946cf117e3"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0119",
+      "sourceHash": "2ba4b0fe7d9784bd2ac1cb1d976ce95595c8c97ce0d91283558e5270756c2da0"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0120",
+      "sourceHash": "bb3fd3825329e98675bf801d0ed4336a73f2bb1486cec3e90b3391896bdde586"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0121",
+      "sourceHash": "602cfc8e6d2a35fc4ed24faa336753915a08373423aed469feb483f7a7d9034e"
+    },
+    {
+      "collection": "jainQuotes",
+      "id": "quote-0122",
+      "sourceHash": "8ca22e60b67cfd689f2d21bf4c2e0101673568a7a58e0bb510cd8ef64be1f64e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-01",
+      "sourceHash": "24639acd4e0770dbe2960dadf3e673f592e4474b9c8dfecf25d70cfb03feb251"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-02",
+      "sourceHash": "1761a043aa307a76945b73691245b21e5735af6e6ba0ffd5f4a849fe0b32f073"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-03",
+      "sourceHash": "5f72ccb7a8c53c4433a5ce270fc6218fbb49841dd371e4dc9c2f7381c8821678"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-04",
+      "sourceHash": "fe1408357068589917e841bd2eb8c4140fc6c2dda9b96f168b4e5392af6cc1c8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-05",
+      "sourceHash": "d17262c42fde3278c65baedcf60a14fa1d1521643aeeeed1db10d51da57df74f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-06",
+      "sourceHash": "47e2b7b5438006b22f9c342a89ec9ed685d68ef0a7546ff57c22c0d20250c707"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-07",
+      "sourceHash": "1bfe6e23befd7f945176b0be9baa0e8a6e4165e7c21ae64ff42701295962ccde"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-08",
+      "sourceHash": "85a8be23571ac7fdff5020fc250b90850f4ac50316545dae74c7827aa1306463"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-09",
+      "sourceHash": "aa83877aebfa799e341846423f53068296cd08170cdb63f960494a86aaa95420"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-10",
+      "sourceHash": "d6bdac61677d560d571f1577da12fe3800f2eacee6188b3cefb13a4b42735024"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-11",
+      "sourceHash": "1c5331e065bece76889b6a96e87bb6d53ac4ef9d65580215deb5d221e6713edc"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-12",
+      "sourceHash": "535908ae2a75fc56d16aee80ba6c9727649694993de578c7a48aa7444a963bfe"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-13",
+      "sourceHash": "1e0275f3398273c7f4c1664204f3502be191ebaec3943a4ab6b9d5f24b3df7fc"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-14",
+      "sourceHash": "4f2e1269d129ada6fb52e02c38f7128f16dbbadf642b207a862604c0498b263f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-15",
+      "sourceHash": "c144c85f778d7537c87d1c13e58c0c0c4cd22024d8aa4372463ba0e59946c34b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-16",
+      "sourceHash": "a6bde508ead8c6ee90c731c8ffe65c5b8cca658e5f7540556ed9ff155d3e721f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-17",
+      "sourceHash": "5e6dcfd185a9da8343c8f3fe8559b2caeaff947d4cc3c2a7c0ec4c88beafea40"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-18",
+      "sourceHash": "8ca832b80f585f4e0e8f5c2cf215b9181a457d6be3437bf926725478c36f4f78"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-19",
+      "sourceHash": "a4dba2f88a27d46c4a75ef20251a2548a926a52d3dc85c9201a0a349fff7a820"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-20",
+      "sourceHash": "0e5e021401fbf95c81fcf357366f421bd65c7829875550d60c005489dcb2d100"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-21",
+      "sourceHash": "d13771655526cd834d461d5f67fee8d1589f33fe17c75be4f88930259152bef3"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-22",
+      "sourceHash": "8fe194463f459192428cafc496ba1a7a76e1554999125f3d393f23b1ab80726a"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-23",
+      "sourceHash": "8a519460c8799d8109733dfdbdd60b246d323d6e8dcf2c103f93bdddb173b8b4"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-24",
+      "sourceHash": "4924821802d33630c5fbecf0f4f561d2af2e5dad11fae568cc1ea9944471686f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-25",
+      "sourceHash": "5d15a7fa8b070cab4a87b0dd75bb2d2a37de5dd89b1e6f8092621f71e3abc540"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-26",
+      "sourceHash": "a9e36a0bfae8caefe79ee25f4b7b6b8bda68a887e696244f06da622131547339"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-27",
+      "sourceHash": "94f79d51605c65996f586335757eccded26725eef9c9b3d71a0607e835ca993e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-28",
+      "sourceHash": "eceb4715290bf66a25512b6e525e75823e0bef49d87cf64453b11fa06cd18553"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-29",
+      "sourceHash": "a625782ab9ec60d610feb127a17c08986a3e38efa3d98eb64df9ad34561b0a7c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-30",
+      "sourceHash": "8689c8dbda7f282b6debf1d169def37593c87c6e6cc13cbd89900becab58f619"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-08-31",
+      "sourceHash": "dc7978f90bcc79f14df4c5e8936ca3357512aef1d55950d4b0fc3d09973a8351"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-01",
+      "sourceHash": "8b5fe518d1a0bd0d36961d1d0e9d95d2afdc958a56456952513b32665f7a6b85"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-02",
+      "sourceHash": "fec4beee0953a6815855a7de30033e4e3ee7056a9ddc6ddae1a9cb1d1efeacb6"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-03",
+      "sourceHash": "61136eeb14744f3880c265421430ac28e6a9684f740573fb35778d885a083d31"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-04",
+      "sourceHash": "6bff64427bbacb6f36cf4f689ece28ea195582694581271e66b94caa0a44bac7"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-05",
+      "sourceHash": "a41816a7cafafe82e80152fc1baf0ff025cae3e0c8a679ace55447f6d7e69946"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-06",
+      "sourceHash": "0198e9073b9f713a4c4c5d91fd831ac8e5cb38a7265131644091f8ffb64e7029"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-07",
+      "sourceHash": "ff35276362601ea7245f74ed4fe7a032ad8a0e7edaf2080e5fca922840b6a459"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-08",
+      "sourceHash": "f269e48341f06bf0f17bde7a1745936d46d4a6b9ea1e8f8f51ddd463dce9d1e2"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-09",
+      "sourceHash": "f363a204af67c41469b4507e848dacf0c38b7476e7ffc94117ad8bcf72175dbd"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-10",
+      "sourceHash": "b751ca41875bdd731985f9a26e0fd0a7a5aa207be74115a171bbe7ba32496680"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-11",
+      "sourceHash": "e32b25187b79271bbfa7c2355aef5ef3830a27d866e23e8f177603a7da5d5440"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-12",
+      "sourceHash": "da82630c43968908997e5c1eae10bddd58bbdc1fb6bddce360519f7a0cf29524"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-13",
+      "sourceHash": "b23a5b2a1bb89a606ac59e0b76b147bce9e7ea3de52b948b5cbec5e0f9d67c17"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-14",
+      "sourceHash": "5374fa19c7ea80cbfd230f45c4327d3df970889b7c4cd8993dee331704dd7fe7"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-15",
+      "sourceHash": "3198052ecf222bf8518f3963bee53d3f653f71015e87fc7511354be82f2e394c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-16",
+      "sourceHash": "46c14c4726dfeb49b53dff02cc886157cd55159441f63b789841f4bef1c88a61"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-17",
+      "sourceHash": "312ca5758021aa03645d6251303cd9b09b3334785e95ed2d0c5f47edb509f86b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-18",
+      "sourceHash": "1b5cd4546a3e7ea6cdd72fad824bf1787e0e2e86f6fb8175bf1e2c8d53eb8d57"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-19",
+      "sourceHash": "02cd3c4e638565bca6b6f5dd1f655479991a3d201132df4df46b1e701aabf909"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-20",
+      "sourceHash": "44cd15645c4e79cfcec8ff83afcfb812b34865464cdf7f6437003ba3b5b238da"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-21",
+      "sourceHash": "f2be5bc8097240c0f681ea646da3fb8bd0a2607803395d9a13c5f0fdff3197ce"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-22",
+      "sourceHash": "ab6cdcfaf2ce54f6a8a3eb8ffc9ce973abb32d20c58afc6b556a7822e04d1333"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-23",
+      "sourceHash": "3cd7f1e92bda593ac1f3a7641bac2ea12b4def0a42bf2621865020de312bd268"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-24",
+      "sourceHash": "5544b260ce4d10bb52a9928e4024d03f873b5218c7d9bb5f2cd7f2e88d8f7751"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-25",
+      "sourceHash": "79535ca97711aab645c5c11fd3ffdef2f348466f175e31a5d882f1223476f56e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-26",
+      "sourceHash": "3e194a4eea95f39de7f9a6c6baf07ce78b224a07d1f2d5ee3ed6206dd8593e94"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-27",
+      "sourceHash": "1d71dd4453ea555a510be7305bf15044c00406feaf07db5f0915272044aa5b3a"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-28",
+      "sourceHash": "68893105a132b5923bd1a037e967b34166cff1745db38a92358e3eaeb1b65a4e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-29",
+      "sourceHash": "425fcd2772fb3e626e0178554486e89195b683f0c6146620a2d9065f6bfbe645"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-09-30",
+      "sourceHash": "6475fe5bc23a0dbe494480eca729d4b40c77f31368dc56aa7cf0b2eee578a383"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-01",
+      "sourceHash": "bc0f5b855092e89ee1b636d6025204af0b13732244d7147fa4ffce48736fdbdf"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-02",
+      "sourceHash": "a74180749d5d49bb631be4ee437f4874e921dbbebc5772f758ddd9dfac70299b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-03",
+      "sourceHash": "c8598bb15f5ef761112f9a7741f8142e8591aef0ca4293e156b130abc4ccac5e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-04",
+      "sourceHash": "bd8669e8f54102f926acdf6585a6b556a4b42f9a09a40f2116b8a8e7fcd87afe"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-05",
+      "sourceHash": "d15385070bfdce0a5ca4ef6639af2e78b03add381f8fdff9db7920e732644aa7"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-06",
+      "sourceHash": "1bb382d5287887548790d6830c0235080e5a439845caac93f5cb1cbc4cf8bb33"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-07",
+      "sourceHash": "85741288f01ab802aef7560dddfe31e2c5562be968747e4bf119f3bf00672d07"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-08",
+      "sourceHash": "f91c4171dbc7f3fcc82fceaeeece0e03ff13e8c332f3291ea44ef4461c649a9d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-09",
+      "sourceHash": "74dd10440dc0a9f7b4b2d9d1a829dd700c90aba8dd60149f99d28072d49cf9e7"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-10",
+      "sourceHash": "307c8d86f433f380e460c885ae79536d9d6db0abe8b05a84bdbbc5bf5612d63b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-11",
+      "sourceHash": "91f8e6cd7d488bee1e4c94a26aed8072cd9d7ecd1788ac288ca6e17d64b5925a"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-12",
+      "sourceHash": "bc4eb1262dea3903deeb72f630c89a1e91cc6c096caff88b17c6d4dcc05c6fa9"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-13",
+      "sourceHash": "04016b15449b68c4a1059d4db92efe5cae80f9664ac5d3a24140ec722b7fc335"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-14",
+      "sourceHash": "488d97dc9f4a0f9cc34d638cf79fc476e9b900257560431512ad46198c52ee11"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-15",
+      "sourceHash": "a804d3595937d2eaa2656346f311a14f00c2b477d6a2b8b685fde86aa72cfc98"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-16",
+      "sourceHash": "2cc08539cb814dd12daad218ca594e6b5a12508fcdb61a65ee8d3c82b247ad4c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-17",
+      "sourceHash": "9e28d9d2e2c406ed73e33cecf31d1a3b71aeae788efc7aab7d854c54ac9f2112"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-18",
+      "sourceHash": "7c71ba59324c3a75b821143c839e23a754d3bc5ec96efe4b344923b030be663d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-19",
+      "sourceHash": "88ccb0ad82c4158c35dd3665a3cba0d248ab81091f84ed88ab249b590794cd4b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-20",
+      "sourceHash": "dce93c3a525279caf77f8a1f78096b8d85270140eede3223192c62e700ebbb26"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-21",
+      "sourceHash": "44dd4ef97cd0f05bc0d94bdd9ce8903d79dfa113454aa5e194c8e54ca6a85984"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-22",
+      "sourceHash": "cf901238cbe0fd0b62a48b596a359e8f4d23f636b0ed2acc57838acec6ad99fe"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-23",
+      "sourceHash": "631bc7d7322b71c0f9240485766fd9b1b8ae584c801c22c9c4b67dbe2ca2aa67"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-24",
+      "sourceHash": "7021b910a9451145faa824f57d93a5d5ebd3ddfcf918b77a43845b3392ef38ac"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-25",
+      "sourceHash": "25e438c80212a9de3e28487eefd7dfb8eb9fdc18229178864c826c77f4c6cbd7"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-26",
+      "sourceHash": "36b5156c77abff42fc410e10ad64b08211ce5473ee42a1fc0b696ac102a44d0e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-27",
+      "sourceHash": "fab9f5b56728ca90e3b6b948f0333d0d58b58942b532a6c3dbb8c02a787508f1"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-28",
+      "sourceHash": "f42ef369d3329f4a61042274ff9c3bc9a56fd374a6fdd92c6e27ff460cdc51b3"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-29",
+      "sourceHash": "34d8f17bb01c60ec7451f28d426fbdb6ac13895a889b0c045d80d7522381c367"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-30",
+      "sourceHash": "de94f89422a6019588e318885c9be5cfe16cc964c92edeb5c7d9f5664f2ecc83"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-10-31",
+      "sourceHash": "4a2cb93fe6e30e748a9421dda63f88da43acdaff92bc0a60943130f9abd44427"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-01",
+      "sourceHash": "c3aacf2d574cdd513b46bfff4b620b489924f92fdc124126f566dd97225fc7a5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-02",
+      "sourceHash": "812246009d857513e799133d109f2f89228947eacefb03817e337371238f9211"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-03",
+      "sourceHash": "c17a88ffe2b1fd51574dcd736d26ccb038af5b0c9f3e10bc1f15ee3b15342a29"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-04",
+      "sourceHash": "273343322f8aab44c672f0df032427b4b2bbafde28e986c642828529308c3c5d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-05",
+      "sourceHash": "227d7953272ef7384af75b294660fc2952f189a63834706a4b337d8e4fd6a75b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-06",
+      "sourceHash": "99b65df7fdfbdd6596e37d79ac0db54bb6bb768297fd640de10bc1b7ccb7c0b9"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-07",
+      "sourceHash": "9d0c62f5b1ac53ce199702b628626ce89690e2310450d01de61282e719f39180"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-08",
+      "sourceHash": "9b293a649a43c882c304fdef0c3fbce076ec41a39c1526b4874af1741087b15a"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-09",
+      "sourceHash": "81d76b45106cd145c05fba44fac8ab31119fe5fcf4e345a5af4f422977aaf88e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-10",
+      "sourceHash": "2cf28c3f58c3f26498d6aab491150c6e1b0ccd9393a7e8c1d0062a705278f319"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-11",
+      "sourceHash": "dc76abe57017a97e7e33fed023fb492024ad66b9e38b1e8ac6226f58bb169bd4"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-12",
+      "sourceHash": "f9ab9a7b0c4be86319aee1a12137f9cd286410f1f2c223473e3f74fd62eadd62"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-13",
+      "sourceHash": "72e1344d0ce074ceb3ca3fc0b76f332871e428be3bd2f6a658c2d301957825b4"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-14",
+      "sourceHash": "d794b314a4955a57bf7f2e443ff600c3298813cdc6ec009ab7e6ae8292968ff7"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-15",
+      "sourceHash": "da9368eb87d3f34094828e37b392549ee386d10f5a47651d8b8dd8330b4195b5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-16",
+      "sourceHash": "06f42b3d31461c56cc81a6d64a652824064432ab45819ac5622e204a1bd5d0e7"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-17",
+      "sourceHash": "cca20cc912165ca8fec778aad9976a2a4db64db658936ac333946786862792ac"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-18",
+      "sourceHash": "a54812dc41083824abce787f372c1f0250b235fc52e64f2de1fec1896ce9d09d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-19",
+      "sourceHash": "68da5a675471378e9b39f5dd129a3d19d1c980a061db24691a56f105c07ffeac"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-20",
+      "sourceHash": "9c4532e462448ccc8e886acf607baac20a7c1e1fd8d67da54d61c9b304f5a4bf"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-21",
+      "sourceHash": "4765748885b3d0389105dc9feb807f6dd2f1bb7b2cb6497ae7893e87347f8c93"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-22",
+      "sourceHash": "baadf2bce81c4b78a48eedb28bcec58c9979c7c8cfb6711da76987cb3ed1b934"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-23",
+      "sourceHash": "0909111525aad6959d7701e7b2c8a164d3781a532c7c770381e2ab3f3f2b50e7"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-24",
+      "sourceHash": "54d0dfe7ca33ecba4d5a333c2f74922a9faa3356da93270b1539963e3a72fd9d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-25",
+      "sourceHash": "47f9a2399cf2ff189b2f342367d0b78969666e24fcf7fa10a59cdb0ae4dd0bd4"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-26",
+      "sourceHash": "e8d050539d56681ba5fb6e713434d2a20dab88268927927e00b5629a5d54aabe"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-27",
+      "sourceHash": "0ddee31ec1ba19080b9d11269529c202ac2be80b1ff26420d7a9aa0d93f82e53"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-28",
+      "sourceHash": "f61004932129f5743ad49c567c8cb999c51055fe3fbc9f2946c53f0177a46048"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-29",
+      "sourceHash": "f9ef526a43ce195a9c686723d52826dff7c774b25338772e78a6621111a14d94"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-11-30",
+      "sourceHash": "59675981a0d956a44f73b7b81ff2791ec347e9d4961cdc58371e98a633570040"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-01",
+      "sourceHash": "9f6156f7621b8bfe53a93ffc162d7261869273bff4e26e10cfa8e6046b50b699"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-02",
+      "sourceHash": "54d58754e8ebf12e54a2be7cf3f91e91afc5741f41de4cb0ad528a68babee49e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-03",
+      "sourceHash": "7656b1ebaef6bf3f901eb3851bb288f71f4cabd89e19a136df6a8a1c83027b05"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-04",
+      "sourceHash": "28717b0468733bc7c3732cb36698e1974bcb6e27d01afde515affce89d4bef28"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-05",
+      "sourceHash": "29e6dc0eea06a03edea2a2dba1b99e9e01f5fe35360dc62a89437fad3d5306a5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-06",
+      "sourceHash": "ef8035e87bf92e130dfa33f8e9139b2a3d8eaf467f9e5d8c82bb982cd5b8a67e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-07",
+      "sourceHash": "b9e6e9efe13653f9e2e4b2631cd81b7f816bea94e827fa722ef3a98ab5cee270"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-08",
+      "sourceHash": "5cd6f81a8636984d3bd475f0e39376faf28f3800c796fb78d473b62695006251"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-09",
+      "sourceHash": "1e644afea80b2887dff4241ee2ea6a1a18e3e2a0b8a672bf3c6604fb0e8f592c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-10",
+      "sourceHash": "1f92caa972e83116851cfcd99bba898b05ba1193949a403a14b30a91e73626c5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-11",
+      "sourceHash": "f027b9bc520600d9e219332ad74dae8bbc8ddaccb55f5d7ffc05afa86e56dbc6"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-12",
+      "sourceHash": "5be3711222cc1559828dcc2aad1d971dc6327dd11208c600c0d802781d4a8012"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-13",
+      "sourceHash": "18f93db1f7981cbe95a8d4864adadcb3f0256c3e20fb7d313f557c68ef141ae1"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-14",
+      "sourceHash": "ab577d2502f34fe6144001d92bedbec33d335dac79260ba79697c4c6e59eb830"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-15",
+      "sourceHash": "b7cd58475f8697bb925696bb4fe62530b1b098711b8e3fe96c907662afc5e450"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-16",
+      "sourceHash": "5e70622a7becd0ab3c8043850dc1bad3c546afb7cd6e98085258338c1b49f792"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-17",
+      "sourceHash": "4c6e643d7d8f39e5f358252496696c63836abc5ca205f523676d28af3cf6818c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-18",
+      "sourceHash": "2d5debf16467f5d78dee54332bbead3c3544ed4fd5040deba1fee9736c3ec715"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-19",
+      "sourceHash": "60437711991265c44005996ea446b5097a1ec5d91b614abe6f2e5f68fe63a62e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-20",
+      "sourceHash": "d4d7c0c0caec0c471ddd908edfb63b8ec2e68a42a87c33bd107aacf7230399da"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-21",
+      "sourceHash": "90cdc4fcc4867db3e2ec381529898fa36006cb46dba1a93b64408f37a4acc4d4"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-22",
+      "sourceHash": "56ca1c0a0363df31516894bf1c87f3ad0fe61293e3e8a7e0c423134872442283"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-23",
+      "sourceHash": "3d62ea5fabf743d930127e3c53b30577e892882b1af9174da624105149cb3306"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-24",
+      "sourceHash": "67f488ac748136a7cec2614c8088ffdad997cdff90ab738f401491298778a3a1"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-25",
+      "sourceHash": "3aa0ced1c8240c5d2a234c51435be862f7d4765b8f73a0f6f072b6e0fc98b614"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-26",
+      "sourceHash": "3219195883277b66ad2921ad6feeccfb98d56653e8be51f5f23b80b218dfdf05"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-27",
+      "sourceHash": "d48d6fdc8d5a9047e43c0a28b65e0d809be02efcd4e688aa23da54debd94c049"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-28",
+      "sourceHash": "046af6cc22f613fc9e55d98433e5c358d3baafda05fadce4c7652d1653176ba2"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-29",
+      "sourceHash": "a75668e21778c022e60f2768686507cc04f06abddae2ce06db9b06b5ce679890"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-30",
+      "sourceHash": "81a88cbb4963232a85ec30e0a6a15b0849dad83660629c5db03c8775ea485bdb"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2026-12-31",
+      "sourceHash": "1dcbcd63fd4bc7d8b72cd2237c946815e84c8ce50e0a68019eb98ee8cfbd51d8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-01",
+      "sourceHash": "e055e399a7077e49cad13aa90a2f33467a7004b100c57811c873bc2cf2e0fb92"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-02",
+      "sourceHash": "af65841260966ccbf771ff4b681805fb5621dac71f4a4ee3e5368ea7f7503b26"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-03",
+      "sourceHash": "6c21daa82689fbb6669175c49dc24fd766c037496bb8ec067d7667a4192f1aa6"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-04",
+      "sourceHash": "7fe01b7f3b3b660d50bf077a8a6c6b0cbc3eec29700c243de93ed668f919c967"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-05",
+      "sourceHash": "bfac81029eb66375e95b7a814efee5758577a556fea336591b14296409adc929"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-06",
+      "sourceHash": "bf113dee2ca1515a6a2d88614493e373bf613a66138cc532c81c82746265d889"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-07",
+      "sourceHash": "265ccf85978c5ee9e114405a34a8d1f2b4ad021232c688799fb7d2f858a43e81"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-08",
+      "sourceHash": "98b003cf15724c26e06fba42f2f3e775e20dc53349dae1f2c27c6c572726e0f3"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-09",
+      "sourceHash": "10db7769ba642a293845a7badede03113954c2cb2fdb1911aca7292553f37ba8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-10",
+      "sourceHash": "dbf46585beca84954c403d424921afe9f9ff80f9c5b0dfd24f212221fc15934f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-11",
+      "sourceHash": "739be4a7de7e8b3125552477503376966f79599af0fac87a56c5efa92149d8fb"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-12",
+      "sourceHash": "ac60f0ca93c878a78c57724a6eef37321b34125bd7b71c509cecc86ef2bcca4e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-13",
+      "sourceHash": "6d9b49f36ba1410050d993bae6f70168ae4dacf51028de6d14745a6f150433ae"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-14",
+      "sourceHash": "c12d5494de3157c64b2b00d13cf859d32f06a97197e7b8661321a6c65da8e6b5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-15",
+      "sourceHash": "6e2f9d7da2f91616fd846363624c341e2193924fc00b8ee155c5ff37ec07883c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-16",
+      "sourceHash": "2248b951c3dd10652f10f61fe054c35b4db77ad62c781237ed5989ef33b987f4"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-17",
+      "sourceHash": "872a1eebcfbdc4f12fd124e60728e12d29202a96bc934f322d40c358a7faa95f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-18",
+      "sourceHash": "d7fa96fa31ee90070e170d0a82df52859f664ca9a9e2a9742e4bf6d07110bf4f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-19",
+      "sourceHash": "d8e826e48d65a0948ca3b63d9068e1b9c99e0b8995f1013d22a06b9461deb990"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-20",
+      "sourceHash": "a5637f93bd36a0f4a5ce1f51c3cd84238ffb95353bb598c8c562b9a8f0343711"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-21",
+      "sourceHash": "aacf35c40b63c1aaa0877ef1099cb3ea6344e22eef4011f5cb76b408bbe6838e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-22",
+      "sourceHash": "a0a0b3f557e79914b7f2aac806682354f958caba06a3bb8e0250131c76c84f3b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-23",
+      "sourceHash": "600096fc6409ff08ca28ba8da46171c0bc1d2c3457479d00a8dddea96bd5f17e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-24",
+      "sourceHash": "6e599a778f88e6c7520184ba7c3fc879425d1711d83ea10bdb9067035d85f793"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-25",
+      "sourceHash": "5369b6f1ed6fd0641c8e89d840665f69336d34d920184d8935c7adfef7018074"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-26",
+      "sourceHash": "9b8e543f6fdf068afdf185e8be70d2dd9d2ef1018555acd463627a448805c4b8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-27",
+      "sourceHash": "7935d0316f9237e5a2e6f34ec5c7bbf0d18d5974fa477c9ff20a94deec145f2f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-28",
+      "sourceHash": "f6891f1ef6fae358409b15b818ce8270a328758c37dc530cffb1997acc4d138d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-29",
+      "sourceHash": "4cde0bb5d5c5e9787f0e020c442da2a92eea0dc5bc7682ee42dbceaab5a7683b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-30",
+      "sourceHash": "8007f104d5db18ed32a2b8f2e01a35dda152d2455511d16b44e51b3c59a8bc50"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-01-31",
+      "sourceHash": "dd2535fe036929e094e7ac2696f13ffa140f59c84e37e48e3c1280ece0692ce8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-01",
+      "sourceHash": "6fafdd7c2477544a7a9d1e04605b899ac79cb8be7757f0529132be37c94d0cb8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-02",
+      "sourceHash": "0be8e196b7aa1a4a385f39d0a5ad0374366782470ed11683c3718dcecb1c8365"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-03",
+      "sourceHash": "bbf359febea86824164c1ed17660431ae772c4e47c7a840d2f2ea2edaeb0a156"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-04",
+      "sourceHash": "48ee4f08fdc871e1fa4e5cabbadc4e37ca62351adea5bde584d183538aa02118"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-05",
+      "sourceHash": "c04bc971ed0230c83561ac66b8630e3a67286e72d1455b083721a29059b70542"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-06",
+      "sourceHash": "bce4f736e7b3e781c3f4e3ec4b96efba1d502cbeea9459075b0afbd3fd8067df"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-07",
+      "sourceHash": "f269b0fdfb11324f443c4daf5bbc14821ddf1380906e4095cffd11560a9f300d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-08",
+      "sourceHash": "926e761dca16e69ad244533ad3414dc36c315c7dc3b9c77f2832ac94dcb5de46"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-09",
+      "sourceHash": "2a7dec6e517b3d2857fb0e331903ab7cba6375228648a73ca3b5b8b15e4facac"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-10",
+      "sourceHash": "b53197e722408563a73b252e3bfdc9d5187e3ed391c9620f5928cf2ab48e84b3"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-11",
+      "sourceHash": "2158eb9e6cef378d891f885d0fbb260b60661316ffde85cc044736bb67c976d5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-12",
+      "sourceHash": "121d9939ed07b96be420d8709e172250f3953da5ff7dd1db86d855ac88c71e14"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-13",
+      "sourceHash": "0e63c540aa95af6d570ac4fa4a7a092ebc774af5b7685da988d6c946833986fc"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-14",
+      "sourceHash": "4b5ee8836245935d250d0b4c94400ea6802080e23fefe3a992cef795bd148e16"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-15",
+      "sourceHash": "c6f09c8bccf73f859249b4784959af80805f46d5955921bd3b6834e5544788ad"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-16",
+      "sourceHash": "8565a17beafd66f923510db3489c932a70aadb5af7f939827042756e910f82c9"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-17",
+      "sourceHash": "df5424aa9e3407f273cdbc306a2f67a76b55a77b496772db0383e918217738f1"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-18",
+      "sourceHash": "d88cf9c4eebebbe1dcbed2d068af3ed384f26acaf13b2e1a3295cf8aa948864f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-19",
+      "sourceHash": "d073e6ecec011a24dbb64f316ee418303a426df92227f9a22af5802d49818f14"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-20",
+      "sourceHash": "04694e88f922fb107f445c778c38b313db5d6c7b1a65361b253ff382db3ea1bc"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-21",
+      "sourceHash": "08c065d99de3b8a563181db46247364463ae922454ded8043d6ed35d48e7fc74"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-22",
+      "sourceHash": "13861cf55ede2afdf207b531d0f1509fdda65229d4c309de9350c14facea78e1"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-23",
+      "sourceHash": "66440212b16a89315cc319eb737e7a8c9a209f803a88e4503eef47d0bfb8eb86"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-24",
+      "sourceHash": "0adc622a2ba296af96da07f24bf6560bd5c7ddf0f69d07570f90fa2acf843439"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-25",
+      "sourceHash": "22ac0e84d6cb38b687f7c85708452ebede12282cac170de2a6f179a6ba3434b9"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-26",
+      "sourceHash": "ba6aa54b43cf3ab4315b09a7b5f26aa51eb7c85d46f4fdbadd10c8edc894bd04"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-27",
+      "sourceHash": "3e1eb639c5af6c7e6cdb06d50afa925b17ea21557c858d46797ed312a88a47f8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-02-28",
+      "sourceHash": "16302638c5c67d2d111deef8381057641d6f426e5d9e4527ab4ee032aaa9bc3f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-01",
+      "sourceHash": "4ac57818f9dd5619d6a2a4e0854dfbfb5ce1cb30da5d2fa77c9197704375cfdb"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-02",
+      "sourceHash": "d17da2ad9a5864b40a6c1fe900bbf436b453641daff3fd7a44082cefb00a3566"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-03",
+      "sourceHash": "184495fc986e682ecc33a49a62588335f2da7602816fcd4bada7bdb39e1a7b78"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-04",
+      "sourceHash": "1cbea5507a7d2b8c8578d65247723a5071c4321d7bfabc6bc5590285477830ef"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-05",
+      "sourceHash": "d504ba97ff1a0d6e852ea98b25517d9dd091c445a027bb9a0ba1aca70f9a0a08"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-06",
+      "sourceHash": "d91b15fc8433d3b2183a520bbc91e78f7ebe70b0235f9a01884c07178c03827f"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-07",
+      "sourceHash": "a842d1daf2cf02bb1378e550f3356b85d77e18f13b6f688a7c17ec092c0e8843"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-08",
+      "sourceHash": "64594d2f4bae6de7a90ba3b6956e77813eba91e52cd264954a38b1c9ff77b3df"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-09",
+      "sourceHash": "f126bdf60f598bb2af9fe388bbdc4ed6804bcb5b22a3d7f176f7ecc283f2bd18"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-10",
+      "sourceHash": "2a82ccdd8ead8b013ed5d08012ca00a2bb44236ae728a09d840836286513b5d5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-11",
+      "sourceHash": "6cc275c2fd484706a615813b6a043becbac73d03a81575bddf5b64a57b428864"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-12",
+      "sourceHash": "39f4d35745a3427baf2c4d66d689a5fb26680a466ca779063fa693b0de6379a3"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-13",
+      "sourceHash": "22a9f53aef159f6ff86ac30019abbbb80bbcca7220f43ae36cc19e38915d538b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-14",
+      "sourceHash": "776b3d686cda24912e17b0000e22ab4b6e15f7a153c76feab16d2bb0bb2f327b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-15",
+      "sourceHash": "49ced05db615394bf6500c7c4b6d25cb918040849c3efa38d50e9991186ff01d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-16",
+      "sourceHash": "a76fb044cc7b219e5ac9bf62f7b72b0b52e2341a609805a4c04df36011b938e3"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-17",
+      "sourceHash": "2cfc7e012df66f031c4c5ec15954ee642941a3498ed2c3a9a1cf1bbf91e5ddab"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-18",
+      "sourceHash": "3e960650823a1069fade7291d78465f5c9d47a16bfc634af8b5accda645d0301"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-19",
+      "sourceHash": "0c2231327f95a483480adc3dcda21386908a0f4890942e5d8811c943478cbab4"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-20",
+      "sourceHash": "bf7fc0456d08c6ba64b5731e5052af93c283c1e77dc6e1f1a9529f978a7baef1"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-21",
+      "sourceHash": "0e444a343df7be0c70772f033130f6b80b2f91e0220b04258da8c4a0182f97ed"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-22",
+      "sourceHash": "1121fa6b367f2bb3efc21788814d8e5d25787d15016cd5235c41e53a6d04ba9b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-23",
+      "sourceHash": "bbd037960796fcd1524fa55ac08c1981d0cbb5f1d5bd9efe64a7a6b661130a39"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-24",
+      "sourceHash": "47f5d3a08f6f40c2f6c6ffedf6e082ffeb23463d5f51abf85d065dc18899b9b8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-25",
+      "sourceHash": "3234e5078a370b833313c297580fa8015a29c333a59510cb5bf205902a0dd76a"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-26",
+      "sourceHash": "1f68775918156c92f5a173314fc3a3048af9290ca663a92f0a70de18a5882f37"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-27",
+      "sourceHash": "618223418ee7229268bd8dd2a1fe1ff3a4852166a2dbb95e073deee1efd2edfd"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-28",
+      "sourceHash": "9edc340bd045fe455d55ab2080fd7160e95b3170493e085771f7815ee59cfeee"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-29",
+      "sourceHash": "a50b9dab6fe831086506342177d32f253bf69f83fcc9945c96f29dda745f1d1d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-30",
+      "sourceHash": "b5fe508064b669b9bf5f6e5b5dcddfbfcddeb76a1206acc7a5dc0dd9720239d3"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-03-31",
+      "sourceHash": "ecf27d052b9337b29effb06839271fd2376544deb8af7e5511a221164613f307"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-01",
+      "sourceHash": "f6dded49f248a654f4547d8fdd52f690087ca0225afef48ca929a2ed16e81703"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-02",
+      "sourceHash": "0886a0bcd2083f72b8185690a1de175baee1373c592fd5b88d148937f5a8493c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-03",
+      "sourceHash": "39fb37e55b38a1114da9b97876bb3ed45b680d0b332677aadbdbf9a5904817b1"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-04",
+      "sourceHash": "5d1eaa96a0b5871217d540dbe10381d290f17c1d416ba22ddc2fe0856b93f7dd"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-05",
+      "sourceHash": "869c79ce45edc9ad2b56281834227b315445ddf876ac3fe20ee0b59cd002ffbd"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-06",
+      "sourceHash": "d1f8c0bcda461f058c8f335842fab33863b79737c75e6a710988206c91ebfd69"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-07",
+      "sourceHash": "a781eeb5100ea37d3d90754bcebcc958a63b8f74769d1c4572a1670ea34ce25d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-08",
+      "sourceHash": "f24333c6d4ec11bd497aae81cb30c958fd9451c5934fcfecafb076c002364cc5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-09",
+      "sourceHash": "88f34f4c2f30f95c2bd5102d4c7397a40b42f4e2ee7f24f28ce774f7f23a4858"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-10",
+      "sourceHash": "eef0008024ac96368c8f8cb0e6b42020e3e4553cf05bb529371f16b48da94bea"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-11",
+      "sourceHash": "8b1af26b92dbd01af67a4f911ccf4fea5680dfd0f50186f8a29d66cead00208c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-12",
+      "sourceHash": "5b56c42301235565ac6c03001791eac727607a84f609ff06d9f353f7026f1c4b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-13",
+      "sourceHash": "a566f458fb1cdacae20b3f35d29eeedfdc4f06efc21365828bc5987ba0efbc75"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-14",
+      "sourceHash": "b6a8ea9013cb2236d658100ab03d7328e65fd5da583c8834fc4a862908f66b10"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-15",
+      "sourceHash": "cb84b2da59241fc1b9fb9a5845807aecba36cf96ba82c82468c0f58068e516e8"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-16",
+      "sourceHash": "45db826b489ebf49699ca2663d3580db8342d04226d3a4fadb75137d031ad4b0"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-17",
+      "sourceHash": "d7b26e48caabc4842306375929c549dbff92feea83594a9a90153676cf44b289"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-18",
+      "sourceHash": "dda0c142cf21a79c7a706b521beac02fee7179ba149e0b04a36e6bf1ef86ed42"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-19",
+      "sourceHash": "751b4822f4f0da2c0fbebdcce4789e80a4c67ec5e7340bace1a91be277c4cdfd"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-20",
+      "sourceHash": "f9a42d6409a215f320598c30286c6721d445278e9430267c0bdb6435a2111926"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-21",
+      "sourceHash": "eb16902b2cb84fcfa0a24f8c35b976a452e566bd956e38ed2f113b1990454374"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-22",
+      "sourceHash": "9e5dabf07ab746857bcfa23ab5d81a39d55033e7f357f84cb584d356bf409ec1"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-23",
+      "sourceHash": "c38cba7d872b6c0bae47fda0e462e0f54d087c784f88f4ede05c5559bbf0304c"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-24",
+      "sourceHash": "1787a4c8b199c7028b68b110d15e381b0dae7d34560d9991f1e0c0ceaa75da28"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-25",
+      "sourceHash": "261c0d16a81220642b37a29a4354962b7b8afd3d379b2c64116af23d17ae0fa0"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-26",
+      "sourceHash": "8c97f6e89294aec32bf9161f044018c43a27a8f295a834af5d1ca50c89f374bb"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-27",
+      "sourceHash": "8b5101b976d4a41f67092232dd0ed90d50a2a514d7bc971ad7021af6dd0e918a"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-28",
+      "sourceHash": "b55d82d8eba75f437745a783b917bea0ecb3029a2b4acc3188ffde7e51099a4b"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-29",
+      "sourceHash": "b19346c6efa009fc76317655c6d6e2ced5344d215d9631b40b84948640f5d1ac"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-04-30",
+      "sourceHash": "05b4a5e85a0e95ca67c6d5b132225a9a8a2d6635e5b5b86f79590fcd96d5a514"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-01",
+      "sourceHash": "955912e1fd7e1eb1140675786abda2747f1ac75207ed0845caa3e0b1271c1e55"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-02",
+      "sourceHash": "78c4d648b751ef3a9fda05190a0107077a102a26c4c4417be3bf73406ee9e450"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-03",
+      "sourceHash": "7445342694bbc6943c4cd588ee975c70639dc8a18f559f0df6fc31b0a9f662b0"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-04",
+      "sourceHash": "680822e9726771c9529828dbc3bb94ca3206aefc35c432c411e82e90bb05de6d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-05",
+      "sourceHash": "b8bc3be6d09f7beb0e810f3b514bb651c82c893500d16ca436e4a0b4b4c45f65"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-06",
+      "sourceHash": "739f67a35727f3dc5a237c87d4f04f0d765cebfdf533d8b9e637c9dd40d46d6d"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-07",
+      "sourceHash": "ab14adb5a95e8db4e1c6dc29dce0f5194e1ccc9d11cb749dd3ec529efea44462"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-08",
+      "sourceHash": "505c2c2a6740a8958061221ff6c2aeb9612224b46dbd90554444349ce437dcac"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-09",
+      "sourceHash": "0e36d9dfec9925fff333a00596661ef9eac3d875cb89cf6a32c033064774795a"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-10",
+      "sourceHash": "9c528cf17f6b8072e9bdd8b2263f17f49eaf88b3ae2356b4b4ec4cb157b2d9ce"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-11",
+      "sourceHash": "85318fbb09ab269edbfc7b19a09567af3352a47472143ce317703c1b7e6f6c90"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-12",
+      "sourceHash": "98f43c3df4d2da132d480235003473958f1d151a002c946b712571d1a3187af5"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-13",
+      "sourceHash": "ae3d5be16e597557804206227aa414b16733546283eb37281690d24f390e3bcb"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-14",
+      "sourceHash": "2082cbd4935bcaab20a17f2e88fecbac9a0ff549454ccc38745753031182904a"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-15",
+      "sourceHash": "0a4c50e63ecfc73d2017f79fe5648c264f1fbdc9ac8a642100b33c10ad891c20"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-16",
+      "sourceHash": "a68b792152793e63ff4e4e61c92fe9410fdf8c6bf8d694bac0cac36c7e019630"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-17",
+      "sourceHash": "04e69b8e4546674bf5d915dc83971a597a63920ff59e9c3c9bf3b3047a568d38"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-18",
+      "sourceHash": "017a6b9ec5112700d2e14645c1d00e68f1353234858f060f1ebed6b33cd7fc0e"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-19",
+      "sourceHash": "d9a0d255b0949e68bcee79b0dda407cdf6e2d1204b942ef0b57e68559e6d2a50"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-20",
+      "sourceHash": "22b6fed6b96b27e790938f73cca3bb9d6cb8b92d127d6cb19b7d744ced1d40ca"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-21",
+      "sourceHash": "b5b74af5d0b714370e91d11b65f71219df75ce9442f08bcbc759112915946935"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-22",
+      "sourceHash": "70c7b8edc9f43458a1cdf1c61dab0159271713ed4d1f90090e70cd53d27912ba"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-23",
+      "sourceHash": "794f8bd498e6bb60b2693f690807709d10c43738f9a24159c953c60675b0e7e9"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-24",
+      "sourceHash": "029b59cc7dc3efe4a644f7ec8d5a875a9c4863053d4364013f0df39ae2c14022"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-25",
+      "sourceHash": "006bc1116e685489b5a6b1e99217252578632e859b920be6183ec15df5254cfd"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-26",
+      "sourceHash": "ae91acdf6c72b5aed4a142a27178ddeab2c90919c79df79c5e5c00f852fa79ee"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-27",
+      "sourceHash": "f0a883dc5b74a8b4a22c6937368bd63e1e83a320b196670711d2df41c12e7f35"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-28",
+      "sourceHash": "4c235cd629522a4a39db7e1028d6a7ea261db1052ece7c9f3be4169c05a3d536"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-29",
+      "sourceHash": "a88b9955791a113ac966f108f518d511ac351771f1f38efc987664f3a41f55c3"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-30",
+      "sourceHash": "789d537dc782449668e3618152ecdc2b9598f0c2aea54ba629b78e45b7ce8dfa"
+    },
+    {
+      "collection": "jainCalendar",
+      "id": "2027-05-31",
+      "sourceHash": "d1ba917570f0198d3ea4d2518979a360fc9a03b8a226f9aab217fc67e427b509"
+    },
+    {
+      "collection": "templeMemories",
+      "id": "sharad-poornima-diksha-2026",
+      "sourceHash": "01ec0f6a6a33c531be60c1413000ee1eb5e33513a9f12b632bfc2ac6b33e00b9"
+    },
+    {
+      "collection": "templeGallery",
+      "id": "badebaba-sanctum-jpg",
+      "sourceHash": "1260661129ce329a4b473856f131310c70a8141401a38f31402e8cb760cb9402"
+    },
+    {
+      "collection": "templeGallery",
+      "id": "badebaba-darshan-jpg",
+      "sourceHash": "412d83b48cc81eb1cadcfdd649f59162eec2fa018c18dc623a1bd96617b7a72f"
+    },
+    {
+      "collection": "templeGallery",
+      "id": "badebaba-hero-jpg",
+      "sourceHash": "0732e2bf64a59eab36e7859a11ba41e3d9c9efd2efb86b5a51b8729a7440bdd1"
+    },
+    {
+      "collection": "templeAnnouncements",
+      "id": "muni-shri-suparshva-sagar-2026-12-03",
+      "sourceHash": "9a0073df7d3f1f730e017f997ce796ddebbfd7fced7cc33ae78d63de5b1b6795"
+    },
+    {
+      "collection": "templeSiteSettings",
+      "id": "public",
+      "sourceHash": "f98433de3990d797b04d865c8501b33000ac8abfd32c93cadfb22c18fe5e2762"
+    }
+  ]
+}
