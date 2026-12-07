@@ -313,12 +313,20 @@ test("gallery lightbox fits the full image and provides zoom controls", async ({
   const imageBox = await image.boundingBox();
   expect(imageBox.x).toBeGreaterThanOrEqual(stageBox.x - 1);
   expect(imageBox.y).toBeGreaterThanOrEqual(stageBox.y - 1);
-  expect(imageBox.x + imageBox.width).toBeLessThanOrEqual(stageBox.x + stageBox.width + 1);
-  expect(imageBox.y + imageBox.height).toBeLessThanOrEqual(stageBox.y + stageBox.height + 1);
+  expect(imageBox.x + imageBox.width).toBeLessThanOrEqual(
+    stageBox.x + stageBox.width + 1,
+  );
+  expect(imageBox.y + imageBox.height).toBeLessThanOrEqual(
+    stageBox.y + stageBox.height + 1,
+  );
 
   await dialog.locator('[data-zoom="in"]').click();
-  await expect(dialog.locator(".gallery-lightbox__zoom-level")).toHaveText("150%");
+  await expect(dialog.locator(".gallery-lightbox__zoom-level")).toHaveText(
+    "150%",
+  );
   await dialog.locator('[data-zoom="reset"]').click();
-  await expect(dialog.locator(".gallery-lightbox__zoom-level")).toHaveText("100%");
+  await expect(dialog.locator(".gallery-lightbox__zoom-level")).toHaveText(
+    "100%",
+  );
   await expect(dialog.locator('[data-zoom="out"]')).toBeEnabled();
 });
