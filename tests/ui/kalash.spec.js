@@ -66,3 +66,43 @@ test.describe("Kalash directory", () => {
     expect(classesAfter).toEqual(classesBefore);
   });
 });
+
+
+test("renders Kalash cards in scroll-triggered batches and lazy-loads family images", async ({
+  page,
+}) => {
+  await page.goto("/kalash.html");
+
+  const cards = page.locator(".kalash-card");
+  const images = page.locator(".kalash-family-image");
+  await expect(cards).toHaveCount(8);
+  await expect(page.locator("#kalash-result-count")).toContainText("94");
+
+  const initiallyLoadedImages = await images.evaluateAll((elements) =>
+    elements.filter((image) => image.hasAttribute("src")).length,
+  );
+  expect(initiallyLoadedImages).toBeLessThan(await images.count());
+
+  await page.locator(".kalash-load-sentinel").scrollIntoViewIfNeeded();
+  await expect(cards).toHaveCount(16);
+
+  await page.locator(".kalash-load-sentinel").scrollIntoViewIfNeeded();
+  await expect(cards).toHaveCount(24);
+});
+
+test("restarts incremental rendering when Kalash filters change", async ({
+  page,
+}) => {
+  await page.goto("/kalash.html");
+
+  const cards = page.locator(".kalash-card");
+  await expect(cards).toHaveCount(8);
+
+  await page.locator("#kalash-name-filter").fill("zzzz-no-match");
+  await expect(cards).toHaveCount(0);
+  await expect(page.locator("#kalash-empty")).toBeVisible();
+
+  await page.locator("#kalash-clear-filters").click();
+  await expect(cards).toHaveCount(8);
+  await expect(page.locator("#kalash-empty")).toBeHidden();
+});
