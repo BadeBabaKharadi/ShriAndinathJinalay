@@ -67,32 +67,34 @@ test.describe("Kalash directory", () => {
   });
 });
 
+test(
+  "renders Kalash cards in scroll-triggered batches and lazy-loads family images",
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await page.goto("/kalash.html");
 
-test("renders Kalash cards in scroll-triggered batches and lazy-loads family images", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 600 });
-  await page.goto("/kalash.html");
+    const cards = page.locator(".kalash-card");
+    const images = page.locator(".kalash-family-image");
+    await expect(cards).toHaveCount(8);
+    const totalRecords = Number(
+      (await page.locator("#kalash-result-count").textContent()).match(
+        /\\d+/,
+      )?.[0],
+    );
+    expect(totalRecords).toBeGreaterThan(8);
 
-  const cards = page.locator(".kalash-card");
-  const images = page.locator(".kalash-family-image");
-  await expect(cards).toHaveCount(8);
-  const totalRecords = Number(
-    (await page.locator("#kalash-result-count").textContent()).match(/\\d+/)?.[0],
-  );
-  expect(totalRecords).toBeGreaterThan(8);
+    const deferredImages = await images.evaluateAll((elements) =>
+      elements.filter((image) => image.hasAttribute("data-src")).length,
+    );
+    expect(deferredImages).toBeGreaterThan(0);
 
-  const deferredImages = await images.evaluateAll((elements) =>
-    elements.filter((image) => image.hasAttribute("data-src")).length,
-  );
-  expect(deferredImages).toBeGreaterThan(0);
+    await page.locator(".kalash-load-sentinel").scrollIntoViewIfNeeded();
+    await expect(cards).toHaveCount(16);
 
-  await page.locator(".kalash-load-sentinel").scrollIntoViewIfNeeded();
-  await expect(cards).toHaveCount(16);
-
-  await page.locator(".kalash-load-sentinel").scrollIntoViewIfNeeded();
-  await expect(cards).toHaveCount(24);
-});
+    await page.locator(".kalash-load-sentinel").scrollIntoViewIfNeeded();
+    await expect(cards).toHaveCount(24);
+  },
+);
 
 test("restarts incremental rendering when Kalash filters change", async ({
   page,
