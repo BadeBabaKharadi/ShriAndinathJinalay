@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.getElementById("kalash-number-filter");
 
     const BATCH_SIZE = 8;
-    const LOAD_DISTANCE = 500;
+    const LOAD_DISTANCE = 250;
     const sentinel = document.createElement("div");
     sentinel.className = "kalash-load-sentinel";
     sentinel.setAttribute("aria-hidden", "true");
@@ -85,11 +85,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // =========================================================
 
     function hideLoader() {
-
-        if (loader) {
-            loader.classList.add("is-hidden");
-        }
-
+        updateBatchLoader();
     }
 
 
