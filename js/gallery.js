@@ -89,7 +89,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     lightbox.innerHTML = `
       <div class="gallery-lightbox__toolbar">
         <span class="gallery-lightbox__counter" aria-live="polite"></span>
-        <button class="gallery-lightbox__close" type="button" aria-label="चित्र बंद करें">×</button>
+        <div class="gallery-lightbox__tools">
+          <button class="gallery-lightbox__zoom" type="button" data-zoom="out" aria-label="ज़ूम कम करें">−</button>
+          <span class="gallery-lightbox__zoom-level" aria-live="polite">100%</span>
+          <button class="gallery-lightbox__zoom" type="button" data-zoom="in" aria-label="ज़ूम बढ़ाएँ">+</button>
+          <button class="gallery-lightbox__zoom" type="button" data-zoom="reset" aria-label="पूरा चित्र दिखाएँ">फिट</button>
+          <button class="gallery-lightbox__close" type="button" aria-label="चित्र बंद करें">×</button>
+        </div>
       </div>
       <button class="gallery-lightbox__arrow gallery-lightbox__previous" type="button" aria-label="पिछली तस्वीर">‹</button>
       <div class="gallery-lightbox__stage">
@@ -106,6 +112,30 @@ document.addEventListener("DOMContentLoaded", async () => {
     const thumbnailStrip = lightbox.querySelector(".gallery-lightbox__thumbnails");
     const previousButton = lightbox.querySelector(".gallery-lightbox__previous");
     const nextButton = lightbox.querySelector(".gallery-lightbox__next");
+    const lightboxStage = lightbox.querySelector(".gallery-lightbox__stage");
+    const zoomLevel = lightbox.querySelector(".gallery-lightbox__zoom-level");
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let dragStart = null;
+
+    function updateZoom() {
+        lightboxImage.style.setProperty("--zoom", String(zoomScale));
+        lightboxImage.style.setProperty("--pan-x", panX + "px");
+        lightboxImage.style.setProperty("--pan-y", panY + "px");
+        zoomLevel.textContent = Math.round(zoomScale * 100) + "%";
+        lightboxStage.classList.toggle("is-zoomed", zoomScale > 1);
+        lightboxStage.classList.remove("is-dragging");
+    }
+
+    function setZoom(nextScale) {
+        zoomScale = Math.min(4, Math.max(1, nextScale));
+        if (zoomScale === 1) {
+            panX = 0;
+            panY = 0;
+        }
+        updateZoom();
+    }
 
     function galleryImageUrl(item) {
         return typeof item.imageUrl === "string" && /^https:\/\//i.test(item.imageUrl)
@@ -116,6 +146,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     function renderLightbox() {
         if (lightboxIndex < 0 || lightboxIndex >= filteredGalleryData.length) return;
         const item = filteredGalleryData[lightboxIndex];
+        setZoom(1);
         lightboxImage.hidden = true;
         lightboxStatus.hidden = false;
         lightboxStatus.textContent = "चित्र लोड हो रहा है…";
@@ -152,6 +183,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     lightboxImage.addEventListener("load", () => {
         lightboxImage.hidden = false;
         lightboxStatus.hidden = true;
+        setZoom(1);
     });
     lightboxImage.addEventListener("error", () => {
         lightboxImage.hidden = true;
@@ -178,6 +210,38 @@ document.addEventListener("DOMContentLoaded", async () => {
         lightbox.querySelector(".gallery-lightbox__close").focus();
     }
     lightbox.querySelector(".gallery-lightbox__close").addEventListener("click", closeLightbox);
+    lightbox.querySelectorAll("[data-zoom]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const action = button.dataset.zoom;
+            if (action === "in") setZoom(zoomScale + 0.5);
+            else if (action === "out") setZoom(zoomScale - 0.5);
+            else setZoom(1);
+        });
+    });
+    lightboxStage.addEventListener("wheel", (event) => {
+        if (!lightbox.open) return;
+        event.preventDefault();
+        setZoom(zoomScale + (event.deltaY < 0 ? 0.25 : -0.25));
+    }, { passive: false });
+    lightboxStage.addEventListener("pointerdown", (event) => {
+        if (zoomScale <= 1 || event.pointerType === "touch") return;
+        dragStart = { x: event.clientX - panX, y: event.clientY - panY };
+        lightboxStage.setPointerCapture(event.pointerId);
+        lightboxStage.classList.add("is-dragging");
+    });
+    lightboxStage.addEventListener("pointermove", (event) => {
+        if (!dragStart) return;
+        panX = event.clientX - dragStart.x;
+        panY = event.clientY - dragStart.y;
+        updateZoom();
+        lightboxStage.classList.add("is-dragging");
+    });
+    const stopDragging = () => {
+        dragStart = null;
+        lightboxStage.classList.remove("is-dragging");
+    };
+    lightboxStage.addEventListener("pointerup", stopDragging);
+    lightboxStage.addEventListener("pointercancel", stopDragging);
     previousButton.addEventListener("click", () => moveLightbox(-1));
     nextButton.addEventListener("click", () => moveLightbox(1));
     lightbox.addEventListener("click", (event) => {
