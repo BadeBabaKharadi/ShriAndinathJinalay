@@ -204,3 +204,84 @@ test("temple gallery uses a compact mobile layout with consistent photo cards", 
   expect(navBox.width).toBeLessThan(390);
   expect(navBox.x).toBeGreaterThan(0);
 });
+
+test("gallery lightbox supports keyboard navigation and restores focus on close", async ({
+  page,
+}) => {
+  await mockTempleGalleryFunction(page, galleryItems.slice(0, 3));
+  await page.route("**/images/temple/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"></svg>',
+    }),
+  );
+  await page.goto("/temple-gallery.html");
+  const firstTile = page.locator(".gallery-tile").first();
+  await firstTile.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.locator(".gallery-lightbox");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".gallery-lightbox__counter")).toHaveText(
+    "1 / 3",
+  );
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.locator(".gallery-lightbox__counter")).toHaveText(
+    "2 / 3",
+  );
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(firstTile).toBeFocused();
+});
+
+test("gallery lightbox supports mobile swipe and disables navigation at collection boundaries", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockTempleGalleryFunction(page, galleryItems.slice(0, 3));
+  await page.route("**/images/temple/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"></svg>',
+    }),
+  );
+  await page.goto("/temple-gallery.html");
+  await page.locator(".gallery-tile").first().click();
+  const dialog = page.locator(".gallery-lightbox");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".gallery-lightbox__previous")).toBeDisabled();
+  const stage = dialog.locator(".gallery-lightbox__stage");
+  await stage.evaluate((element) => {
+    const startTouch = new globalThis.Touch({
+      identifier: 1,
+      target: element,
+      clientX: 320,
+      clientY: 100,
+    });
+    const endTouch = new globalThis.Touch({
+      identifier: 1,
+      target: element,
+      clientX: 100,
+      clientY: 100,
+    });
+    element.dispatchEvent(
+      new globalThis.TouchEvent("touchstart", {
+        changedTouches: [startTouch],
+        bubbles: true,
+      }),
+    );
+    element.dispatchEvent(
+      new globalThis.TouchEvent("touchend", {
+        changedTouches: [endTouch],
+        bubbles: true,
+      }),
+    );
+  });
+  await expect(dialog.locator(".gallery-lightbox__counter")).toHaveText(
+    "2 / 3",
+  );
+  await dialog.locator(".gallery-lightbox__next").click();
+  await expect(dialog.locator(".gallery-lightbox__counter")).toHaveText(
+    "3 / 3",
+  );
+  await expect(dialog.locator(".gallery-lightbox__next")).toBeDisabled();
+});

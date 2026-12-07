@@ -81,6 +81,124 @@ document.addEventListener("DOMContentLoaded", async () => {
     let observer = null;
     let sortMode = sortControl?.value || "date-desc";
 
+    let lightboxIndex = -1;
+    let lightboxTrigger = null;
+    const lightbox = document.createElement("dialog");
+    lightbox.className = "gallery-lightbox";
+    lightbox.setAttribute("aria-label", "चित्र दर्शक");
+    lightbox.innerHTML = `
+      <div class="gallery-lightbox__toolbar">
+        <span class="gallery-lightbox__counter" aria-live="polite"></span>
+        <button class="gallery-lightbox__close" type="button" aria-label="चित्र बंद करें">×</button>
+      </div>
+      <button class="gallery-lightbox__arrow gallery-lightbox__previous" type="button" aria-label="पिछली तस्वीर">‹</button>
+      <div class="gallery-lightbox__stage">
+        <span class="gallery-lightbox__status" role="status">चित्र लोड हो रहा है…</span>
+        <img class="gallery-lightbox__image" alt="">
+      </div>
+      <button class="gallery-lightbox__arrow gallery-lightbox__next" type="button" aria-label="अगली तस्वीर">›</button>
+      <div class="gallery-lightbox__thumbnails" aria-label="तस्वीरें"></div>
+    `;
+    document.body.append(lightbox);
+    const lightboxImage = lightbox.querySelector(".gallery-lightbox__image");
+    const lightboxStatus = lightbox.querySelector(".gallery-lightbox__status");
+    const lightboxCounter = lightbox.querySelector(".gallery-lightbox__counter");
+    const thumbnailStrip = lightbox.querySelector(".gallery-lightbox__thumbnails");
+    const previousButton = lightbox.querySelector(".gallery-lightbox__previous");
+    const nextButton = lightbox.querySelector(".gallery-lightbox__next");
+
+    function galleryImageUrl(item) {
+        return typeof item.imageUrl === "string" && /^https:\/\//i.test(item.imageUrl)
+            ? item.imageUrl
+            : IMAGE_PATH + item.fileName;
+    }
+
+    function renderLightbox() {
+        if (lightboxIndex < 0 || lightboxIndex >= filteredGalleryData.length) return;
+        const item = filteredGalleryData[lightboxIndex];
+        lightboxImage.hidden = true;
+        lightboxStatus.hidden = false;
+        lightboxStatus.textContent = "चित्र लोड हो रहा है…";
+        lightboxImage.alt = item.imageAlt || item.title || "Gallery image";
+        lightboxImage.src = galleryImageUrl(item);
+        lightboxCounter.textContent = (lightboxIndex + 1) + " / " + filteredGalleryData.length;
+        previousButton.disabled = lightboxIndex === 0;
+        nextButton.disabled = lightboxIndex === filteredGalleryData.length - 1;
+        thumbnailStrip.replaceChildren();
+        const start = Math.max(0, Math.min(lightboxIndex - 2, filteredGalleryData.length - 5));
+        filteredGalleryData.slice(start, start + 5).forEach((photo, offset) => {
+            const index = start + offset;
+            const thumb = document.createElement("button");
+            thumb.type = "button";
+            thumb.className = "gallery-lightbox__thumbnail";
+            thumb.setAttribute("aria-label", "तस्वीर " + (index + 1) + " खोलें");
+            thumb.setAttribute("aria-current", index === lightboxIndex ? "true" : "false");
+            const image = document.createElement("img");
+            image.src = galleryImageUrl(photo);
+            image.alt = "";
+            image.loading = "lazy";
+            thumb.append(image);
+            thumb.addEventListener("click", () => { lightboxIndex = index; renderLightbox(); });
+            thumbnailStrip.append(thumb);
+        });
+        [lightboxIndex - 1, lightboxIndex + 1].forEach((index) => {
+            if (index >= 0 && index < filteredGalleryData.length) {
+                const preload = new Image();
+                preload.src = galleryImageUrl(filteredGalleryData[index]);
+            }
+        });
+    }
+
+    lightboxImage.addEventListener("load", () => {
+        lightboxImage.hidden = false;
+        lightboxStatus.hidden = true;
+    });
+    lightboxImage.addEventListener("error", () => {
+        lightboxImage.hidden = true;
+        lightboxStatus.hidden = false;
+        lightboxStatus.textContent = "यह तस्वीर लोड नहीं हो सकी।";
+    });
+    function moveLightbox(direction) {
+        const next = lightboxIndex + direction;
+        if (next < 0 || next >= filteredGalleryData.length) return;
+        lightboxIndex = next;
+        renderLightbox();
+    }
+    function closeLightbox() {
+        if (lightbox.open) lightbox.close();
+        lightboxIndex = -1;
+        if (lightboxTrigger?.isConnected) lightboxTrigger.focus();
+    }
+    function openLightbox(index, trigger) {
+        if (!filteredGalleryData[index]) return;
+        lightboxIndex = index;
+        lightboxTrigger = trigger;
+        renderLightbox();
+        if (!lightbox.open) lightbox.showModal();
+        lightbox.querySelector(".gallery-lightbox__close").focus();
+    }
+    lightbox.querySelector(".gallery-lightbox__close").addEventListener("click", closeLightbox);
+    previousButton.addEventListener("click", () => moveLightbox(-1));
+    nextButton.addEventListener("click", () => moveLightbox(1));
+    lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") { event.preventDefault(); moveLightbox(-1); }
+        if (event.key === "ArrowRight") { event.preventDefault(); moveLightbox(1); }
+    });
+    let touchStartX = null;
+    lightbox.querySelector(".gallery-lightbox__stage").addEventListener("touchstart", (event) => {
+        touchStartX = event.changedTouches[0]?.clientX ?? null;
+    }, { passive: true });
+    lightbox.querySelector(".gallery-lightbox__stage").addEventListener("touchend", (event) => {
+        if (touchStartX === null) return;
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(delta) > 45) moveLightbox(delta < 0 ? 1 : -1);
+    }, { passive: true });
+
+
 
     // ======================================================
     // LOAD GALLERY JSON
@@ -440,7 +558,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // OPEN FULL IMAGE
         // ==================================================
 
-        const openImage = () => window.open(imageUrl, "_blank", "noopener");
+        const openImage = () => openLightbox(filteredGalleryData.indexOf(item), card);
 
         card.addEventListener("click", openImage);
         card.addEventListener("keydown", (event) => {
