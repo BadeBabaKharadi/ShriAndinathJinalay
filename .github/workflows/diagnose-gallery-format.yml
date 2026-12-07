@@ -1,0 +1,43 @@
+name: Diagnose gallery formatter
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "tests/ui/temple-gallery.spec.js"
+      - ".github/workflows/diagnose-gallery-format.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  format-gallery-test:
+    if: github.event.pull_request.head.ref == 'feat/137-gallery-lightbox-navigation'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run repository-pinned Prettier
+        run: npx prettier --write tests/ui/temple-gallery.spec.js
+      - name: Commit canonical formatter output
+        run: |
+          if git diff --quiet -- tests/ui/temple-gallery.spec.js; then
+            echo "Formatter produced no changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/ui/temple-gallery.spec.js
+          git commit -m "style: apply canonical Prettier formatting to gallery tests"
+          git push origin HEAD:${{ github.event.pull_request.head.ref }}
