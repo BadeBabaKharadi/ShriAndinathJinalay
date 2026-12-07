@@ -251,26 +251,26 @@ test("gallery lightbox supports mobile swipe and disables navigation at collecti
   await expect(dialog.locator(".gallery-lightbox__previous")).toBeDisabled();
   const stage = dialog.locator(".gallery-lightbox__stage");
   await stage.evaluate((element) => {
-    const startTouch = new Touch({
+    const startTouch = new globalThis.Touch({
       identifier: 1,
       target: element,
       clientX: 320,
       clientY: 100,
     });
-    const endTouch = new Touch({
+    const endTouch = new globalThis.Touch({
       identifier: 1,
       target: element,
       clientX: 100,
       clientY: 100,
     });
     element.dispatchEvent(
-      new TouchEvent("touchstart", {
+      new globalThis.TouchEvent("touchstart", {
         changedTouches: [startTouch],
         bubbles: true,
       }),
     );
     element.dispatchEvent(
-      new TouchEvent("touchend", {
+      new globalThis.TouchEvent("touchend", {
         changedTouches: [endTouch],
         bubbles: true,
       }),
