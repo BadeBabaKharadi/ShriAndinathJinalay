@@ -1,0 +1,29 @@
+name: Gallery formatter diagnostic
+
+on:
+  push:
+    branches:
+      - feat/137-gallery-lightbox-navigation
+    paths:
+      - .github/workflows/format-gallery-diagnostic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  format-gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Format gallery Playwright test with locked Prettier
+        run: npx prettier --write tests/ui/temple-gallery.spec.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formatted-gallery-test
+          path: tests/ui/temple-gallery.spec.js
+          retention-days: 1
