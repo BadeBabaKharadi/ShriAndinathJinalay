@@ -14,10 +14,12 @@ try {
   }).trim();
   const hooksDirectory = path.resolve(root, hooksPath);
   await mkdir(hooksDirectory, { recursive: true });
-  const destination = path.join(hooksDirectory, "pre-commit");
-  await copyFile(path.join(root, ".githooks", "pre-commit"), destination);
-  await chmod(destination, 0o755);
-  console.log("Installed the repository Prettier pre-commit hook.");
+  for (const hookName of ["pre-commit", "pre-push"]) {
+    const destination = path.join(hooksDirectory, hookName);
+    await copyFile(path.join(root, ".githooks", hookName), destination);
+    await chmod(destination, 0o755);
+  }
+  console.log("Installed the repository Prettier pre-commit and pre-push hooks.");
 } catch (error) {
   if (error.status !== 128 && error.code !== "ENOENT") {
     console.warn("Could not install the optional Git hook:", error.message);
