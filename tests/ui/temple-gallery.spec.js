@@ -205,7 +205,6 @@ test("temple gallery uses a compact mobile layout with consistent photo cards", 
   expect(navBox.x).toBeGreaterThan(0);
 });
 
-
 test("gallery lightbox supports keyboard navigation and restores focus on close", async ({
   page,
 }) => {
