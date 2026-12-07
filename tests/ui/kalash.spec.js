@@ -78,7 +78,7 @@ test(
     await expect(cards).toHaveCount(8);
     const totalRecords = Number(
       (await page.locator("#kalash-result-count").textContent()).match(
-        /\\d+/,
+        /\d+/,
       )?.[0],
     );
     expect(totalRecords).toBeGreaterThan(8);
