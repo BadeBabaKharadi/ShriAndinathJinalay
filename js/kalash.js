@@ -29,6 +29,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     const numberFilter =
         document.getElementById("kalash-number-filter");
 
+    const BATCH_SIZE = 8;
+    const LOAD_DISTANCE = 250;
+    const sentinel = document.createElement("div");
+    sentinel.className = "kalash-load-sentinel";
+    sentinel.setAttribute("aria-hidden", "true");
+    grid.after(sentinel);
+
+    let filteredKalashData = [];
+    let renderedCount = 0;
+    let batchObserver = null;
+    let imageObserver = null;
+
 
     if (!grid || !nameFilter || !typeFilter) {
         console.error("Kalash page elements are missing.");
@@ -73,11 +85,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // =========================================================
 
     function hideLoader() {
-
-        if (loader) {
-            loader.classList.add("is-hidden");
-        }
-
+        updateBatchLoader();
     }
 
 
@@ -289,7 +297,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             "kalash-family-image";
 
 
-        image.src =
+        image.dataset.src =
             imageUrl;
 
 
@@ -304,6 +312,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         image.decoding =
             "async";
+
+        if (imageObserver) {
+            imageObserver.observe(image);
+        } else {
+            image.src = imageUrl;
+        }
 
 
         /*
@@ -656,97 +670,124 @@ document.addEventListener("DOMContentLoaded", async () => {
     // FILTER + RENDER
     // =========================================================
 
-    function render() {
-
-        const searchText =
-            normalizeText(
-                nameFilter.value
-            );
-
-        const selectedNumber =
-            String(
-                numberFilter.value || ""
-            ).trim();
-
-
-        const selectedType =
-            String(
-                typeFilter.value || ""
-            ).trim();
-
-
-        const filtered =
-            kalashData.filter(item => {
-
-                const name =
-                    normalizeText(
-                        item.name
-                    );
-
-
-                const matchesName =
-                    !searchText ||
-                    name.includes(searchText);
-
-                const matchesNumber =
-                    !selectedNumber ||
-                    String(item.kalashNumber) ===
-                    selectedNumber;
-
-                const matchesType =
-                    !selectedType ||
-                    String(
-                        item.category || ""
-                    ).trim() === selectedType;
-
-
-                return (
-                    matchesName &&
-                    matchesType &&
-                    matchesNumber
-                );
-
-            });
-
-
-        const sorted =
-            sortKalash(filtered);
-
-
-        // Clear existing cards.
-
-        grid.innerHTML = "";
-
-
-        // Render cards.
-
-        sorted.forEach(item => {
-
-            grid.appendChild(
-                createKalashCard(item)
-            );
-
-        });
-
-
-        // Empty state.
-
-        showEmptyState(
-            sorted.length === 0
-        );
-
-
-        // Result count.
-
-        if (resultCount) {
-
-            resultCount.textContent =
-                `${sorted.length} पुण्यार्जक`;
-
+    function updateBatchLoader() {
+        const hasMore = renderedCount < filteredKalashData.length;
+        if (loader) {
+            loader.classList.toggle("is-hidden", !hasMore);
+            loader.textContent = hasMore
+                ? "स्क्रॉल करने पर और पुण्यार्जक लोड होंगे…"
+                : "";
+            loader.setAttribute("aria-hidden", String(!hasMore));
         }
-
     }
 
+    function loadNextBatch() {
+        if (renderedCount >= filteredKalashData.length) {
+            updateBatchLoader();
+            return;
+        }
+
+        const nextItems = filteredKalashData.slice(
+            renderedCount,
+            renderedCount + BATCH_SIZE,
+        );
+        const fragment = document.createDocumentFragment();
+
+        nextItems.forEach((item) => {
+            fragment.appendChild(createKalashCard(item));
+        });
+
+        grid.appendChild(fragment);
+        renderedCount += nextItems.length;
+        updateBatchLoader();
+    }
+
+    function observeNextBatch() {
+        if (batchObserver) {
+            batchObserver.disconnect();
+        }
+
+        if (!("IntersectionObserver" in window)) {
+            while (renderedCount < filteredKalashData.length) {
+                loadNextBatch();
+            }
+            return;
+        }
+
+        batchObserver = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    loadNextBatch();
+                }
+            },
+            { rootMargin: `${LOAD_DISTANCE}px 0px` },
+        );
+        batchObserver.observe(sentinel);
+    }
+
+    function render() {
+        const searchText = normalizeText(nameFilter.value);
+        const selectedNumber = String(numberFilter.value || "").trim();
+        const selectedType = String(typeFilter.value || "").trim();
+
+        filteredKalashData = sortKalash(
+            kalashData.filter((item) => {
+                const name = normalizeText(item.name);
+                const matchesName = !searchText || name.includes(searchText);
+                const matchesNumber =
+                    !selectedNumber ||
+                    String(item.kalashNumber) === selectedNumber;
+                const matchesType =
+                    !selectedType ||
+                    String(item.category || "").trim() === selectedType;
+
+                return matchesName && matchesType && matchesNumber;
+            }),
+        );
+
+        if (imageObserver) imageObserver.disconnect();
+        createImageObserver();
+        grid.replaceChildren();
+        renderedCount = 0;
+        if (batchObserver) batchObserver.disconnect();
+
+        showEmptyState(filteredKalashData.length === 0);
+        if (resultCount) {
+            resultCount.textContent =
+                `${filteredKalashData.length} पुण्यार्जक`;
+        }
+
+        loadNextBatch();
+        observeNextBatch();
+    }
+
+
+    // =========================================================
+    // LAZY LOAD OBSERVERS
+    // =========================================================
+
+    function createImageObserver() {
+        if (!("IntersectionObserver" in window)) {
+            imageObserver = null;
+            return;
+        }
+
+        imageObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const image = entry.target;
+                    const source = image.dataset.src;
+                    if (source) image.src = source;
+                    image.removeAttribute("data-src");
+                    observer.unobserve(image);
+                });
+            },
+            { rootMargin: "300px 0px" },
+        );
+    }
+
+    createImageObserver();
 
     // =========================================================
     // LOAD JSON
