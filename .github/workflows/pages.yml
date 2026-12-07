@@ -33,6 +33,8 @@ jobs:
         run: npm ci
       - name: Install browser runtime
         run: PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install --with-deps chromium
+      - name: Print canonical Kalash test formatting for diagnosis
+        run: npx prettier tests/ui/kalash.spec.js
       - name: Run required checks (including read-only formatting validation)
         run: npm run check
       - name: Run Functions tests
