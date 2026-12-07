@@ -745,6 +745,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             }),
         );
 
+        if (imageObserver) imageObserver.disconnect();
+        createImageObserver();
         grid.replaceChildren();
         renderedCount = 0;
         if (batchObserver) batchObserver.disconnect();
@@ -764,7 +766,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     // LAZY LOAD OBSERVERS
     // =========================================================
 
-    if ("IntersectionObserver" in window) {
+    function createImageObserver() {
+        if (!("IntersectionObserver" in window)) {
+            imageObserver = null;
+            return;
+        }
+
         imageObserver = new IntersectionObserver(
             (entries, observer) => {
                 entries.forEach((entry) => {
@@ -779,6 +786,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             { rootMargin: "300px 0px" },
         );
     }
+
+    createImageObserver();
 
     // =========================================================
     // LOAD JSON
