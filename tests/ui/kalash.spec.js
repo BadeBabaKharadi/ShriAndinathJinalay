@@ -76,11 +76,12 @@ test("loads cards incrementally and defers family images", async ({ page }) => {
   await expect(cards).toHaveCount(8);
 
   const resultText = await page.locator("#kalash-result-count").textContent();
-  const totalRecords = Number(resultText.match(/\\d+/)?.[0]);
+  const totalRecords = Number(resultText.match(/\d+/)?.[0]);
   expect(totalRecords).toBeGreaterThan(8);
 
-  const deferredImages = await images.evaluateAll((elements) =>
-    elements.filter((image) => image.hasAttribute("data-src")).length,
+  const deferredImages = await images.evaluateAll(
+    (elements) =>
+      elements.filter((image) => image.hasAttribute("data-src")).length,
   );
   expect(deferredImages).toBeGreaterThan(0);
 
