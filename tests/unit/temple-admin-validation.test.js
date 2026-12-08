@@ -92,9 +92,7 @@ describe("Temple Admin pre-save validation", () => {
       }),
     ).toContain("क्रम");
     const script = await read("js/temple-admin.js");
-    expect(script).toMatch(
-      /\[\s*"order",\s*"प्रदर्शन क्रम",\s*"number"\s*\]/,
-    );
+    expect(script).toMatch(/\[\s*"order",\s*"प्रदर्शन क्रम",\s*"number"\s*\]/);
   });
 
   it("requires gallery title and event date before upload", () => {
