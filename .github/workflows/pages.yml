@@ -1,4 +1,4 @@
-name: Validate and deploy Pages (temporary formatter rebase retry)
+name: Validate and deploy Pages
 
 on:
   pull_request:
