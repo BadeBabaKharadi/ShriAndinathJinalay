@@ -269,178 +269,174 @@ const CRUD_CASES = [
 ];
 
 for (const scenario of CRUD_CASES) {
-  test(
-    `${scenario.collection}: exercises safe editing and CRUD boundaries`,
-    async ({ page }) => {
-        await openWorkspace(page);
-        if (scenario.seedRecord) {
-          await page.evaluate(
-            ({ collection, record }) => {
-              globalThis.__TEMPLE_TEST_STATE__.records[collection] = [record];
-            },
-            { collection: scenario.collection, record: scenario.seedRecord },
-          );
-        }
-        await selectCollection(page, scenario.collection, !scenario.seedRecord);
-
-        if (scenario.seedRecord) {
-          await page.locator("#record-list .record-item").click();
-          await scenario.edit(page);
-          await page.locator("#save-record").click();
-          await expect(page.locator("#admin-status")).toContainText(
-            "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
-          );
-          await expect(page.locator("#delete-record")).toBeDisabled();
-          const singleton = await page.evaluate(
-            () => globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings[0],
-          );
-          expect(singleton.id).toBe("public");
-          expect(singleton.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
-          expect(singleton.defaultSchedule).toEqual([
-            { title: "अभिषेक प्रारंभ", startTime: "07:30" },
-          ]);
-          const deleteCallsBefore = await page.evaluate(
-            () =>
-              globalThis.__TEMPLE_TEST_STATE__.calls.filter(
-                (call) => call.name === "deleteTempleContent",
-              ).length,
-          );
-          await page.locator("#delete-record").click({ force: true });
-          const deleteCallsAfter = await page.evaluate(
-            () =>
-              globalThis.__TEMPLE_TEST_STATE__.calls.filter(
-                (call) => call.name === "deleteTempleContent",
-              ).length,
-          );
-          expect(deleteCallsAfter).toBe(deleteCallsBefore);
-          return;
-        }
-
-        await scenario.create(page);
-
-        if (!scenario.savedDuringCreate) {
-          await page.locator("#save-record").click();
-          await expect(page.locator("#admin-status")).toContainText(
-            "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
-          );
-        }
-        const created = await page.evaluate(
-          (collection) => globalThis.__TEMPLE_TEST_STATE__.records[collection],
-          scenario.collection,
-        );
-        expect(created).toHaveLength(1);
-        const recordId = created[0].id;
-        expect(recordId).toBeTruthy();
-
-        await page.locator("#record-list .record-item").click();
-        await scenario.edit(page);
-        await page.locator("#save-record").click();
-        await expect(page.locator("#admin-status")).toContainText(
-          "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
-        );
-
-        const edited = await page.evaluate(
-          ({ collection, recordId }) =>
-            globalThis.__TEMPLE_TEST_STATE__.records[collection].find(
-              (record) => record.id === recordId,
-            ),
-          { collection: scenario.collection, recordId },
-        );
-        expect(edited).toBeTruthy();
-        const expectedEditedValue = {
-          templeMemories: ["tithi", "मार्गशीर्ष कृष्ण तृतीया"],
-          templeSchedules: ["items.0.title", "विशेष अभिषेक"],
-          templeAnnouncements: ["title", "अद्यतन विशेष सूचना"],
-          jainQuotes: ["text", "अहिंसा और संयम जीवन का आधार हैं।"],
-          jainCalendar: ["hindiDate", "मार्गशीर्ष कृष्ण तृतीया"],
-          templeGallery: ["title", "श्री जिनालय दर्शन"],
-        }[scenario.collection];
-        const actualEditedValue = expectedEditedValue[0].startsWith("items.")
-          ? edited.items[0].title
-          : edited[expectedEditedValue[0]];
-        expect(actualEditedValue).toBe(expectedEditedValue[1]);
-        if (scenario.collection === "templeGallery") {
-          expect(edited.imageAlt).toBe("श्री जिनालय का विस्तृत दृश्य");
-        }
-        if (scenario.collection === "templeSchedules") {
-          expect(edited.items[0].displayTime).toBe("प्रातः ८:००");
-          expect(edited.items[0].description).toBe(
-            "मंगल अभिषेक एवं शांतिधारा",
-          );
-        }
-
-        page.once("dialog", (dialog) => dialog.accept());
-        await page.locator("#delete-record").click();
-        await expect(page.locator("#admin-status")).toContainText(
-          "रिकॉर्ड संग्रह से निष्क्रिय कर दिया गया।",
-        );
-        const deleted = await page.evaluate(
-          ({ collection, recordId }) =>
-            globalThis.__TEMPLE_TEST_STATE__.records[collection].find(
-              (record) => record.id === recordId,
-            ),
-          { collection: scenario.collection, recordId },
-        );
-        expect(deleted.status).toBe("deleted");
-      },
-    );
-  }
-
-  test("edits public site settings without exposing a delete action", async ({
+  test(`${scenario.collection}: exercises safe editing and CRUD boundaries`, async ({
     page,
   }) => {
     await openWorkspace(page);
-    await page.evaluate(() => {
-      globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings = [
-        {
-          id: "public",
-          status: "draft",
-          site: { title: "पुराना जिनालय शीर्षक" },
-          defaultSchedule: [
-            { title: "अभिषेक प्रारंभ", startTime: "07:30", order: 1 },
-          ],
+    if (scenario.seedRecord) {
+      await page.evaluate(
+        ({ collection, record }) => {
+          globalThis.__TEMPLE_TEST_STATE__.records[collection] = [record];
         },
-      ];
-    });
-    await selectCollection(page, "templeSiteSettings", false);
+        { collection: scenario.collection, record: scenario.seedRecord },
+      );
+    }
+    await selectCollection(page, scenario.collection, !scenario.seedRecord);
+
+    if (scenario.seedRecord) {
+      await page.locator("#record-list .record-item").click();
+      await scenario.edit(page);
+      await page.locator("#save-record").click();
+      await expect(page.locator("#admin-status")).toContainText(
+        "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
+      );
+      await expect(page.locator("#delete-record")).toBeDisabled();
+      const singleton = await page.evaluate(
+        () => globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings[0],
+      );
+      expect(singleton.id).toBe("public");
+      expect(singleton.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
+      expect(singleton.defaultSchedule).toEqual([
+        { title: "अभिषेक प्रारंभ", startTime: "07:30" },
+      ]);
+      const deleteCallsBefore = await page.evaluate(
+        () =>
+          globalThis.__TEMPLE_TEST_STATE__.calls.filter(
+            (call) => call.name === "deleteTempleContent",
+          ).length,
+      );
+      await page.locator("#delete-record").click({ force: true });
+      const deleteCallsAfter = await page.evaluate(
+        () =>
+          globalThis.__TEMPLE_TEST_STATE__.calls.filter(
+            (call) => call.name === "deleteTempleContent",
+          ).length,
+      );
+      expect(deleteCallsAfter).toBe(deleteCallsBefore);
+      return;
+    }
+
+    await scenario.create(page);
+
+    if (!scenario.savedDuringCreate) {
+      await page.locator("#save-record").click();
+      await expect(page.locator("#admin-status")).toContainText(
+        "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
+      );
+    }
+    const created = await page.evaluate(
+      (collection) => globalThis.__TEMPLE_TEST_STATE__.records[collection],
+      scenario.collection,
+    );
+    expect(created).toHaveLength(1);
+    const recordId = created[0].id;
+    expect(recordId).toBeTruthy();
+
     await page.locator("#record-list .record-item").click();
-    await expect(page.locator("#delete-record")).toBeDisabled();
-    await page.locator("#field-site-title").fill("श्री १००८ आदिनाथ जिनालय");
+    await scenario.edit(page);
     await page.locator("#save-record").click();
     await expect(page.locator("#admin-status")).toContainText(
       "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
     );
-    const saved = await page.evaluate(
-      () => globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings[0],
+
+    const edited = await page.evaluate(
+      ({ collection, recordId }) =>
+        globalThis.__TEMPLE_TEST_STATE__.records[collection].find(
+          (record) => record.id === recordId,
+        ),
+      { collection: scenario.collection, recordId },
     );
-    expect(saved.id).toBe("public");
-    expect(saved.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
+    expect(edited).toBeTruthy();
+    const expectedEditedValue = {
+      templeMemories: ["tithi", "मार्गशीर्ष कृष्ण तृतीया"],
+      templeSchedules: ["items.0.title", "विशेष अभिषेक"],
+      templeAnnouncements: ["title", "अद्यतन विशेष सूचना"],
+      jainQuotes: ["text", "अहिंसा और संयम जीवन का आधार हैं।"],
+      jainCalendar: ["hindiDate", "मार्गशीर्ष कृष्ण तृतीया"],
+      templeGallery: ["title", "श्री जिनालय दर्शन"],
+    }[scenario.collection];
+    const actualEditedValue = expectedEditedValue[0].startsWith("items.")
+      ? edited.items[0].title
+      : edited[expectedEditedValue[0]];
+    expect(actualEditedValue).toBe(expectedEditedValue[1]);
+    if (scenario.collection === "templeGallery") {
+      expect(edited.imageAlt).toBe("श्री जिनालय का विस्तृत दृश्य");
+    }
+    if (scenario.collection === "templeSchedules") {
+      expect(edited.items[0].displayTime).toBe("प्रातः ८:००");
+      expect(edited.items[0].description).toBe("मंगल अभिषेक एवं शांतिधारा");
+    }
+
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.locator("#delete-record").click();
+    await expect(page.locator("#admin-status")).toContainText(
+      "रिकॉर्ड संग्रह से निष्क्रिय कर दिया गया।",
+    );
+    const deleted = await page.evaluate(
+      ({ collection, recordId }) =>
+        globalThis.__TEMPLE_TEST_STATE__.records[collection].find(
+          (record) => record.id === recordId,
+        ),
+      { collection: scenario.collection, recordId },
+    );
+    expect(deleted.status).toBe("deleted");
+  });
+}
+
+test("edits public site settings without exposing a delete action", async ({
+  page,
+}) => {
+  await openWorkspace(page);
+  await page.evaluate(() => {
+    globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings = [
+      {
+        id: "public",
+        status: "draft",
+        site: { title: "पुराना जिनालय शीर्षक" },
+        defaultSchedule: [
+          { title: "अभिषेक प्रारंभ", startTime: "07:30", order: 1 },
+        ],
+      },
+    ];
+  });
+  await selectCollection(page, "templeSiteSettings", false);
+  await page.locator("#record-list .record-item").click();
+  await expect(page.locator("#delete-record")).toBeDisabled();
+  await page.locator("#field-site-title").fill("श्री १००८ आदिनाथ जिनालय");
+  await page.locator("#save-record").click();
+  await expect(page.locator("#admin-status")).toContainText(
+    "रिकॉर्ड सुरक्षित रूप से सहेज दिया गया।",
+  );
+  const saved = await page.evaluate(
+    () => globalThis.__TEMPLE_TEST_STATE__.records.templeSiteSettings[0],
+  );
+  expect(saved.id).toBe("public");
+  expect(saved.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
+});
+
+test("shows a safe, explicit INTERNAL save failure and leaves the record unsaved", async ({
+  page,
+}) => {
+  await openWorkspace(page);
+  await selectCollection(page, "jainQuotes");
+  await page.locator("#field-text").fill("अहिंसा परमोधर्मः");
+  await page.evaluate(() => {
+    globalThis.__TEMPLE_TEST_STATE__.failNextSave = true;
   });
 
-  test(
-    "shows a safe, explicit INTERNAL save failure and leaves the record unsaved",
-    async ({ page }) => {
-    await openWorkspace(page);
-    await selectCollection(page, "jainQuotes");
-    await page.locator("#field-text").fill("अहिंसा परमोधर्मः");
-    await page.evaluate(() => {
-      globalThis.__TEMPLE_TEST_STATE__.failNextSave = true;
-    });
-
-    await page.locator("#save-record").click();
-    await expect(page.locator("#admin-status")).toContainText(
-      "त्रुटि कोड INTERNAL",
-    );
-    await expect(page.locator("#admin-status")).toHaveAttribute(
-      "data-state",
-      "error",
-    );
-    const saved = await page.evaluate(
-      () => globalThis.__TEMPLE_TEST_STATE__.records.jainQuotes || [],
-    );
-    expect(saved).toHaveLength(0);
-    },
+  await page.locator("#save-record").click();
+  await expect(page.locator("#admin-status")).toContainText(
+    "त्रुटि कोड INTERNAL",
   );
+  await expect(page.locator("#admin-status")).toHaveAttribute(
+    "data-state",
+    "error",
+  );
+  const saved = await page.evaluate(
+    () => globalThis.__TEMPLE_TEST_STATE__.records.jainQuotes || [],
+  );
+  expect(saved).toHaveLength(0);
+});
 
 test("pre-save validation prevents an invalid callable request", async ({
   page,
