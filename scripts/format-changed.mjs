@@ -13,9 +13,11 @@ function gitOutput(args) {
 }
 
 function hasCommit(ref) {
-  return spawnSync("git", ["cat-file", "-e", `${ref}^{commit}`], {
-    stdio: "ignore",
-  }).status === 0;
+  return (
+    spawnSync("git", ["cat-file", "-e", `${ref}^{commit}`], {
+      stdio: "ignore",
+    }).status === 0
+  );
 }
 
 const eventBefore =
@@ -43,13 +45,7 @@ const changedFiles = new Set([
     `${candidateBase}...HEAD`,
   ]),
   ...gitOutput(["diff", "--name-only", "--diff-filter=ACMR", "-z"]),
-  ...gitOutput([
-    "diff",
-    "--cached",
-    "--name-only",
-    "--diff-filter=ACMR",
-    "-z",
-  ]),
+  ...gitOutput(["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"]),
 ]);
 
 const files = [...changedFiles]
