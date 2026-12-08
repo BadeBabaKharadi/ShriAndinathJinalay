@@ -1,4 +1,4 @@
-name: Validate and deploy Pages
+name: Validate and deploy Pages (temporary formatter trigger)
 
 on:
   pull_request:
