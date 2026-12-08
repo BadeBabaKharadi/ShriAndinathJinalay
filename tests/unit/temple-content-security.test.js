@@ -90,12 +90,8 @@ describe("temple content platform security boundaries", () => {
     );
     expect(script).toMatch(/\[\s*"order",\s*"प्रदर्शन क्रम",\s*"number"\s*\]/);
     expect(script).not.toContain("moveGalleryRecord");
-    expect(script).toMatch(
-      /\[\s*"englishDate",\s*"दिखाई जाने वाली अंग्रेज़ी तारीख"\s*\]/,
-    );
-    expect(script).toMatch(
-      /\[\s*"specialType",\s*"पर्व का प्रकार"\s*\]/,
-    );
+    expect(script).toMatch(/\[\s*"englishDate",\s*"दिखाई जाने वाली अंग्रेज़ी तारीख"\s*\]/);
+    expect(script).toMatch(/\[\s*"specialType",\s*"पर्व का प्रकार"\s*\]/);
     expect(script).toContain("function collectStructuredContent(base = {})");
     expect(script).toContain("const content = structuredClone(base)");
     expect(script).toContain("setPath(content, input.dataset.field, value)");
