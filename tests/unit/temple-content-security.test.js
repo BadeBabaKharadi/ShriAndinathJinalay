@@ -66,8 +66,8 @@ describe("temple content platform security boundaries", () => {
       /\[\s*"imageAlt",\s*"तस्वीर का वैकल्पिक विवरण"\s*\]/,
     );
     expect(script).toContain("sortGalleryByDate");
-    expect(script).toContain(
-      '["title","शीर्षक"],["subtitle","उपशीर्षक"],["date","तस्वीर की तारीख","date"]',
+    expect(script).toMatch(
+      /\["title",\s*"शीर्षक"\],\s*\["subtitle",\s*"उपशीर्षक"\],\s*\["date",\s*"तस्वीर की तारीख",\s*"date"\]/,
     );
     expect(script).toContain('const files = [...$("media-file").files]');
     expect(script).toContain(
