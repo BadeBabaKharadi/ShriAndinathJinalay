@@ -18,7 +18,8 @@ function hasCommit(ref) {
   }).status === 0;
 }
 
-const eventBefore = process.env.FORMAT_BASE_SHA || process.env.GITHUB_EVENT_BEFORE;
+const eventBefore =
+  process.env.FORMAT_BASE_SHA || process.env.GITHUB_EVENT_BEFORE;
 const candidateBase =
   eventBefore && !/^0+$/.test(eventBefore)
     ? eventBefore
@@ -67,13 +68,7 @@ for (const file of files) console.log(`  ${file}`);
 
 const result = spawnSync(
   "npx",
-  [
-    "--no-install",
-    "prettier",
-    mode,
-    "--ignore-unknown",
-    ...files,
-  ],
+  ["--no-install", "prettier", mode, "--ignore-unknown", ...files],
   { stdio: "inherit", shell: process.platform === "win32" },
 );
 
