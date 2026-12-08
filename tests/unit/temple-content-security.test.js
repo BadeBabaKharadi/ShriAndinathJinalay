@@ -59,7 +59,9 @@ describe("temple content platform security boundaries", () => {
       expect(script).toContain(collection + ":");
     }
     expect(script).toContain("function renderStructuredEditor");
-    expect(script).toContain('["description","घोषणा विवरण","textarea"]');
+    expect(script).toMatch(
+      /\[\s*"description",\s*"घोषणा विवरण",\s*"textarea"\s*\]/,
+    );
     expect(script).toContain('["imageAlt","तस्वीर का वैकल्पिक विवरण"]');
     expect(script).toContain("sortGalleryByDate");
     expect(script).toContain(
@@ -185,7 +187,7 @@ describe("temple content platform security boundaries", () => {
     expect(admin).toContain(
       'currentCollection() === "templeSiteSettings" && id === "public"',
     );
-    expect(admin).toContain("isPublicSettings || !canDeleteTempleRecord");
+    expect(admin).toMatch(/isPublicSettings\s*\|\|\s*!canDeleteTempleRecord/);
   });
 
   it("keeps CRUD restricted to supported collections and stable record IDs", async () => {
