@@ -30,7 +30,7 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Temporary formatter diagnostic
+      - name: Temporary formatter diagnostic - pinned write
         run: |
           npx prettier --write js/temple-admin.js tests/ui/temple-content-studio.spec.js
           git diff --no-ext-diff -- js/temple-admin.js tests/ui/temple-content-studio.spec.js
