@@ -1,0 +1,25 @@
+name: Temporary PR 171 formatter diagnostic
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  formatter-diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Format the two changed files and print exact diff
+        run: |
+          npx prettier --write js/temple-admin.js tests/ui/temple-content-studio.spec.js
+          git diff --no-ext-diff -- js/temple-admin.js tests/ui/temple-content-studio.spec.js
