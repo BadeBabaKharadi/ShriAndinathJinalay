@@ -16,7 +16,10 @@ import {
   uploadBytesResumable,
   getDownloadURL,
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
-import { validateTempleContent } from "./temple-admin-validation.mjs";
+import {
+  validateTempleContent,
+  parseAdvancedTempleContentJson,
+} from "./temple-admin-validation.mjs";
 import { canDeleteTempleRecord } from "./temple-admin-state.mjs";
 import { sortGalleryByDate } from "./gallery-filter.mjs";
 
@@ -687,8 +690,8 @@ if (
         crypto.randomUUID().replaceAll("-", "");
       draftRecordId = id;
       let baseContent = selectedRecord || {};
-      if ($("advanced-editor").open && $("record-json").value.trim()) {
-        baseContent = JSON.parse($("record-json").value);
+      if ($("advanced-editor").open) {
+        baseContent = parseAdvancedTempleContentJson($("record-json").value);
       }
       const content = collectStructuredContent(baseContent);
       const validationMessage = validateTempleContent(
@@ -928,8 +931,8 @@ if (
       }
       const imageUrl = await getDownloadURL(uploaded.ref);
       let current = selectedRecord || {};
-      if ($("advanced-editor").open && $("record-json").value.trim()) {
-        current = JSON.parse($("record-json").value);
+      if ($("advanced-editor").open) {
+        current = parseAdvancedTempleContentJson($("record-json").value);
       }
       current = collectStructuredContent(current);
       if (currentCollection() === "templeSiteSettings") {

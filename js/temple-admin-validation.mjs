@@ -127,3 +127,39 @@ export function validateTempleContent(collection, record = {}) {
       return null;
   }
 }
+
+const UNSAFE_JSON_KEYS = new Set(["__proto__", "prototype", "constructor"]);
+
+export function parseAdvancedTempleContentJson(source) {
+  if (typeof source !== "string" || !source.trim()) {
+    throw new Error("उन्नत JSON खाली है। सही रिकॉर्ड JSON भरें।");
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(source);
+  } catch {
+    throw new Error("उन्नत JSON सही नहीं है। कॉमा, उद्धरण और ब्रैकेट जाँचें।");
+  }
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("रिकॉर्ड JSON का मूल मान एक object होना चाहिए।");
+  }
+
+  let visited = 0;
+  const inspect = (value, depth) => {
+    visited += 1;
+    if (visited > 5000 || depth > 20) {
+      throw new Error("JSON बहुत बड़ा या अधिक गहराई वाला है।");
+    }
+    if (!value || typeof value !== "object") return;
+    for (const [key, child] of Object.entries(value)) {
+      if (UNSAFE_JSON_KEYS.has(key)) {
+        throw new Error("JSON में असुरक्षित property नाम स्वीकार नहीं हैं।");
+      }
+      inspect(child, depth + 1);
+    }
+  };
+  inspect(parsed, 0);
+  return parsed;
+}

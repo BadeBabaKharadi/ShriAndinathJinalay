@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { validateTempleContent } from "../../js/temple-admin-validation.mjs";
+import {
+  validateTempleContent,
+  parseAdvancedTempleContentJson,
+} from "../../js/temple-admin-validation.mjs";
 
 const read = (file) => fs.readFile(path.join(process.cwd(), file), "utf8");
 
@@ -194,5 +197,43 @@ describe("Temple Admin pre-save validation", () => {
     expect(record.subtitle).toBe("शरद पूर्णिमा");
     expect(record.entries[0].id).toBe("muni-diksha-vidit-sagar");
     expect(record.entries[0].metadata).toEqual({ source: "legacy" });
+  });
+
+  it("accepts advanced JSON objects and preserves nested renderer metadata", () => {
+    const parsed = parseAdvancedTempleContentJson(
+      JSON.stringify({
+        date: "2026-12-05",
+        entries: [
+          {
+            id: "legacy-entry",
+            title: "दीक्षा",
+            metadata: { source: "legacy", flags: ["featured"] },
+          },
+        ],
+      }),
+    );
+    expect(parsed.entries[0].id).toBe("legacy-entry");
+    expect(parsed.entries[0].metadata).toEqual({
+      source: "legacy",
+      flags: ["featured"],
+    });
+  });
+
+  it("rejects malformed, empty and non-object advanced JSON", () => {
+    for (const source of ["", "   ", "{broken", "null", "[]", '"text"', "42"]) {
+      expect(() => parseAdvancedTempleContentJson(source)).toThrow();
+    }
+  });
+
+  it("rejects prototype-sensitive keys and excessive JSON nesting", () => {
+    expect(() =>
+      parseAdvancedTempleContentJson(
+        '{"nested":{"__proto__":{"polluted":true}}}',
+      ),
+    ).toThrow("असुरक्षित property");
+    const deeplyNested = '{"value":'.repeat(22) + "null" + "}".repeat(22);
+    expect(() => parseAdvancedTempleContentJson(deeplyNested)).toThrow(
+      "गहराई",
+    );
   });
 });
