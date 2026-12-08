@@ -73,7 +73,7 @@ describe("temple content platform security boundaries", () => {
     expect(script).toContain(
       "for (let index = 0; index < files.length; index += 1)",
     );
-    expect(script).toContain('collection: "templeGallery", id, content');
+    expect(script).toMatch(/collection: "templeGallery",\s*id,\s*content/);
     expect(script).toContain("status: statusValue");
     expect(script).toContain('$("media-file").multiple = galleryMode');
     const gallerySchema = script.slice(
