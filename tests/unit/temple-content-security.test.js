@@ -62,7 +62,9 @@ describe("temple content platform security boundaries", () => {
     expect(script).toMatch(
       /\[\s*"description",\s*"घोषणा विवरण",\s*"textarea"\s*\]/,
     );
-    expect(script).toMatch(/\[\s*"imageAlt",\s*"तस्वीर का वैकल्पिक विवरण"\s*\]/);
+    expect(script).toMatch(
+      /\[\s*"imageAlt",\s*"तस्वीर का वैकल्पिक विवरण"\s*\]/,
+    );
     expect(script).toContain("sortGalleryByDate");
     expect(script).toContain(
       '["title","शीर्षक"],["subtitle","उपशीर्षक"],["date","तस्वीर की तारीख","date"]',
