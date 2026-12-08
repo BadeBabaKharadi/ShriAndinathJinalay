@@ -269,9 +269,9 @@ const CRUD_CASES = [
 ];
 
 for (const scenario of CRUD_CASES) {
-  test(`${scenario.collection}: exercises safe editing and CRUD boundaries`, async ({
-    page,
-  }) => {
+  test(
+    `${scenario.collection}: exercises safe editing and CRUD boundaries`,
+    async ({ page }) => {
     await openWorkspace(page);
     if (scenario.seedRecord) {
       await page.evaluate(
@@ -416,9 +416,9 @@ test("edits public site settings without exposing a delete action", async ({
   expect(saved.site.title).toBe("श्री १००८ आदिनाथ जिनालय");
 });
 
-test("shows a safe, explicit INTERNAL save failure and leaves the record unsaved", async ({
-  page,
-}) => {
+test(
+  "shows a safe, explicit INTERNAL save failure and leaves the record unsaved",
+  async ({ page }) => {
   await openWorkspace(page);
   await selectCollection(page, "jainQuotes");
   await page.locator("#field-text").fill("अहिंसा परमोधर्मः");
