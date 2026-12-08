@@ -140,18 +140,25 @@ Do not claim that tests passed unless they were actually run.
 
 The repository already defines formatting, linting, unit, integration, link and UI test commands, so these existing checks should be reused rather than replaced.
 
-## 12A. Mandatory Pre-Commit Prettier Formatting
+## 12A. Mandatory Changed-File Prettier Gate
 
-Formatting is mandatory for every human and AI/GitHub Copilot change. Do not create a commit until formatting has been run and verified.
+Formatting is mandatory for every human and AI change. Use the changed-file commands so the exact files in the current branch and working tree are formatted and verified; do not rely on the repository-wide file list alone.
 
-1. Before committing, run the repository formatter: `npm run format`.
-2. Review the resulting diff to ensure formatting did not introduce unrelated changes.
-3. Run the read-only formatting gate: `npm run format:check`.
-4. If the check fails, fix the formatting and repeat steps 1–3. Never bypass, weaken or remove the check.
-5. Stage the formatted files and only then commit. Re-run `npm run format:check` after any subsequent edits.
-6. Before opening/updating a PR, run `npm run check` (or document any environment limitation and run all applicable checks).
+Before every local commit:
 
-The repository's installed `.githooks/pre-commit` hook also formats staged files automatically. It is a safety net, not a replacement for explicitly running `npm run format` and `npm run format:check`. AI agents that create commits through GitHub APIs, web interfaces or other paths that do not execute local Git hooks MUST run `npx prettier --write <every changed supported file>` followed by `npx prettier --check <the same files>` explicitly before creating each commit. Do not rely on `npm run format` alone unless its file patterns include every changed file.
+1. Run `npm run format:changed`. This formats every changed supported file relative to the target branch and includes staged and unstaged edits.
+2. Review the diff to ensure formatting introduced no unrelated changes.
+3. Run `npm run format:changed:check` and do not commit unless it passes.
+4. Run `npm run format:check` as the additional repository-wide baseline check.
+5. After any subsequent edit, repeat the changed-file format and check commands.
+
+The pre-commit hook performs the same write-then-check sequence on staged supported files and stages the formatted result. The pre-push hook runs the repository-wide formatting check.
+
+**GitHub API/web commits bypass local hooks.** When using a shell-capable workspace, AI agents MUST run `npm run format:changed` and `npm run format:changed:check` before creating the commit. Never claim these commands ran unless they actually ran. If the current workflow has no shell/runtime, keep the change on a PR branch and use the required CI changed-file formatting check as the merge gate; inspect and fix any reported formatting failure before merge. Do not weaken or skip the CI check.
+
+The Pages validation workflow checks every changed supported file in the PR/push diff using the same lockfile-installed Prettier version, in addition to the existing repository-wide `npm run format:check`. The changed-file gate includes JavaScript under `js/`, which the older repository-wide explicit file list does not cover.
+
+`npm run format` and `npm run format:check` remain useful repository-wide baseline commands, but they are not substitutes for the changed-file commands when the changed files are outside their explicit globs.
 
 ## 13. CI Discipline
 
