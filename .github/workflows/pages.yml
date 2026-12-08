@@ -30,15 +30,16 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Check formatting on every changed supported file
+        env:
+          FORMAT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: npm run format:changed:check
+
       - name: Install Functions dependencies
         working-directory: functions
         run: npm ci
       - name: Install browser runtime
         run: PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install --with-deps chromium
-      - name: Diagnose Prettier layout for changed-file script
-        run: |
-          npx prettier scripts/format-changed.mjs > /tmp/format-changed.mjs
-          diff -u scripts/format-changed.mjs /tmp/format-changed.mjs || true
       - name: Check formatting on every changed supported file
         env:
           FORMAT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
