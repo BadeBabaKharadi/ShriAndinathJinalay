@@ -26,9 +26,19 @@ for (const file of files) {
 
 const format = spawnSync(
   "npx",
-  ["prettier", "--write", "--ignore-unknown", ...files],
+  ["--no-install", "prettier", "--write", "--ignore-unknown", ...files],
   { stdio: "inherit", shell: process.platform === "win32" },
 );
 if (format.status !== 0) process.exit(format.status ?? 1);
+
+const verify = spawnSync(
+  "npx",
+  ["--no-install", "prettier", "--check", "--ignore-unknown", ...files],
+  { stdio: "inherit", shell: process.platform === "win32" },
+);
+if (verify.status !== 0) {
+  console.error("Prettier verification failed; staged files were not updated.");
+  process.exit(verify.status ?? 1);
+}
 
 execFileSync("git", ["add", "--", ...files], { stdio: "inherit" });
