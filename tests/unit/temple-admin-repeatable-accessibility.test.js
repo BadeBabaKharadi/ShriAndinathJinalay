@@ -14,7 +14,7 @@ describe("repeatable editor accessibility", () => {
   it("uses unique row ids and accessible remove names", async () => {
     const script = await read("js/temple-admin.js");
     expect(script).toContain("rows.dataset.nextRowId = String(rowNumber)");
-    expect(script).toContain('remove.setAttribute("aria-label"');
+    expect(script).toMatch(/remove\.setAttribute\(\s*"aria-label"/);
     expect(script).toContain('label + " की पंक्ति " + rowNumber + " हटाएँ"');
   });
 });

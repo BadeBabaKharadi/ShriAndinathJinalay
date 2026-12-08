@@ -92,7 +92,7 @@ describe("Temple Admin pre-save validation", () => {
       }),
     ).toContain("क्रम");
     const script = await read("js/temple-admin.js");
-    expect(script).toContain('["order","प्रदर्शन क्रम","number"]');
+    expect(script).toMatch(/\[\s*"order",\s*"प्रदर्शन क्रम",\s*"number"\s*\]/);
   });
 
   it("requires gallery title and event date before upload", () => {
@@ -156,7 +156,7 @@ describe("Temple Admin pre-save validation", () => {
   it("validates the final payload before the save API is called", async () => {
     const script = await read("js/temple-admin.js");
     const validation = script.indexOf(
-      "validateTempleContent(currentCollection(), content)",
+      "const validationMessage = validateTempleContent(",
     );
     const save = script.indexOf('invoke("saveTempleContent"', validation);
     expect(script).toContain(

@@ -192,6 +192,8 @@ const CRUD_CASES = [
       await addRepeatableRow(page, "items", {
         title: "प्रातः अभिषेक",
         startTime: "07:30",
+        displayTime: "प्रातः ७:३०",
+        description: "मंगल अभिषेक एवं शांतिधारा",
       });
     },
     async edit(page) {
@@ -199,6 +201,10 @@ const CRUD_CASES = [
         .locator('[data-list="items"] [data-key="title"]')
         .first()
         .fill("विशेष अभिषेक");
+      await page
+        .locator('[data-list="items"] [data-key="displayTime"]')
+        .first()
+        .fill("प्रातः ८:००");
     },
   },
   {
@@ -240,6 +246,9 @@ const CRUD_CASES = [
       await page.locator("#field-title").fill("मंदिर दर्शन");
       await page.locator("#field-subtitle").fill("प्रातःकालीन दृश्य");
       await page.locator("#field-date").fill("2026-12-06");
+      await page
+        .locator("#field-imageAlt")
+        .fill("मंदिर में प्रातःकालीन अभिषेक");
       await page.locator("#media-file").setInputFiles({
         name: "mandir.jpg",
         mimeType: "image/jpeg",
@@ -252,6 +261,9 @@ const CRUD_CASES = [
     },
     async edit(page) {
       await page.locator("#field-title").fill("श्री जिनालय दर्शन");
+      await page
+        .locator("#field-imageAlt")
+        .fill("श्री जिनालय का विस्तृत दृश्य");
     },
   },
 ];
@@ -347,6 +359,13 @@ for (const scenario of CRUD_CASES) {
       ? edited.items[0].title
       : edited[expectedEditedValue[0]];
     expect(actualEditedValue).toBe(expectedEditedValue[1]);
+    if (scenario.collection === "templeGallery") {
+      expect(edited.imageAlt).toBe("श्री जिनालय का विस्तृत दृश्य");
+    }
+    if (scenario.collection === "templeSchedules") {
+      expect(edited.items[0].displayTime).toBe("प्रातः ८:००");
+      expect(edited.items[0].description).toBe("मंगल अभिषेक एवं शांतिधारा");
+    }
 
     page.once("dialog", (dialog) => dialog.accept());
     await page.locator("#delete-record").click();

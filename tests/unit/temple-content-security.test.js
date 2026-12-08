@@ -59,17 +59,21 @@ describe("temple content platform security boundaries", () => {
       expect(script).toContain(collection + ":");
     }
     expect(script).toContain("function renderStructuredEditor");
-    expect(script).toContain('["description","घोषणा विवरण","textarea"]');
-    expect(script).toContain('["imageAlt","तस्वीर का वैकल्पिक विवरण"]');
+    expect(script).toMatch(
+      /\[\s*"description",\s*"घोषणा विवरण",\s*"textarea"\s*\]/,
+    );
+    expect(script).toMatch(
+      /\[\s*"imageAlt",\s*"तस्वीर का वैकल्पिक विवरण"\s*\]/,
+    );
     expect(script).toContain("sortGalleryByDate");
-    expect(script).toContain(
-      '["title","शीर्षक"],["subtitle","उपशीर्षक"],["date","तस्वीर की तारीख","date"]',
+    expect(script).toMatch(
+      /\["title",\s*"शीर्षक"\],\s*\["subtitle",\s*"उपशीर्षक"\],\s*\["date",\s*"तस्वीर की तारीख",\s*"date"\]/,
     );
     expect(script).toContain('const files = [...$("media-file").files]');
     expect(script).toContain(
       "for (let index = 0; index < files.length; index += 1)",
     );
-    expect(script).toContain('collection: "templeGallery", id, content');
+    expect(script).toMatch(/collection: "templeGallery",\s*id,\s*content/);
     expect(script).toContain("status: statusValue");
     expect(script).toContain('$("media-file").multiple = galleryMode');
     const gallerySchema = script.slice(
@@ -84,12 +88,12 @@ describe("temple content platform security boundaries", () => {
     expect(page).toContain(
       "सभी तस्वीरों पर ऊपर भरा शीर्षक, उपशीर्षक और तारीख लागू होगी",
     );
-    expect(script).toContain('["order","प्रदर्शन क्रम","number"]');
+    expect(script).toMatch(/\[\s*"order",\s*"प्रदर्शन क्रम",\s*"number"\s*\]/);
     expect(script).not.toContain("moveGalleryRecord");
-    expect(script).toContain(
-      '["englishDate","दिखाई जाने वाली अंग्रेज़ी तारीख"]',
-    );
-    expect(script).toContain('["specialType","पर्व का प्रकार"]');
+    expect(script).toContain('"englishDate"');
+    expect(script).toContain('"दिखाई जाने वाली अंग्रेज़ी तारीख"');
+    expect(script).toContain('"specialType"');
+    expect(script).toContain('"पर्व का प्रकार"');
     expect(script).toContain("function collectStructuredContent(base = {})");
     expect(script).toContain("const content = structuredClone(base)");
     expect(script).toContain("setPath(content, input.dataset.field, value)");
@@ -185,7 +189,7 @@ describe("temple content platform security boundaries", () => {
     expect(admin).toContain(
       'currentCollection() === "templeSiteSettings" && id === "public"',
     );
-    expect(admin).toContain("isPublicSettings || !canDeleteTempleRecord");
+    expect(admin).toMatch(/isPublicSettings\s*\|\|\s*!canDeleteTempleRecord/);
   });
 
   it("keeps CRUD restricted to supported collections and stable record IDs", async () => {

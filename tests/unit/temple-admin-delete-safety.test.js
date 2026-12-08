@@ -49,8 +49,8 @@ describe("temple admin record identity", () => {
     const script = await read("js/temple-admin.js");
     const functions = await read("functions/temple-content-functions.cjs");
 
-    expect(script).toContain(
-      'currentCollection() === "templeSiteSettings" && selectedRecord?.id === "public"',
+    expect(script).toMatch(
+      /currentCollection\(\)\s*===\s*"templeSiteSettings"\s*&&\s*selectedRecord\?\.id\s*===\s*"public"/,
     );
     expect(script).toContain("वेबसाइट की सार्वजनिक सेटिंग हटाई नहीं जा सकती।");
     expect(functions).toContain(

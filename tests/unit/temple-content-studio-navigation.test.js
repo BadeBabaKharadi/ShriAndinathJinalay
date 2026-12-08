@@ -50,8 +50,8 @@ describe("Content Studio navigation", () => {
   it("keeps legacy Highlights date fields editable", async () => {
     const script = await read("js/temple-admin.js");
     const legacyData = await read("data/temple-highlights.json");
-    expect(script).toContain('"dateLabel","दिखाई जाने वाली तारीख"');
-    expect(script).toContain('"subtitle","वैकल्पिक उपशीर्षक"');
+    expect(script).toMatch(/\[\s*"dateLabel",\s*"दिखाई जाने वाली तारीख"\s*\]/);
+    expect(script).toMatch(/\[\s*"subtitle",\s*"वैकल्पिक उपशीर्षक"\s*\]/);
     expect(legacyData).toContain('"dateLabel": "२५ अक्टूबर २०२६"');
   });
 
