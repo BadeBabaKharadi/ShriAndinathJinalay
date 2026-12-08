@@ -24,16 +24,17 @@ Open the local address printed by Vite (normally `http://127.0.0.1:5173`).
 
 ## Mandatory formatting before every commit
 
-Prettier is enforced at save, commit and push time. Install the recommended `Prettier - Code formatter` VS Code extension when prompted. Save formats the current file automatically. The installed pre-commit hook formats staged supported files; the pre-push hook runs the complete read-only formatting check and blocks a push if anything is unformatted. GitHub/API-based commits bypass local hooks, so AI agents and web-based edits must explicitly run `npm run format` and `npm run format:check` before each commit.
+Prettier is enforced for changed files at commit and CI time. The pre-commit hook formats and verifies staged supported files; the pre-push hook runs the repository-wide formatting check. The Pages CI workflow independently checks every changed supported file in a PR/push, including application JavaScript under `js/`. GitHub/API commits bypass local hooks, so use the changed-file commands in a shell-capable workspace and treat the CI formatting check as the required merge gate for API-created commits.
 
-Run Prettier before creating each commit:
+Run Prettier on the exact changed-file set before creating each local commit:
 
 ```powershell
-npm run format
+npm run format:changed
+npm run format:changed:check
 npm run format:check
 ```
 
-Review the formatted diff, then commit only when `format:check` passes. The repository installs a pre-commit hook through `npm install` / `npm ci` that formats staged files as an additional safeguard. Do not rely on that hook alone: GitHub web/API commits and some AI coding workflows can bypass local hooks, so the explicit commands above are required for every commit.
+Review the diff after formatting. Do not commit unless the changed-file check passes. `format:changed` compares the branch with its target base and also includes staged/unstaged edits. For GitHub API commits where a local shell is unavailable, the PR must remain open until the CI changed-file formatting check passes; never state that local formatting commands ran if they did not.
 
 ## Required checks
 
