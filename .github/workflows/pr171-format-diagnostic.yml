@@ -5,7 +5,7 @@ on:
     branches: [master]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   formatter-diagnostic:
@@ -13,13 +13,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Format the two changed files and print exact diff
+      - name: Apply repository-pinned Prettier and commit exact output
         run: |
           npx prettier --write js/temple-admin.js tests/ui/temple-content-studio.spec.js
-          git diff --no-ext-diff -- js/temple-admin.js tests/ui/temple-content-studio.spec.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/temple-admin.js tests/ui/temple-content-studio.spec.js
+          git diff --cached --quiet || git commit -m "style: apply Prettier to admin editor changes"
+          git push origin HEAD:refs/heads/${{ github.event.pull_request.head.ref }}
