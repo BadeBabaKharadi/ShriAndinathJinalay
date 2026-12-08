@@ -88,7 +88,7 @@ describe("temple content platform security boundaries", () => {
     expect(page).toContain(
       "सभी तस्वीरों पर ऊपर भरा शीर्षक, उपशीर्षक और तारीख लागू होगी",
     );
-    expect(script).toContain('["order","प्रदर्शन क्रम","number"]');
+    expect(script).toMatch(/\[\s*"order",\s*"प्रदर्शन क्रम",\s*"number"\s*\]/);
     expect(script).not.toContain("moveGalleryRecord");
     expect(script).toContain(
       '["englishDate","दिखाई जाने वाली अंग्रेज़ी तारीख"]',
