@@ -128,7 +128,6 @@ export function validateTempleContent(collection, record = {}) {
   }
 }
 
-
 const UNSAFE_JSON_KEYS = new Set(["__proto__", "prototype", "constructor"]);
 
 export function parseAdvancedTempleContentJson(source) {
