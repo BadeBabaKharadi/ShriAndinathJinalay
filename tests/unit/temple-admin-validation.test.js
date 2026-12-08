@@ -200,14 +200,18 @@ describe("Temple Admin pre-save validation", () => {
   });
 
   it("accepts advanced JSON objects and preserves nested renderer metadata", () => {
-    const parsed = parseAdvancedTempleContentJson(JSON.stringify({
-      date: "2026-12-05",
-      entries: [{
-        id: "legacy-entry",
-        title: "दीक्षा",
-        metadata: { source: "legacy", flags: ["featured"] },
-      }],
-    }));
+    const parsed = parseAdvancedTempleContentJson(
+      JSON.stringify({
+        date: "2026-12-05",
+        entries: [
+          {
+            id: "legacy-entry",
+            title: "दीक्षा",
+            metadata: { source: "legacy", flags: ["featured"] },
+          },
+        ],
+      }),
+    );
     expect(parsed.entries[0].id).toBe("legacy-entry");
     expect(parsed.entries[0].metadata).toEqual({
       source: "legacy",
@@ -223,12 +227,13 @@ describe("Temple Admin pre-save validation", () => {
 
   it("rejects prototype-sensitive keys and excessive JSON nesting", () => {
     expect(() =>
-      parseAdvancedTempleContentJson('{"nested":{"__proto__":{"polluted":true}}}'),
+      parseAdvancedTempleContentJson(
+        '{"nested":{"__proto__":{"polluted":true}}}',
+      ),
     ).toThrow("असुरक्षित property");
     const deeplyNested = '{"value":'.repeat(22) + "null" + "}".repeat(22);
     expect(() => parseAdvancedTempleContentJson(deeplyNested)).toThrow(
       "गहराई",
     );
   });
-
 });
